@@ -1,0 +1,484 @@
+{
+  "time": "2026-11-29T16:04:22.323310+08:00",
+  "tasks": [
+    {
+      "task": "put_back_block",
+      "rgb": "range",
+      "evaluations": [
+        {
+          "epoch": 50,
+          "complete": true,
+          "episodes": 50,
+          "successes": 50,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 100,
+          "complete": true,
+          "episodes": 50,
+          "successes": 50,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 150,
+          "complete": true,
+          "episodes": 50,
+          "successes": 50,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 200,
+          "complete": true,
+          "episodes": 50,
+          "successes": 50,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 250,
+          "complete": true,
+          "episodes": 50,
+          "successes": 50,
+          "duplicate_conflicts": []
+        }
+      ],
+      "training_marker": {
+        "epoch": 250,
+        "updates": 75000
+      },
+      "latest_training_step": {
+        "epoch": 250,
+        "step": 75000,
+        "total_loss": 0.0010765274055302143
+      },
+      "epochs_complete": 250,
+      "last_epoch_seconds": "314.9160818941891"
+    },
+    {
+      "task": "swap_blocks",
+      "rgb": "identity",
+      "evaluations": [
+        {
+          "epoch": 50,
+          "complete": true,
+          "episodes": 50,
+          "successes": 48,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 100,
+          "complete": true,
+          "episodes": 50,
+          "successes": 48,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 150,
+          "complete": true,
+          "episodes": 50,
+          "successes": 50,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 200,
+          "complete": true,
+          "episodes": 50,
+          "successes": 50,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 250,
+          "complete": false,
+          "episodes": 36,
+          "successes": 36,
+          "duplicate_conflicts": []
+        }
+      ],
+      "training_marker": {
+        "epoch": 250,
+        "updates": 125000
+      },
+      "latest_training_step": {
+        "epoch": 250,
+        "step": 125000,
+        "total_loss": 0.0015266021946445107
+      },
+      "epochs_complete": 250,
+      "last_epoch_seconds": "135.1773306503892"
+    },
+    {
+      "task": "battery_try",
+      "rgb": "identity",
+      "evaluations": [
+        {
+          "epoch": 50,
+          "complete": true,
+          "episodes": 50,
+          "successes": 17,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 100,
+          "complete": true,
+          "episodes": 50,
+          "successes": 42,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 150,
+          "complete": true,
+          "episodes": 50,
+          "successes": 46,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 200,
+          "complete": true,
+          "episodes": 50,
+          "successes": 47,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 250,
+          "complete": false,
+          "episodes": 0,
+          "successes": 0,
+          "duplicate_conflicts": []
+        }
+      ],
+      "training_marker": null,
+      "latest_training_step": {
+        "epoch": 236,
+        "step": 130000,
+        "total_loss": 0.00028443033806979656
+      },
+      "epochs_complete": 235,
+      "last_epoch_seconds": "1714.6149575030431"
+    },
+    {
+      "task": "cover_blocks",
+      "rgb": "range",
+      "evaluations": [
+        {
+          "epoch": 50,
+          "complete": true,
+          "episodes": 50,
+          "successes": 7,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 100,
+          "complete": true,
+          "episodes": 50,
+          "successes": 10,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 150,
+          "complete": true,
+          "episodes": 50,
+          "successes": 40,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 200,
+          "complete": true,
+          "episodes": 50,
+          "successes": 38,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 250,
+          "complete": true,
+          "episodes": 50,
+          "successes": 39,
+          "duplicate_conflicts": []
+        }
+      ],
+      "training_marker": {
+        "epoch": 250,
+        "updates": 204500
+      },
+      "latest_training_step": {
+        "epoch": 250,
+        "step": 204500,
+        "total_loss": 0.0001821582263801247
+      },
+      "epochs_complete": 250,
+      "last_epoch_seconds": "67.1749523524195"
+    },
+    {
+      "task": "observe_and_pickup",
+      "rgb": "range",
+      "evaluations": [
+        {
+          "epoch": 50,
+          "complete": true,
+          "episodes": 50,
+          "successes": 1,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 100,
+          "complete": true,
+          "episodes": 50,
+          "successes": 0,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 150,
+          "complete": true,
+          "episodes": 50,
+          "successes": 0,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 200,
+          "complete": true,
+          "episodes": 50,
+          "successes": 0,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 250,
+          "complete": true,
+          "episodes": 50,
+          "successes": 3,
+          "duplicate_conflicts": []
+        }
+      ],
+      "training_marker": {
+        "epoch": 250,
+        "updates": 37500
+      },
+      "latest_training_step": {
+        "epoch": 250,
+        "step": 37500,
+        "total_loss": 0.00046625244431197643
+      },
+      "epochs_complete": 250,
+      "last_epoch_seconds": "140.52359175123274"
+    },
+    {
+      "task": "rearrange_blocks",
+      "rgb": "identity",
+      "evaluations": [
+        {
+          "epoch": 50,
+          "complete": true,
+          "episodes": 50,
+          "successes": 16,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 100,
+          "complete": true,
+          "episodes": 50,
+          "successes": 28,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 150,
+          "complete": true,
+          "episodes": 50,
+          "successes": 50,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 200,
+          "complete": true,
+          "episodes": 50,
+          "successes": 50,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 250,
+          "complete": true,
+          "episodes": 50,
+          "successes": 50,
+          "duplicate_conflicts": []
+        }
+      ],
+      "training_marker": {
+        "epoch": 250,
+        "updates": 87500
+      },
+      "latest_training_step": {
+        "epoch": 250,
+        "step": 87500,
+        "total_loss": 0.0002033852506428957
+      },
+      "epochs_complete": 250,
+      "last_epoch_seconds": "527.0022768992931"
+    },
+    {
+      "task": "swap_T",
+      "rgb": "identity",
+      "evaluations": [
+        {
+          "epoch": 50,
+          "complete": true,
+          "episodes": 50,
+          "successes": 2,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 100,
+          "complete": true,
+          "episodes": 50,
+          "successes": 11,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 150,
+          "complete": true,
+          "episodes": 50,
+          "successes": 23,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 200,
+          "complete": true,
+          "episodes": 50,
+          "successes": 38,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 250,
+          "complete": true,
+          "episodes": 50,
+          "successes": 45,
+          "duplicate_conflicts": []
+        }
+      ],
+      "training_marker": {
+        "epoch": 250,
+        "updates": 75000
+      },
+      "latest_training_step": {
+        "epoch": 250,
+        "step": 75000,
+        "total_loss": 0.0003176261088810861
+      },
+      "epochs_complete": 250,
+      "last_epoch_seconds": "739.5395159348845"
+    },
+    {
+      "task": "blocks_ranking_try",
+      "rgb": "identity",
+      "evaluations": [
+        {
+          "epoch": 50,
+          "complete": true,
+          "episodes": 50,
+          "successes": 43,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 100,
+          "complete": false,
+          "episodes": 0,
+          "successes": 0,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 150,
+          "complete": false,
+          "episodes": 0,
+          "successes": 0,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 200,
+          "complete": false,
+          "episodes": 0,
+          "successes": 0,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 250,
+          "complete": false,
+          "episodes": 0,
+          "successes": 0,
+          "duplicate_conflicts": []
+        }
+      ],
+      "training_marker": null,
+      "latest_training_step": {
+        "epoch": 74,
+        "step": 86200,
+        "total_loss": 0.0009630427812226117
+      },
+      "epochs_complete": 74,
+      "last_epoch_seconds": "2100.084215722978"
+    },
+    {
+      "task": "press_button",
+      "rgb": "identity",
+      "evaluations": [
+        {
+          "epoch": 50,
+          "complete": true,
+          "episodes": 50,
+          "successes": 0,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 100,
+          "complete": true,
+          "episodes": 50,
+          "successes": 1,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 150,
+          "complete": false,
+          "episodes": 16,
+          "successes": 0,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 200,
+          "complete": false,
+          "episodes": 0,
+          "successes": 0,
+          "duplicate_conflicts": []
+        },
+        {
+          "epoch": 250,
+          "complete": false,
+          "episodes": 0,
+          "successes": 0,
+          "duplicate_conflicts": []
+        }
+      ],
+      "training_marker": null,
+      "latest_training_step": {
+        "epoch": 165,
+        "step": 70700,
+        "total_loss": 0.0005245802458375692
+      },
+      "epochs_complete": 164,
+      "last_epoch_seconds": "809.2370529873297"
+    }
+  ],
+  "training_complete_tasks": 6,
+  "fully_complete_tasks": 5,
+  "complete_eval_nodes": 36,
+  "resources": {
+    "gpu_indices": [
+      5,
+      6
+    ],
+    "slots_per_gpu": 4,
+    "actual_processes_per_gpu": {
+      "5": 4,
+      "6": 3
+    },
+    "active_training_jobs": 3,
+    "active_evaluation_jobs": 4,
+    "gpu_utilization_percent": {
+      "5": 100,
+      "6": 100
+    }
+  }
+}
