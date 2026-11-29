@@ -1,0 +1,48 @@
+{
+  "observed_at": "2026-11-29T19:15:19.320500+08:00",
+  "task": "swap_blocks",
+  "model": "M5",
+  "seed": 0,
+  "rgb_normalization": "identity",
+  "training_complete": true,
+  "evaluations": [
+    {
+      "epoch": 50,
+      "episodes": 50,
+      "successes": 48,
+      "success_rate": 0.96,
+      "complete": true
+    },
+    {
+      "epoch": 100,
+      "episodes": 50,
+      "successes": 48,
+      "success_rate": 0.96,
+      "complete": true
+    },
+    {
+      "epoch": 150,
+      "episodes": 50,
+      "successes": 50,
+      "success_rate": 1.0,
+      "complete": true
+    },
+    {
+      "epoch": 200,
+      "episodes": 50,
+      "successes": 50,
+      "success_rate": 1.0,
+      "complete": true
+    },
+    {
+      "epoch": 250,
+      "episodes": 50,
+      "successes": 50,
+      "success_rate": 1.0,
+      "complete": true
+    }
+  ],
+  "best_epoch": 150,
+  "best_success_rate": 1.0,
+  "complete": true
+}

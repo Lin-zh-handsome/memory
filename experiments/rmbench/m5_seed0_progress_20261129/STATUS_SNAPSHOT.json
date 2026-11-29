@@ -1,5 +1,5 @@
 {
-  "time": "2026-11-29T16:04:22.323310+08:00",
+  "time": "2026-11-29T19:15:19.320500+08:00",
   "tasks": [
     {
       "task": "put_back_block",
@@ -50,8 +50,7 @@
         "step": 75000,
         "total_loss": 0.0010765274055302143
       },
-      "epochs_complete": 250,
-      "last_epoch_seconds": "314.9160818941891"
+      "epochs_complete": 250
     },
     {
       "task": "swap_blocks",
@@ -87,9 +86,9 @@
         },
         {
           "epoch": 250,
-          "complete": false,
-          "episodes": 36,
-          "successes": 36,
+          "complete": true,
+          "episodes": 50,
+          "successes": 50,
           "duplicate_conflicts": []
         }
       ],
@@ -102,8 +101,7 @@
         "step": 125000,
         "total_loss": 0.0015266021946445107
       },
-      "epochs_complete": 250,
-      "last_epoch_seconds": "135.1773306503892"
+      "epochs_complete": 250
     },
     {
       "task": "battery_try",
@@ -140,19 +138,21 @@
         {
           "epoch": 250,
           "complete": false,
-          "episodes": 0,
-          "successes": 0,
+          "episodes": 8,
+          "successes": 8,
           "duplicate_conflicts": []
         }
       ],
-      "training_marker": null,
-      "latest_training_step": {
-        "epoch": 236,
-        "step": 130000,
-        "total_loss": 0.00028443033806979656
+      "training_marker": {
+        "epoch": 250,
+        "updates": 138250
       },
-      "epochs_complete": 235,
-      "last_epoch_seconds": "1714.6149575030431"
+      "latest_training_step": {
+        "epoch": 250,
+        "step": 138200,
+        "total_loss": 9.188852709485218e-05
+      },
+      "epochs_complete": 250
     },
     {
       "task": "cover_blocks",
@@ -203,8 +203,7 @@
         "step": 204500,
         "total_loss": 0.0001821582263801247
       },
-      "epochs_complete": 250,
-      "last_epoch_seconds": "67.1749523524195"
+      "epochs_complete": 250
     },
     {
       "task": "observe_and_pickup",
@@ -255,8 +254,7 @@
         "step": 37500,
         "total_loss": 0.00046625244431197643
       },
-      "epochs_complete": 250,
-      "last_epoch_seconds": "140.52359175123274"
+      "epochs_complete": 250
     },
     {
       "task": "rearrange_blocks",
@@ -307,8 +305,7 @@
         "step": 87500,
         "total_loss": 0.0002033852506428957
       },
-      "epochs_complete": 250,
-      "last_epoch_seconds": "527.0022768992931"
+      "epochs_complete": 250
     },
     {
       "task": "swap_T",
@@ -359,8 +356,7 @@
         "step": 75000,
         "total_loss": 0.0003176261088810861
       },
-      "epochs_complete": 250,
-      "last_epoch_seconds": "739.5395159348845"
+      "epochs_complete": 250
     },
     {
       "task": "blocks_ranking_try",
@@ -404,12 +400,11 @@
       ],
       "training_marker": null,
       "latest_training_step": {
-        "epoch": 74,
-        "step": 86200,
-        "total_loss": 0.0009630427812226117
+        "epoch": 88,
+        "step": 101900,
+        "total_loss": 0.0036765614058822393
       },
-      "epochs_complete": 74,
-      "last_epoch_seconds": "2100.084215722978"
+      "epochs_complete": 87
     },
     {
       "task": "press_button",
@@ -432,8 +427,8 @@
         {
           "epoch": 150,
           "complete": false,
-          "episodes": 16,
-          "successes": 0,
+          "episodes": 40,
+          "successes": 1,
           "duplicate_conflicts": []
         },
         {
@@ -453,17 +448,16 @@
       ],
       "training_marker": null,
       "latest_training_step": {
-        "epoch": 165,
-        "step": 70700,
-        "total_loss": 0.0005245802458375692
+        "epoch": 201,
+        "step": 86100,
+        "total_loss": 0.0006380072445608675
       },
-      "epochs_complete": 164,
-      "last_epoch_seconds": "809.2370529873297"
+      "epochs_complete": 200
     }
   ],
-  "training_complete_tasks": 6,
-  "fully_complete_tasks": 5,
-  "complete_eval_nodes": 36,
+  "training_complete_tasks": 7,
+  "fully_complete_tasks": 6,
+  "complete_eval_nodes": 37,
   "resources": {
     "gpu_indices": [
       5,
@@ -474,11 +468,11 @@
       "5": 4,
       "6": 3
     },
-    "active_training_jobs": 3,
-    "active_evaluation_jobs": 4,
+    "active_training_jobs": 2,
+    "active_evaluation_jobs": 5,
     "gpu_utilization_percent": {
       "5": 100,
-      "6": 100
+      "6": 99
     }
   }
 }
