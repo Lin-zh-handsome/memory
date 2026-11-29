@@ -1,0 +1,18 @@
+{
+  "metric": "mean of 9 patch-wise cosine similarities, same as current auxiliary cosine loss",
+  "repeated_press": {
+    "pairs": 298,
+    "median_cosine": 0.9999701564266974,
+    "mean_cosine": 0.999966780315741,
+    "min_cosine": 0.9998958723003469
+  },
+  "phase_change": {
+    "pairs": 100,
+    "median_cosine": 0.9488252698406738,
+    "mean_cosine": 0.9458629652339772
+  },
+  "repeated_press_max_single_patch_error": {
+    "median": 5.59445919893764e-05,
+    "max": 0.00027636820360898984
+  }
+}

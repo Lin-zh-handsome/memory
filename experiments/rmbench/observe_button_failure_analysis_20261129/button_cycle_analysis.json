@@ -1,0 +1,12 @@
+{
+  "episodes": 50,
+  "final_regular_counts_wrong": 49,
+  "regular_counts_ever_exact_before_confirmation": 1,
+  "episodes_with_rapid_regular_count_increments": 0,
+  "episodes_with_regular_count_jump_gt1_per_observation": 0,
+  "ordinary_interpress_macro_step_interval": {
+    "median": 49.0,
+    "min": 47,
+    "max": 51
+  }
+}

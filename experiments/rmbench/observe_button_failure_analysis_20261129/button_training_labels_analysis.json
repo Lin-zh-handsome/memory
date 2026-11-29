@@ -1,0 +1,87 @@
+{
+  "event_count": 448,
+  "demo_count": 50,
+  "feature_shape": [
+    448,
+    9,
+    512
+  ],
+  "train_target_pair_counts": {
+    "[2, 7]": 1,
+    "[3, 5]": 1,
+    "[5, 5]": 1,
+    "[1, 5]": 2,
+    "[7, 3]": 2,
+    "[2, 6]": 1,
+    "[9, 1]": 6,
+    "[8, 1]": 3,
+    "[3, 4]": 3,
+    "[1, 9]": 1,
+    "[5, 3]": 3,
+    "[4, 5]": 2,
+    "[1, 7]": 2,
+    "[5, 2]": 1,
+    "[5, 1]": 4,
+    "[4, 4]": 2,
+    "[2, 4]": 1,
+    "[8, 2]": 1,
+    "[6, 4]": 1,
+    "[6, 1]": 4,
+    "[1, 2]": 1,
+    "[6, 2]": 1,
+    "[2, 5]": 1,
+    "[7, 1]": 1,
+    "[7, 2]": 1,
+    "[2, 1]": 1,
+    "[1, 8]": 1,
+    "[4, 3]": 1
+  },
+  "repeat_press_goal_cosine": {
+    "pairs": 298,
+    "min": 0.9998958723011157,
+    "median": 0.9999701564258796,
+    "mean": 0.9999667803157551,
+    "max": 0.999991835834649
+  },
+  "different_phase_goal_cosine": {
+    "pairs": 100,
+    "min": 0.9235621485235883,
+    "median": 0.9488252692421222,
+    "mean": 0.9458629654117529,
+    "max": 0.9602607127291811
+  },
+  "example_episode0_targets": [
+    2,
+    7
+  ],
+  "example_events": [
+    {
+      "event_id": 0,
+      "start_frame": 0,
+      "end_frame": 76,
+      "goal_frame_index": 64,
+      "description": "Press the left button one time."
+    },
+    {
+      "event_id": 1,
+      "start_frame": 76,
+      "end_frame": 125,
+      "goal_frame_index": 113,
+      "description": "Press the left button one time."
+    },
+    {
+      "event_id": 2,
+      "start_frame": 125,
+      "end_frame": 185,
+      "goal_frame_index": 174,
+      "description": "Press the middle button one time."
+    },
+    {
+      "event_id": 3,
+      "start_frame": 185,
+      "end_frame": 232,
+      "goal_frame_index": 221,
+      "description": "Press the middle button one time."
+    }
+  ]
+}

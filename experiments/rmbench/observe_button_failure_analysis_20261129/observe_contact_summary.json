@@ -1,0 +1,102 @@
+{
+  "new_replays": 2,
+  "reused_prior_diagnostic_cases": 2,
+  "cases": [
+    {
+      "seed": 100000,
+      "source": "new same-weight passive full 250-step replay",
+      "target_index": 3,
+      "target_model": [
+        "012_bell",
+        0
+      ],
+      "first_contact_step": 87,
+      "first_contact_indices": [
+        4
+      ],
+      "first_contact_models": [
+        [
+          "009_toycar",
+          0
+        ]
+      ],
+      "invalid_early_motion": false,
+      "success": false,
+      "failure_category": "first_contact_wrong_object",
+      "target_final_height_m": 0.7406893372535706,
+      "official_success_height_threshold_m": 0.8
+    },
+    {
+      "seed": 100001,
+      "source": "new same-weight passive full 250-step replay",
+      "target_index": 4,
+      "target_model": [
+        "011_stapler",
+        5
+      ],
+      "first_contact_step": 103,
+      "first_contact_indices": [
+        0
+      ],
+      "first_contact_models": [
+        [
+          "013_playingcards",
+          1
+        ]
+      ],
+      "invalid_early_motion": false,
+      "success": false,
+      "failure_category": "first_contact_wrong_object",
+      "target_final_height_m": 0.7408462166786194,
+      "official_success_height_threshold_m": 0.8
+    },
+    {
+      "seed": 100028,
+      "source": "prior paired cue-intervention diagnosis; reused, not rerun",
+      "target_index": 3,
+      "target_model": [
+        "011_stapler",
+        4
+      ],
+      "first_contact_step": 145,
+      "first_contact_indices": [
+        0
+      ],
+      "first_contact_models": [
+        [
+          "009_toycar",
+          0
+        ]
+      ],
+      "invalid_early_motion": false,
+      "success": false,
+      "failure_category": "first_contact_wrong_object",
+      "cue_swap_did_not_change_first_choice": true
+    },
+    {
+      "seed": 100029,
+      "source": "prior paired cue-intervention diagnosis; reused, not rerun",
+      "target_index": 1,
+      "target_model": [
+        "012_bell",
+        1
+      ],
+      "first_contact_step": 72,
+      "first_contact_indices": [
+        4
+      ],
+      "first_contact_models": [
+        [
+          "010_mouse",
+          2
+        ]
+      ],
+      "invalid_early_motion": false,
+      "success": false,
+      "failure_category": "first_contact_wrong_object",
+      "cue_swap_did_not_change_first_choice": true
+    }
+  ],
+  "first_choice_wrong_in_reviewed_diagnostic_cases": 4,
+  "all_cases_not_an_estimate_of_47_failure_distribution": true
+}
