@@ -1,5 +1,5 @@
 {
-  "completed": 3,
+  "completed": 6,
   "tasks": [
     {
       "task": "put_back_block",
@@ -17,7 +17,12 @@
         50,
         50
       ],
-      "best_success_rate": 1.0
+      "best_success_rate": 1.0,
+      "best_complete_checkpoint": {
+        "epoch": 50,
+        "successes": 50,
+        "success_rate": 1.0
+      }
     },
     {
       "task": "swap_blocks",
@@ -25,17 +30,22 @@
       "previous_root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/swap_blocks/seed0",
       "rgb_normalization": "identity",
       "reused_complete": false,
-      "training_complete": false,
-      "epoch_complete": 2,
-      "evaluation_complete": false,
+      "training_complete": true,
+      "epoch_complete": 250,
+      "evaluation_complete": true,
       "counts": [
-        null,
-        null,
-        null,
-        null,
-        null
+        48,
+        48,
+        50,
+        50,
+        50
       ],
-      "best_success_rate": null
+      "best_success_rate": 1.0,
+      "best_complete_checkpoint": {
+        "epoch": 150,
+        "successes": 50,
+        "success_rate": 1.0
+      }
     },
     {
       "task": "battery_try",
@@ -43,17 +53,22 @@
       "previous_root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/battery_try/seed0",
       "rgb_normalization": "identity",
       "reused_complete": false,
-      "training_complete": false,
-      "epoch_complete": 1,
+      "training_complete": true,
+      "epoch_complete": 250,
       "evaluation_complete": false,
       "counts": [
-        null,
-        null,
-        null,
-        null,
+        17,
+        42,
+        46,
+        47,
         null
       ],
-      "best_success_rate": null
+      "best_success_rate": null,
+      "best_complete_checkpoint": {
+        "epoch": 200,
+        "successes": 47,
+        "success_rate": 0.94
+      }
     },
     {
       "task": "cover_blocks",
@@ -71,7 +86,12 @@
         38,
         39
       ],
-      "best_success_rate": 0.8
+      "best_success_rate": 0.8,
+      "best_complete_checkpoint": {
+        "epoch": 150,
+        "successes": 40,
+        "success_rate": 0.8
+      }
     },
     {
       "task": "observe_and_pickup",
@@ -89,7 +109,12 @@
         0,
         3
       ],
-      "best_success_rate": 0.06
+      "best_success_rate": 0.06,
+      "best_complete_checkpoint": {
+        "epoch": 250,
+        "successes": 3,
+        "success_rate": 0.06
+      }
     },
     {
       "task": "rearrange_blocks",
@@ -97,17 +122,22 @@
       "previous_root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/rearrange_blocks/seed0",
       "rgb_normalization": "identity",
       "reused_complete": false,
-      "training_complete": false,
-      "epoch_complete": 2,
-      "evaluation_complete": false,
+      "training_complete": true,
+      "epoch_complete": 250,
+      "evaluation_complete": true,
       "counts": [
-        null,
-        null,
-        null,
-        null,
-        null
+        16,
+        28,
+        50,
+        50,
+        50
       ],
-      "best_success_rate": null
+      "best_success_rate": 1.0,
+      "best_complete_checkpoint": {
+        "epoch": 150,
+        "successes": 50,
+        "success_rate": 1.0
+      }
     },
     {
       "task": "swap_T",
@@ -115,17 +145,22 @@
       "previous_root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/swap_T/seed0",
       "rgb_normalization": "identity",
       "reused_complete": false,
-      "training_complete": false,
-      "epoch_complete": 2,
-      "evaluation_complete": false,
+      "training_complete": true,
+      "epoch_complete": 250,
+      "evaluation_complete": true,
       "counts": [
-        null,
-        null,
-        null,
-        null,
-        null
+        2,
+        11,
+        23,
+        38,
+        45
       ],
-      "best_success_rate": null
+      "best_success_rate": 0.9,
+      "best_complete_checkpoint": {
+        "epoch": 250,
+        "successes": 45,
+        "success_rate": 0.9
+      }
     },
     {
       "task": "blocks_ranking_try",
@@ -134,16 +169,21 @@
       "rgb_normalization": "identity",
       "reused_complete": false,
       "training_complete": false,
-      "epoch_complete": null,
+      "epoch_complete": 92,
       "evaluation_complete": false,
       "counts": [
-        null,
+        43,
         null,
         null,
         null,
         null
       ],
-      "best_success_rate": null
+      "best_success_rate": null,
+      "best_complete_checkpoint": {
+        "epoch": 50,
+        "successes": 43,
+        "success_rate": 0.86
+      }
     },
     {
       "task": "press_button",
@@ -152,16 +192,22 @@
       "rgb_normalization": "identity",
       "reused_complete": false,
       "training_complete": false,
-      "epoch_complete": null,
+      "epoch_complete": 214,
       "evaluation_complete": false,
       "counts": [
-        null,
-        null,
+        0,
+        1,
         null,
         null,
         null
       ],
-      "best_success_rate": null
+      "best_success_rate": null,
+      "best_complete_checkpoint": {
+        "epoch": 100,
+        "successes": 1,
+        "success_rate": 0.02
+      }
     }
-  ]
+  ],
+  "snapshot_time": "2026-11-29T22:26:52.143394+08:00"
 }

@@ -1,16 +1,12 @@
 # 连续 Mamba 与情景记忆 · 研究交接
 
-## 当前执行 · M5种子0剩余六项修正RGB
+## 当前执行 · M5种子0九任务
 
-已完成旧版三项保留，其余六项重新训练完整M5。单卡四并行，官方任务规则沿原版。
+北京时间 2026-11-29T22:26:52.143394+08:00：完整完成6/9任务，训练完成7/9，完整评测37/45节点。按钮214轮、排序92轮仍在训练，电池250轮评测未完。沿用两张卡、每卡最多四槽的现有调度；本次仅同步结果与诊断，没有改变运行进程。
 
-[新版九任务进度](m5_seed0_rgb_corrected/REPORT.md) · [代码修正与历史影响](code_fixes_20261126/REPORT.md)
+[最新九任务结果](m5_seed0_progress_20261129_night/REPORT.md) · [机器可读快照](m5_seed0_progress_20261129_night/STATUS_SNAPSHOT.json) · [弱任务诊断](observe_button_failure_analysis_20261129/REPORT.md) · [待验证改进](observe_button_failure_analysis_20261129/RESEARCH_PLAN.md)
 
-## 当前发布 · 九任务四组消融
-
-北京时间 2026 年 11 月 25 日，已完成 7/108 组，M5 完成 2/27 组。方块归位 M5 五个节点均为 100%，方块交换 M5 第 50 轮为 96%。训练与评测于 07:28:42 正常停止，恢复时优先补齐 M5 的其余 25 组。
-
-[最新运行快照](m5_ablation_seeds/STATUS.md) · [正式结果总表](m5_ablation_seeds/REPORT.md) · [评测协议](m5_ablation_seeds/task_plan.md) · [代码审查发现](m5_ablation_seeds/findings.md) · [执行进度](m5_ablation_seeds/progress.md)
+[第三章计划](chapter3_planning/task_plan.md) · [第三章发现](chapter3_planning/findings.md) · [第三章进度](chapter3_planning/progress.md) · [实验计划](m5_seed0_rgb_corrected/task_plan.md) · [四模型消融计划](m5_ablation_seeds/task_plan.md)
 
 [打开网页版 ChatGPT](https://chatgpt.com/)
 
@@ -158,3 +154,11 @@ GPU 5/6共2训练+5评测，实际进程4+3，各卡上限4；训练为排序、
 
 已提出两个待验证局部改进：显式首帧记忆条件、数字/完成次数/阶段状态监督并将预测状态送入扩散条件。保留原关键帧辅助。先同起点各追加20轮、种子0、同50初态，10/50为20%验收。此次只完成诊断，未启动改进训练，正式队列及规则保持。
 [诊断与证据](observe_button_failure_analysis_20261129/REPORT.md) · [最小试验方案](observe_button_failure_analysis_20261129/RESEARCH_PLAN.md)。
+
+## 2026-11-29T22:26:52.143394+08:00 当前结果发布
+
+M5种子0九任务完整完成6/9项，训练完成7/9项，完整评测37/45节点。按钮已训练214轮，150轮已评46/50、成功1，200轮已评16/50、成功0；排序92轮，50轮43/50；电池250轮已评30/50、成功28，尚未评完。其余六项完整五节点结果保持。
+
+本次按种子合并并行评测分段，保留未完成状态；未改模型、训练预算、任务规则或运行进程。第三视角视频的数字截断不能当作头相机输入缺失；四条训练样例数字可见，数字识别准确率尚未验证。两项局部改进均未实施。
+
+[本次快照](m5_seed0_progress_20261129_night/REPORT.md) · [失败诊断](observe_button_failure_analysis_20261129/REPORT.md)。

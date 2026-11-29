@@ -1,214 +1,3049 @@
 {
-  "time": "2026-11-27T20:12:11.467213+08:00",
+  "time": "2026-11-29T22:26:52.143394+08:00",
+  "model": "M5",
+  "training_seed": 0,
   "tasks": [
     {
       "task": "put_back_block",
-      "version": "old",
-      "completed_epoch": 250,
+      "name": "方块归位",
+      "rgb": "range",
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/put_back_block/seed0",
+      "training_marker": {
+        "epoch": 250,
+        "updates": 75000
+      },
+      "epochs_complete": 250,
+      "latest_training_metrics": {
+        "epoch": 250,
+        "global_step": 75000,
+        "total_loss": 0.0008109827917858375,
+        "ddpm_loss": 0.0008104779916024009,
+        "goal_loss": 3.0022202839980315e-05
+      },
+      "training_complete": true,
       "evaluations": [
         {
           "epoch": 50,
           "episodes": 50,
           "successes": 50,
-          "complete": true
+          "complete": true,
+          "success_rate": 1.0,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/put_back_block/seed0/evaluation/M5/epoch_050/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 50,
+                "episodes": 50,
+                "complete": true,
+                "successes": 50,
+                "success_rate": 1.0,
+                "steps": 17258,
+                "replans": 2182,
+                "observe_seconds": 170.48435926344246,
+                "predict_seconds": 1111.1445419099182,
+                "render_pci": "5d:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "5d:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
         },
         {
           "epoch": 100,
           "episodes": 50,
           "successes": 50,
-          "complete": true
+          "complete": true,
+          "success_rate": 1.0,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/put_back_block/seed0/evaluation/M5/epoch_100/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 100,
+                "episodes": 50,
+                "complete": true,
+                "successes": 50,
+                "success_rate": 1.0,
+                "steps": 17207,
+                "replans": 2175,
+                "observe_seconds": 165.88418862689286,
+                "predict_seconds": 1094.4948932267725,
+                "render_pci": "5d:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "5d:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
         },
         {
           "epoch": 150,
           "episodes": 50,
           "successes": 50,
-          "complete": true
+          "complete": true,
+          "success_rate": 1.0,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/put_back_block/seed0/evaluation/M5/epoch_150/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 150,
+                "episodes": 50,
+                "complete": true,
+                "successes": 50,
+                "success_rate": 1.0,
+                "steps": 17206,
+                "replans": 2176,
+                "observe_seconds": 2272.941769439727,
+                "predict_seconds": 9804.711067235097,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "18:00.0",
+                  "5d:00.0",
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/put_back_block/seed0/evaluation/M5/epoch_150/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 150,
+                "episodes": 24,
+                "complete": true,
+                "successes": 24,
+                "success_rate": null,
+                "steps": 8251,
+                "replans": 1046,
+                "observe_seconds": 2185.93906006217,
+                "predict_seconds": 9235.174191304483,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "18:00.0",
+                  "5d:00.0",
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
         },
         {
           "epoch": 200,
           "episodes": 50,
           "successes": 50,
-          "complete": true
+          "complete": true,
+          "success_rate": 1.0,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/put_back_block/seed0/evaluation/M5/epoch_200/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 200,
+                "episodes": 50,
+                "complete": true,
+                "successes": 50,
+                "success_rate": 1.0,
+                "steps": 17211,
+                "replans": 2178,
+                "observe_seconds": 4815.82066115737,
+                "predict_seconds": 18017.68514442537,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "18:00.0",
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/put_back_block/seed0/evaluation/M5/epoch_200/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 200,
+                "episodes": 26,
+                "complete": true,
+                "successes": 26,
+                "success_rate": null,
+                "steps": 8952,
+                "replans": 1131,
+                "observe_seconds": 2383.619670582935,
+                "predict_seconds": 8816.689052227885,
+                "render_pci": "18:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "18:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/put_back_block/seed0/evaluation/M5/epoch_200/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 200,
+                "episodes": 24,
+                "complete": true,
+                "successes": 24,
+                "success_rate": null,
+                "steps": 8259,
+                "replans": 1047,
+                "observe_seconds": 2432.2009905744344,
+                "predict_seconds": 9200.996092197485,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "18:00.0",
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
         },
         {
           "epoch": 250,
           "episodes": 50,
           "successes": 50,
-          "complete": true
+          "complete": true,
+          "success_rate": 1.0,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/put_back_block/seed0/evaluation/M5/epoch_250/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 250,
+                "episodes": 50,
+                "complete": true,
+                "successes": 50,
+                "success_rate": 1.0,
+                "steps": 17210,
+                "replans": 2180,
+                "observe_seconds": 510.3317284351215,
+                "predict_seconds": 3720.6644829167053,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/put_back_block/seed0/evaluation/M5/epoch_250/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 250,
+                "episodes": 26,
+                "complete": true,
+                "successes": 26,
+                "success_rate": null,
+                "steps": 8951,
+                "replans": 1132,
+                "observe_seconds": 255.47285083588213,
+                "predict_seconds": 1834.44118562527,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/put_back_block/seed0/evaluation/M5/epoch_250/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 250,
+                "episodes": 24,
+                "complete": true,
+                "successes": 24,
+                "success_rate": null,
+                "steps": 8259,
+                "replans": 1048,
+                "observe_seconds": 254.85887759923935,
+                "predict_seconds": 1886.2232972914353,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
         }
       ],
-      "complete": true
+      "complete_eval_nodes": 5,
+      "fully_complete": true,
+      "best_complete_node": {
+        "epoch": 50,
+        "successes": 50,
+        "success_rate": 1.0
+      }
     },
     {
       "task": "swap_blocks",
-      "version": "corrected",
-      "completed_epoch": 140,
+      "name": "方块交换",
+      "rgb": "identity",
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_blocks/seed0",
+      "training_marker": {
+        "epoch": 250,
+        "updates": 125000
+      },
+      "epochs_complete": 250,
+      "latest_training_metrics": {
+        "epoch": 250,
+        "global_step": 125000,
+        "total_loss": 0.0009040227383659604,
+        "ddpm_loss": 0.0009027207139615238,
+        "goal_loss": 8.149352818235758e-05
+      },
+      "training_complete": true,
       "evaluations": [
         {
           "epoch": 50,
           "episodes": 50,
           "successes": 48,
-          "complete": true
+          "complete": true,
+          "success_rate": 0.96,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_blocks/seed0/evaluation/M5/epoch_050/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 50,
+                "episodes": 50,
+                "complete": true,
+                "successes": 48,
+                "success_rate": 0.96,
+                "steps": 30942,
+                "replans": 3876,
+                "observe_seconds": 774.8959652725607,
+                "predict_seconds": 5787.626651679166,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_blocks/seed0/evaluation/M5/epoch_050/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 50,
+                "episodes": 26,
+                "complete": true,
+                "successes": 25,
+                "success_rate": null,
+                "steps": 16118,
+                "replans": 2019,
+                "observe_seconds": 447.6162516558543,
+                "predict_seconds": 3184.00261823833,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_blocks/seed0/evaluation/M5/epoch_050/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 50,
+                "episodes": 24,
+                "complete": true,
+                "successes": 23,
+                "success_rate": null,
+                "steps": 14824,
+                "replans": 1857,
+                "observe_seconds": 327.27971361670643,
+                "predict_seconds": 2603.624033440836,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
         },
         {
           "epoch": 100,
-          "episodes": 18,
-          "successes": 17,
-          "complete": false
+          "episodes": 50,
+          "successes": 48,
+          "complete": true,
+          "success_rate": 0.96,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_blocks/seed0/evaluation/M5/epoch_100/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 100,
+                "episodes": 50,
+                "complete": true,
+                "successes": 48,
+                "success_rate": 0.96,
+                "steps": 30832,
+                "replans": 3861,
+                "observe_seconds": 782.2894762484357,
+                "predict_seconds": 5510.221397603862,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0",
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_blocks/seed0/evaluation/M5/epoch_100/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 100,
+                "episodes": 26,
+                "complete": true,
+                "successes": 25,
+                "success_rate": null,
+                "steps": 16075,
+                "replans": 2013,
+                "observe_seconds": 319.6584640368819,
+                "predict_seconds": 2446.1247017933056,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0",
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_blocks/seed0/evaluation/M5/epoch_100/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 100,
+                "episodes": 24,
+                "complete": true,
+                "successes": 23,
+                "success_rate": null,
+                "steps": 14757,
+                "replans": 1848,
+                "observe_seconds": 462.63101221155375,
+                "predict_seconds": 3064.0966958105564,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
+        },
+        {
+          "epoch": 150,
+          "episodes": 50,
+          "successes": 50,
+          "complete": true,
+          "success_rate": 1.0,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_blocks/seed0/evaluation/M5/epoch_150/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 150,
+                "episodes": 50,
+                "complete": true,
+                "successes": 50,
+                "success_rate": 1.0,
+                "steps": 29981,
+                "replans": 3759,
+                "observe_seconds": 586.0738279251382,
+                "predict_seconds": 4377.703434376977,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0",
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_blocks/seed0/evaluation/M5/epoch_150/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 150,
+                "episodes": 26,
+                "complete": true,
+                "successes": 26,
+                "success_rate": null,
+                "steps": 15657,
+                "replans": 1963,
+                "observe_seconds": 377.87919920589775,
+                "predict_seconds": 3198.223739877343,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_blocks/seed0/evaluation/M5/epoch_150/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 150,
+                "episodes": 24,
+                "complete": true,
+                "successes": 24,
+                "success_rate": null,
+                "steps": 14324,
+                "replans": 1796,
+                "observe_seconds": 208.19462871924043,
+                "predict_seconds": 1179.4796944996342,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
+        },
+        {
+          "epoch": 200,
+          "episodes": 50,
+          "successes": 50,
+          "complete": true,
+          "success_rate": 1.0,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_blocks/seed0/evaluation/M5/epoch_200/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 200,
+                "episodes": 50,
+                "complete": true,
+                "successes": 50,
+                "success_rate": 1.0,
+                "steps": 30028,
+                "replans": 3765,
+                "observe_seconds": 531.4171467348933,
+                "predict_seconds": 4017.7606832943857,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0",
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_blocks/seed0/evaluation/M5/epoch_200/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 200,
+                "episodes": 26,
+                "complete": true,
+                "successes": 26,
+                "success_rate": null,
+                "steps": 15660,
+                "replans": 1964,
+                "observe_seconds": 349.19940983038396,
+                "predict_seconds": 2936.934793394059,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_blocks/seed0/evaluation/M5/epoch_200/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 200,
+                "episodes": 24,
+                "complete": true,
+                "successes": 24,
+                "success_rate": null,
+                "steps": 14368,
+                "replans": 1801,
+                "observe_seconds": 182.21773690450937,
+                "predict_seconds": 1080.8258899003267,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
+        },
+        {
+          "epoch": 250,
+          "episodes": 50,
+          "successes": 50,
+          "complete": true,
+          "success_rate": 1.0,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_blocks/seed0/evaluation/M5/epoch_250/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 250,
+                "episodes": 50,
+                "complete": true,
+                "successes": 50,
+                "success_rate": 1.0,
+                "steps": 29925,
+                "replans": 3754,
+                "observe_seconds": 1010.1661793561652,
+                "predict_seconds": 8724.66332144104,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_blocks/seed0/evaluation/M5/epoch_250/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 250,
+                "episodes": 26,
+                "complete": true,
+                "successes": 26,
+                "success_rate": null,
+                "steps": 15558,
+                "replans": 1952,
+                "observe_seconds": 509.1190143208951,
+                "predict_seconds": 4352.635371759534,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_blocks/seed0/evaluation/M5/epoch_250/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 250,
+                "episodes": 24,
+                "complete": true,
+                "successes": 24,
+                "success_rate": null,
+                "steps": 14367,
+                "replans": 1802,
+                "observe_seconds": 501.04716503527015,
+                "predict_seconds": 4372.027949681506,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
         }
       ],
-      "complete": false
+      "complete_eval_nodes": 5,
+      "fully_complete": true,
+      "best_complete_node": {
+        "epoch": 150,
+        "successes": 50,
+        "success_rate": 1.0
+      }
     },
     {
       "task": "battery_try",
-      "version": "corrected",
-      "completed_epoch": 125,
+      "name": "电池试插",
+      "rgb": "identity",
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/battery_try/seed0",
+      "training_marker": {
+        "epoch": 250,
+        "updates": 138250
+      },
+      "epochs_complete": 250,
+      "latest_training_metrics": {
+        "epoch": 250,
+        "global_step": 138250,
+        "total_loss": 0.0005372559645134859,
+        "ddpm_loss": 0.0005346142783637031,
+        "goal_loss": 0.00018980800704801579
+      },
+      "training_complete": true,
       "evaluations": [
         {
           "epoch": 50,
-          "episodes": 12,
-          "successes": 3,
-          "complete": false
+          "episodes": 50,
+          "successes": 17,
+          "complete": true,
+          "success_rate": 0.34,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/battery_try/seed0/evaluation/M5/epoch_050/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 50,
+                "episodes": 50,
+                "complete": true,
+                "successes": 17,
+                "success_rate": 0.34,
+                "steps": 42666,
+                "replans": 5342,
+                "observe_seconds": 1137.4749418115243,
+                "predict_seconds": 7550.642210873775,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0",
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/battery_try/seed0/evaluation/M5/epoch_050/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 50,
+                "episodes": 26,
+                "complete": true,
+                "successes": 8,
+                "success_rate": null,
+                "steps": 22641,
+                "replans": 2834,
+                "observe_seconds": 813.865827459842,
+                "predict_seconds": 5634.656862238422,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/battery_try/seed0/evaluation/M5/epoch_050/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 50,
+                "episodes": 24,
+                "complete": true,
+                "successes": 9,
+                "success_rate": null,
+                "steps": 20025,
+                "replans": 2508,
+                "observe_seconds": 323.60911435168236,
+                "predict_seconds": 1915.9853486353531,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
+        },
+        {
+          "epoch": 100,
+          "episodes": 50,
+          "successes": 42,
+          "complete": true,
+          "success_rate": 0.84,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/battery_try/seed0/evaluation/M5/epoch_100/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 100,
+                "episodes": 50,
+                "complete": true,
+                "successes": 42,
+                "success_rate": 0.84,
+                "steps": 32078,
+                "replans": 4028,
+                "observe_seconds": 1044.1540529262275,
+                "predict_seconds": 6726.865435352549,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0",
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/battery_try/seed0/evaluation/M5/epoch_100/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 100,
+                "episodes": 26,
+                "complete": true,
+                "successes": 23,
+                "success_rate": null,
+                "steps": 16606,
+                "replans": 2087,
+                "observe_seconds": 749.34450247325,
+                "predict_seconds": 4976.486602464691,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/battery_try/seed0/evaluation/M5/epoch_100/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 100,
+                "episodes": 24,
+                "complete": true,
+                "successes": 19,
+                "success_rate": null,
+                "steps": 15472,
+                "replans": 1941,
+                "observe_seconds": 294.8095504529774,
+                "predict_seconds": 1750.3788328878582,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
+        },
+        {
+          "epoch": 150,
+          "episodes": 50,
+          "successes": 46,
+          "complete": true,
+          "success_rate": 0.92,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/battery_try/seed0/evaluation/M5/epoch_150/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 150,
+                "episodes": 50,
+                "complete": true,
+                "successes": 46,
+                "success_rate": 0.92,
+                "steps": 30365,
+                "replans": 3816,
+                "observe_seconds": 1135.867877018638,
+                "predict_seconds": 8099.9240836510435,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/battery_try/seed0/evaluation/M5/epoch_150/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 150,
+                "episodes": 26,
+                "complete": true,
+                "successes": 23,
+                "success_rate": null,
+                "steps": 16378,
+                "replans": 2058,
+                "observe_seconds": 563.3059280328453,
+                "predict_seconds": 3960.676294730976,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/battery_try/seed0/evaluation/M5/epoch_150/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 150,
+                "episodes": 24,
+                "complete": true,
+                "successes": 23,
+                "success_rate": null,
+                "steps": 13987,
+                "replans": 1758,
+                "observe_seconds": 572.5619489857927,
+                "predict_seconds": 4139.247788920067,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
+        },
+        {
+          "epoch": 200,
+          "episodes": 50,
+          "successes": 47,
+          "complete": true,
+          "success_rate": 0.94,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/battery_try/seed0/evaluation/M5/epoch_200/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 200,
+                "episodes": 50,
+                "complete": true,
+                "successes": 47,
+                "success_rate": 0.94,
+                "steps": 29543,
+                "replans": 3715,
+                "observe_seconds": 842.5294390218332,
+                "predict_seconds": 5860.555012323894,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/battery_try/seed0/evaluation/M5/epoch_200/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 200,
+                "episodes": 26,
+                "complete": true,
+                "successes": 24,
+                "success_rate": null,
+                "steps": 15573,
+                "replans": 1958,
+                "observe_seconds": 575.5203870814294,
+                "predict_seconds": 3849.412190726958,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/battery_try/seed0/evaluation/M5/epoch_200/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 200,
+                "episodes": 24,
+                "complete": true,
+                "successes": 23,
+                "success_rate": null,
+                "steps": 13970,
+                "replans": 1757,
+                "observe_seconds": 267.0090519404039,
+                "predict_seconds": 2011.1428215969354,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
+        },
+        {
+          "epoch": 250,
+          "episodes": 30,
+          "successes": 28,
+          "complete": false,
+          "success_rate": null,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/battery_try/seed0/evaluation/M5/epoch_250/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 250,
+                "episodes": 16,
+                "complete": false,
+                "successes": 15,
+                "success_rate": null,
+                "steps": 9497,
+                "replans": 1193,
+                "observe_seconds": 895.8377754399553,
+                "predict_seconds": 6316.290775301866,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/battery_try/seed0/evaluation/M5/epoch_250/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 250,
+                "episodes": 16,
+                "complete": false,
+                "successes": 15,
+                "success_rate": null,
+                "steps": 9497,
+                "replans": 1193,
+                "observe_seconds": 895.8377754399553,
+                "predict_seconds": 6316.290775301866,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/battery_try/seed0/evaluation/M5/epoch_250/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 250,
+                "episodes": 14,
+                "complete": false,
+                "successes": 13,
+                "success_rate": null,
+                "steps": 8386,
+                "replans": 1054,
+                "observe_seconds": 722.3521368075162,
+                "predict_seconds": 5639.609114514664,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
         }
       ],
-      "complete": false
+      "complete_eval_nodes": 4,
+      "fully_complete": false,
+      "best_complete_node": {
+        "epoch": 200,
+        "successes": 47,
+        "success_rate": 0.94
+      }
     },
     {
       "task": "cover_blocks",
-      "version": "old",
-      "completed_epoch": 250,
+      "name": "方块覆盖",
+      "rgb": "range",
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_goal_spatial_r3m",
+      "training_marker": {
+        "epoch": 250,
+        "updates": 204500
+      },
+      "epochs_complete": 250,
+      "latest_training_metrics": {
+        "epoch": 250,
+        "global_step": 204500,
+        "total_loss": 0.0005435576609464671,
+        "ddpm_loss": 0.0005169118603551048,
+        "goal_loss": 0.00179635284158062
+      },
+      "training_complete": true,
       "evaluations": [
         {
           "epoch": 50,
           "episodes": 50,
           "successes": 7,
-          "complete": true
+          "complete": true,
+          "success_rate": 0.14,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_goal_spatial_r3m/evaluation/M5/epoch_050/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 50,
+                "episodes": 50,
+                "complete": true,
+                "successes": 7,
+                "success_rate": 0.14,
+                "steps": 71311,
+                "replans": 8939,
+                "observe_seconds": 814.2733768317848,
+                "predict_seconds": 4758.279513021,
+                "render_pci": "18:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "18:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
         },
         {
           "epoch": 100,
           "episodes": 50,
           "successes": 10,
-          "complete": true
+          "complete": true,
+          "success_rate": 0.2,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_goal_spatial_r3m/evaluation/M5/epoch_100/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 100,
+                "episodes": 50,
+                "complete": true,
+                "successes": 10,
+                "success_rate": 0.2,
+                "steps": 69656,
+                "replans": 8731,
+                "observe_seconds": 842.1934634214267,
+                "predict_seconds": 4689.818461479619,
+                "render_pci": "18:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "18:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
         },
         {
           "epoch": 150,
           "episodes": 50,
           "successes": 40,
-          "complete": true
+          "complete": true,
+          "success_rate": 0.8,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_goal_spatial_r3m/evaluation/M5/epoch_150/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 150,
+                "episodes": 50,
+                "complete": true,
+                "successes": 40,
+                "success_rate": 0.8,
+                "steps": 53631,
+                "replans": 6728,
+                "observe_seconds": 642.1186069305986,
+                "predict_seconds": 3679.0584728233516,
+                "render_pci": "18:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "18:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
         },
         {
           "epoch": 200,
           "episodes": 50,
           "successes": 38,
-          "complete": true
+          "complete": true,
+          "success_rate": 0.76,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_goal_spatial_r3m/evaluation/M5/epoch_200/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 200,
+                "episodes": 50,
+                "complete": true,
+                "successes": 38,
+                "success_rate": 0.76,
+                "steps": 54448,
+                "replans": 6830,
+                "observe_seconds": 128.82099319808185,
+                "predict_seconds": 2815.003627238795,
+                "render_pci": "2a:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "2a:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
         },
         {
           "epoch": 250,
           "episodes": 50,
           "successes": 39,
-          "complete": true
+          "complete": true,
+          "success_rate": 0.78,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_goal_spatial_r3m/evaluation/M5/epoch_250/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 250,
+                "episodes": 50,
+                "complete": true,
+                "successes": 39,
+                "success_rate": 0.78,
+                "steps": 54045,
+                "replans": 6781,
+                "observe_seconds": 138.71868260856718,
+                "predict_seconds": 2903.0175172686577,
+                "render_pci": "18:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "18:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
         }
       ],
-      "complete": true
+      "complete_eval_nodes": 5,
+      "fully_complete": true,
+      "best_complete_node": {
+        "epoch": 150,
+        "successes": 40,
+        "success_rate": 0.8
+      }
     },
     {
       "task": "observe_and_pickup",
-      "version": "old",
-      "completed_epoch": 250,
+      "name": "观察后抓取",
+      "rgb": "range",
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/observe_and_pickup/seed0",
+      "training_marker": {
+        "epoch": 250,
+        "updates": 37500
+      },
+      "epochs_complete": 250,
+      "latest_training_metrics": {
+        "epoch": 250,
+        "global_step": 37500,
+        "total_loss": 0.002408415836049473,
+        "ddpm_loss": 0.0020867166856425035,
+        "goal_loss": 0.01791345674102333
+      },
+      "training_complete": true,
       "evaluations": [
         {
           "epoch": 50,
           "episodes": 50,
           "successes": 1,
-          "complete": true
+          "complete": true,
+          "success_rate": 0.02,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/observe_and_pickup/seed0/evaluation/M5/epoch_050/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 50,
+                "episodes": 50,
+                "complete": true,
+                "successes": 1,
+                "success_rate": 0.02,
+                "steps": 12443,
+                "replans": 1593,
+                "observe_seconds": 261.7124710921198,
+                "predict_seconds": 1847.9150775521994,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0",
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/observe_and_pickup/seed0/evaluation/M5/epoch_050/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 50,
+                "episodes": 26,
+                "complete": true,
+                "successes": 0,
+                "success_rate": null,
+                "steps": 6500,
+                "replans": 832,
+                "observe_seconds": 169.20294788200408,
+                "predict_seconds": 1340.1255703931674,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/observe_and_pickup/seed0/evaluation/M5/epoch_050/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 50,
+                "episodes": 24,
+                "complete": true,
+                "successes": 1,
+                "success_rate": null,
+                "steps": 5943,
+                "replans": 761,
+                "observe_seconds": 92.50952321011573,
+                "predict_seconds": 507.7895071590319,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
         },
         {
           "epoch": 100,
           "episodes": 50,
           "successes": 0,
-          "complete": true
+          "complete": true,
+          "success_rate": 0.0,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/observe_and_pickup/seed0/evaluation/M5/epoch_100/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 100,
+                "episodes": 50,
+                "complete": true,
+                "successes": 0,
+                "success_rate": 0.0,
+                "steps": 12500,
+                "replans": 1600,
+                "observe_seconds": 207.8512474000454,
+                "predict_seconds": 1356.1337951160967,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0",
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/observe_and_pickup/seed0/evaluation/M5/epoch_100/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 100,
+                "episodes": 26,
+                "complete": true,
+                "successes": 0,
+                "success_rate": null,
+                "steps": 6500,
+                "replans": 832,
+                "observe_seconds": 96.62421290576458,
+                "predict_seconds": 547.7408545585349,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/observe_and_pickup/seed0/evaluation/M5/epoch_100/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 100,
+                "episodes": 24,
+                "complete": true,
+                "successes": 0,
+                "success_rate": null,
+                "steps": 6000,
+                "replans": 768,
+                "observe_seconds": 111.22703449428082,
+                "predict_seconds": 808.3929405575618,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
         },
         {
           "epoch": 150,
           "episodes": 50,
           "successes": 0,
-          "complete": true
+          "complete": true,
+          "success_rate": 0.0,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/observe_and_pickup/seed0/evaluation/M5/epoch_150/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 150,
+                "episodes": 50,
+                "complete": true,
+                "successes": 0,
+                "success_rate": 0.0,
+                "steps": 12500,
+                "replans": 1600,
+                "observe_seconds": 184.1128291124478,
+                "predict_seconds": 1051.6571160666645,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0",
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/observe_and_pickup/seed0/evaluation/M5/epoch_150/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 150,
+                "episodes": 26,
+                "complete": true,
+                "successes": 0,
+                "success_rate": null,
+                "steps": 6500,
+                "replans": 832,
+                "observe_seconds": 96.04064501170069,
+                "predict_seconds": 549.474851809442,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/observe_and_pickup/seed0/evaluation/M5/epoch_150/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 150,
+                "episodes": 24,
+                "complete": true,
+                "successes": 0,
+                "success_rate": null,
+                "steps": 6000,
+                "replans": 768,
+                "observe_seconds": 88.07218410074711,
+                "predict_seconds": 502.1822642572224,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
         },
         {
           "epoch": 200,
           "episodes": 50,
           "successes": 0,
-          "complete": true
+          "complete": true,
+          "success_rate": 0.0,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/observe_and_pickup/seed0/evaluation/M5/epoch_200/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 200,
+                "episodes": 50,
+                "complete": true,
+                "successes": 0,
+                "success_rate": 0.0,
+                "steps": 12500,
+                "replans": 1600,
+                "observe_seconds": 184.69947830028832,
+                "predict_seconds": 1051.9981861235574,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0",
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/observe_and_pickup/seed0/evaluation/M5/epoch_200/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 200,
+                "episodes": 26,
+                "complete": true,
+                "successes": 0,
+                "success_rate": null,
+                "steps": 6500,
+                "replans": 832,
+                "observe_seconds": 95.96932819206268,
+                "predict_seconds": 543.9421451324597,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/observe_and_pickup/seed0/evaluation/M5/epoch_200/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 200,
+                "episodes": 24,
+                "complete": true,
+                "successes": 0,
+                "success_rate": null,
+                "steps": 6000,
+                "replans": 768,
+                "observe_seconds": 88.73015010822564,
+                "predict_seconds": 508.0560409910977,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
         },
         {
           "epoch": 250,
           "episodes": 50,
           "successes": 3,
-          "complete": true
+          "complete": true,
+          "success_rate": 0.06,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/observe_and_pickup/seed0/evaluation/M5/epoch_250/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 250,
+                "episodes": 50,
+                "complete": true,
+                "successes": 3,
+                "success_rate": 0.06,
+                "steps": 12183,
+                "replans": 1559,
+                "observe_seconds": 231.51277646329254,
+                "predict_seconds": 1306.3682629941031,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0",
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/observe_and_pickup/seed0/evaluation/M5/epoch_250/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 250,
+                "episodes": 26,
+                "complete": true,
+                "successes": 2,
+                "success_rate": null,
+                "steps": 6306,
+                "replans": 807,
+                "observe_seconds": 95.11062214430422,
+                "predict_seconds": 584.6871947711334,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0",
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/observe_and_pickup/seed0/evaluation/M5/epoch_250/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 250,
+                "episodes": 24,
+                "complete": true,
+                "successes": 1,
+                "success_rate": null,
+                "steps": 5877,
+                "replans": 752,
+                "observe_seconds": 136.40215431898832,
+                "predict_seconds": 721.6810682229698,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
         }
       ],
-      "complete": true
+      "complete_eval_nodes": 5,
+      "fully_complete": true,
+      "best_complete_node": {
+        "epoch": 250,
+        "successes": 3,
+        "success_rate": 0.06
+      }
     },
     {
       "task": "rearrange_blocks",
-      "version": "corrected",
-      "completed_epoch": 209,
-      "evaluations": [],
-      "complete": false
+      "name": "方块重排",
+      "rgb": "identity",
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/rearrange_blocks/seed0",
+      "training_marker": {
+        "epoch": 250,
+        "updates": 87500
+      },
+      "epochs_complete": 250,
+      "latest_training_metrics": {
+        "epoch": 250,
+        "global_step": 87500,
+        "total_loss": 0.0006356438869710976,
+        "ddpm_loss": 0.0006226734408380624,
+        "goal_loss": 0.0007122518792337711
+      },
+      "training_complete": true,
+      "evaluations": [
+        {
+          "epoch": 50,
+          "episodes": 50,
+          "successes": 16,
+          "complete": true,
+          "success_rate": 0.32,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/rearrange_blocks/seed0/evaluation/M5/epoch_050/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 50,
+                "episodes": 50,
+                "complete": true,
+                "successes": 16,
+                "success_rate": 0.32,
+                "steps": 30094,
+                "replans": 3787,
+                "observe_seconds": 840.1228347728029,
+                "predict_seconds": 6211.998561673798,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0",
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/rearrange_blocks/seed0/evaluation/M5/epoch_050/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 50,
+                "episodes": 26,
+                "complete": true,
+                "successes": 8,
+                "success_rate": null,
+                "steps": 15760,
+                "replans": 1982,
+                "observe_seconds": 474.480844873935,
+                "predict_seconds": 3434.7774233091623,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/rearrange_blocks/seed0/evaluation/M5/epoch_050/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 50,
+                "episodes": 24,
+                "complete": true,
+                "successes": 8,
+                "success_rate": null,
+                "steps": 14334,
+                "replans": 1805,
+                "observe_seconds": 365.6419898988679,
+                "predict_seconds": 2777.2211383646354,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
+        },
+        {
+          "epoch": 100,
+          "episodes": 50,
+          "successes": 28,
+          "complete": true,
+          "success_rate": 0.56,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/rearrange_blocks/seed0/evaluation/M5/epoch_100/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 100,
+                "episodes": 50,
+                "complete": true,
+                "successes": 28,
+                "success_rate": 0.56,
+                "steps": 26453,
+                "replans": 3331,
+                "observe_seconds": 867.5413245586678,
+                "predict_seconds": 5609.678094913252,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/rearrange_blocks/seed0/evaluation/M5/epoch_100/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 100,
+                "episodes": 26,
+                "complete": true,
+                "successes": 14,
+                "success_rate": null,
+                "steps": 13951,
+                "replans": 1756,
+                "observe_seconds": 300.9490513205528,
+                "predict_seconds": 2482.2061182176694,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/rearrange_blocks/seed0/evaluation/M5/epoch_100/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 100,
+                "episodes": 24,
+                "complete": true,
+                "successes": 14,
+                "success_rate": null,
+                "steps": 12502,
+                "replans": 1575,
+                "observe_seconds": 566.592273238115,
+                "predict_seconds": 3127.4719766955823,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
+        },
+        {
+          "epoch": 150,
+          "episodes": 50,
+          "successes": 50,
+          "complete": true,
+          "success_rate": 1.0,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/rearrange_blocks/seed0/evaluation/M5/epoch_150/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 150,
+                "episodes": 50,
+                "complete": true,
+                "successes": 50,
+                "success_rate": 1.0,
+                "steps": 19715,
+                "replans": 2487,
+                "observe_seconds": 504.59964339993894,
+                "predict_seconds": 3900.6278969459236,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0",
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/rearrange_blocks/seed0/evaluation/M5/epoch_150/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 150,
+                "episodes": 26,
+                "complete": true,
+                "successes": 26,
+                "success_rate": null,
+                "steps": 10260,
+                "replans": 1293,
+                "observe_seconds": 273.38318518176675,
+                "predict_seconds": 1990.4773373985663,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/rearrange_blocks/seed0/evaluation/M5/epoch_150/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 150,
+                "episodes": 24,
+                "complete": true,
+                "successes": 24,
+                "success_rate": null,
+                "steps": 9455,
+                "replans": 1194,
+                "observe_seconds": 231.2164582181722,
+                "predict_seconds": 1910.1505595473573,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
+        },
+        {
+          "epoch": 200,
+          "episodes": 50,
+          "successes": 50,
+          "complete": true,
+          "success_rate": 1.0,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/rearrange_blocks/seed0/evaluation/M5/epoch_200/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 200,
+                "episodes": 50,
+                "complete": true,
+                "successes": 50,
+                "success_rate": 1.0,
+                "steps": 19718,
+                "replans": 2486,
+                "observe_seconds": 450.09183986857533,
+                "predict_seconds": 4174.201637399383,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0",
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/rearrange_blocks/seed0/evaluation/M5/epoch_200/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 200,
+                "episodes": 26,
+                "complete": true,
+                "successes": 26,
+                "success_rate": null,
+                "steps": 10254,
+                "replans": 1292,
+                "observe_seconds": 230.19492220319808,
+                "predict_seconds": 2107.998715395108,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/rearrange_blocks/seed0/evaluation/M5/epoch_200/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 200,
+                "episodes": 24,
+                "complete": true,
+                "successes": 24,
+                "success_rate": null,
+                "steps": 9464,
+                "replans": 1194,
+                "observe_seconds": 219.89691766537726,
+                "predict_seconds": 2066.202922004275,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0",
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
+        },
+        {
+          "epoch": 250,
+          "episodes": 50,
+          "successes": 50,
+          "complete": true,
+          "success_rate": 1.0,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/rearrange_blocks/seed0/evaluation/M5/epoch_250/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 250,
+                "episodes": 50,
+                "complete": true,
+                "successes": 50,
+                "success_rate": 1.0,
+                "steps": 19706,
+                "replans": 2485,
+                "observe_seconds": 426.8704856354743,
+                "predict_seconds": 4091.980122536421,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0",
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/rearrange_blocks/seed0/evaluation/M5/epoch_250/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 250,
+                "episodes": 26,
+                "complete": true,
+                "successes": 26,
+                "success_rate": null,
+                "steps": 10248,
+                "replans": 1291,
+                "observe_seconds": 216.59785954561085,
+                "predict_seconds": 2012.8613336803392,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/rearrange_blocks/seed0/evaluation/M5/epoch_250/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 250,
+                "episodes": 24,
+                "complete": true,
+                "successes": 24,
+                "success_rate": null,
+                "steps": 9458,
+                "replans": 1194,
+                "observe_seconds": 210.27262608986348,
+                "predict_seconds": 2079.1187888560817,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0",
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
+        }
+      ],
+      "complete_eval_nodes": 5,
+      "fully_complete": true,
+      "best_complete_node": {
+        "epoch": 150,
+        "successes": 50,
+        "success_rate": 1.0
+      }
     },
     {
       "task": "swap_T",
-      "version": "corrected",
-      "completed_epoch": 250,
+      "name": "T形块交换",
+      "rgb": "identity",
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_T/seed0",
+      "training_marker": {
+        "epoch": 250,
+        "updates": 75000
+      },
+      "epochs_complete": 250,
+      "latest_training_metrics": {
+        "epoch": 250,
+        "global_step": 75000,
+        "total_loss": 0.0009208759859288588,
+        "ddpm_loss": 0.0009138554853734753,
+        "goal_loss": 0.00040995938646116835
+      },
+      "training_complete": true,
       "evaluations": [
         {
           "epoch": 50,
           "episodes": 50,
           "successes": 2,
-          "complete": true
+          "complete": true,
+          "success_rate": 0.04,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_T/seed0/evaluation/M5/epoch_050/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 50,
+                "episodes": 50,
+                "complete": true,
+                "successes": 2,
+                "success_rate": 0.04,
+                "steps": 29403,
+                "replans": 3676,
+                "observe_seconds": 664.7346531348303,
+                "predict_seconds": 4836.732493768446,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_T/seed0/evaluation/M5/epoch_050/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 50,
+                "episodes": 26,
+                "complete": true,
+                "successes": 1,
+                "success_rate": null,
+                "steps": 15303,
+                "replans": 1913,
+                "observe_seconds": 346.6043958812952,
+                "predict_seconds": 2534.60611906182,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_T/seed0/evaluation/M5/epoch_050/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 50,
+                "episodes": 24,
+                "complete": true,
+                "successes": 1,
+                "success_rate": null,
+                "steps": 14100,
+                "replans": 1763,
+                "observe_seconds": 318.1302572535351,
+                "predict_seconds": 2302.126374706626,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
         },
         {
           "epoch": 100,
           "episodes": 50,
           "successes": 11,
-          "complete": true
+          "complete": true,
+          "success_rate": 0.22,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_T/seed0/evaluation/M5/epoch_100/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 100,
+                "episodes": 50,
+                "complete": true,
+                "successes": 11,
+                "success_rate": 0.22,
+                "steps": 26651,
+                "replans": 3337,
+                "observe_seconds": 1214.7571146134287,
+                "predict_seconds": 11272.890513841994,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_T/seed0/evaluation/M5/epoch_100/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 100,
+                "episodes": 26,
+                "complete": true,
+                "successes": 3,
+                "success_rate": null,
+                "steps": 14687,
+                "replans": 1837,
+                "observe_seconds": 658.932300192304,
+                "predict_seconds": 6039.615472056903,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_T/seed0/evaluation/M5/epoch_100/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 100,
+                "episodes": 24,
+                "complete": true,
+                "successes": 8,
+                "success_rate": null,
+                "steps": 11964,
+                "replans": 1500,
+                "observe_seconds": 555.8248144211248,
+                "predict_seconds": 5233.275041785091,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
         },
         {
           "epoch": 150,
           "episodes": 50,
           "successes": 23,
-          "complete": true
+          "complete": true,
+          "success_rate": 0.46,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_T/seed0/evaluation/M5/epoch_150/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 150,
+                "episodes": 50,
+                "complete": true,
+                "successes": 23,
+                "success_rate": 0.46,
+                "steps": 22955,
+                "replans": 2879,
+                "observe_seconds": 1433.1753214113414,
+                "predict_seconds": 11479.76234359201,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_T/seed0/evaluation/M5/epoch_150/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 150,
+                "episodes": 26,
+                "complete": true,
+                "successes": 12,
+                "success_rate": null,
+                "steps": 11935,
+                "replans": 1497,
+                "observe_seconds": 585.2085574800149,
+                "predict_seconds": 5356.254857643507,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_T/seed0/evaluation/M5/epoch_150/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 150,
+                "episodes": 24,
+                "complete": true,
+                "successes": 11,
+                "success_rate": null,
+                "steps": 11020,
+                "replans": 1382,
+                "observe_seconds": 847.9667639313266,
+                "predict_seconds": 6123.507485948503,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
         },
         {
           "epoch": 200,
           "episodes": 50,
           "successes": 38,
-          "complete": true
+          "complete": true,
+          "success_rate": 0.76,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_T/seed0/evaluation/M5/epoch_200/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 200,
+                "episodes": 50,
+                "complete": true,
+                "successes": 38,
+                "success_rate": 0.76,
+                "steps": 18396,
+                "replans": 2317,
+                "observe_seconds": 1143.7198430886492,
+                "predict_seconds": 8731.27008992713,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_T/seed0/evaluation/M5/epoch_200/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 200,
+                "episodes": 26,
+                "complete": true,
+                "successes": 19,
+                "success_rate": null,
+                "steps": 9804,
+                "replans": 1233,
+                "observe_seconds": 449.6501180352643,
+                "predict_seconds": 4031.8135078810155,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_T/seed0/evaluation/M5/epoch_200/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 200,
+                "episodes": 24,
+                "complete": true,
+                "successes": 19,
+                "success_rate": null,
+                "steps": 8592,
+                "replans": 1084,
+                "observe_seconds": 694.0697250533849,
+                "predict_seconds": 4699.456582046114,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
         },
         {
           "epoch": 250,
           "episodes": 50,
           "successes": 45,
-          "complete": true
+          "complete": true,
+          "success_rate": 0.9,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_T/seed0/evaluation/M5/epoch_250/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 250,
+                "episodes": 50,
+                "complete": true,
+                "successes": 45,
+                "success_rate": 0.9,
+                "steps": 16253,
+                "replans": 2049,
+                "observe_seconds": 997.0930198794231,
+                "predict_seconds": 6973.403417072259,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_T/seed0/evaluation/M5/epoch_250/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 250,
+                "episodes": 26,
+                "complete": true,
+                "successes": 23,
+                "success_rate": null,
+                "steps": 8571,
+                "replans": 1079,
+                "observe_seconds": 621.2216969830915,
+                "predict_seconds": 3907.2557288566604,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_T/seed0/evaluation/M5/epoch_250/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 250,
+                "episodes": 24,
+                "complete": true,
+                "successes": 22,
+                "success_rate": null,
+                "steps": 7682,
+                "replans": 970,
+                "observe_seconds": 375.87132289633155,
+                "predict_seconds": 3066.1476882155985,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
         }
       ],
-      "complete": true
+      "complete_eval_nodes": 5,
+      "fully_complete": true,
+      "best_complete_node": {
+        "epoch": 250,
+        "successes": 45,
+        "success_rate": 0.9
+      }
     },
     {
       "task": "blocks_ranking_try",
-      "version": "corrected",
-      "completed_epoch": 20,
-      "evaluations": [],
-      "complete": false
+      "name": "方块排序",
+      "rgb": "identity",
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/blocks_ranking_try/seed0",
+      "training_marker": null,
+      "epochs_complete": 92,
+      "latest_training_metrics": {
+        "epoch": 92,
+        "global_step": 107180,
+        "total_loss": 0.0023744303172055564,
+        "ddpm_loss": 0.0023048371200846897,
+        "goal_loss": 0.004950128371525305
+      },
+      "training_complete": false,
+      "evaluations": [
+        {
+          "epoch": 50,
+          "episodes": 50,
+          "successes": 43,
+          "complete": true,
+          "success_rate": 0.86,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/blocks_ranking_try/seed0/evaluation/M5/epoch_050/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 50,
+                "episodes": 50,
+                "complete": true,
+                "successes": 43,
+                "success_rate": 0.86,
+                "steps": 79278,
+                "replans": 9929,
+                "observe_seconds": 3504.72261537984,
+                "predict_seconds": 25743.466477365233,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0",
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/blocks_ranking_try/seed0/evaluation/M5/epoch_050/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 50,
+                "episodes": 26,
+                "complete": true,
+                "successes": 22,
+                "success_rate": null,
+                "steps": 37223,
+                "replans": 4664,
+                "observe_seconds": 1643.324767719023,
+                "predict_seconds": 13091.42202043347,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/blocks_ranking_try/seed0/evaluation/M5/epoch_050/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 50,
+                "episodes": 24,
+                "complete": true,
+                "successes": 21,
+                "success_rate": null,
+                "steps": 42055,
+                "replans": 5265,
+                "observe_seconds": 1861.3978476608172,
+                "predict_seconds": 12652.044456931762,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
+        },
+        {
+          "epoch": 100,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false,
+          "success_rate": null,
+          "duplicate_conflicts": [],
+          "summary_sources": []
+        },
+        {
+          "epoch": 150,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false,
+          "success_rate": null,
+          "duplicate_conflicts": [],
+          "summary_sources": []
+        },
+        {
+          "epoch": 200,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false,
+          "success_rate": null,
+          "duplicate_conflicts": [],
+          "summary_sources": []
+        },
+        {
+          "epoch": 250,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false,
+          "success_rate": null,
+          "duplicate_conflicts": [],
+          "summary_sources": []
+        }
+      ],
+      "complete_eval_nodes": 1,
+      "fully_complete": false,
+      "best_complete_node": {
+        "epoch": 50,
+        "successes": 43,
+        "success_rate": 0.86
+      }
     },
     {
       "task": "press_button",
-      "version": "corrected",
-      "completed_epoch": 56,
-      "evaluations": [],
-      "complete": false
+      "name": "按按钮",
+      "rgb": "identity",
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/press_button/seed0",
+      "training_marker": null,
+      "epochs_complete": 214,
+      "latest_training_metrics": {
+        "epoch": 214,
+        "global_step": 92020,
+        "total_loss": 0.00040071732710724394,
+        "ddpm_loss": 0.0003802682434641826,
+        "goal_loss": 0.0010889084151209432
+      },
+      "training_complete": false,
+      "evaluations": [
+        {
+          "epoch": 50,
+          "episodes": 50,
+          "successes": 0,
+          "complete": true,
+          "success_rate": 0.0,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/press_button/seed0/evaluation/M5/epoch_050/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 50,
+                "episodes": 50,
+                "complete": true,
+                "successes": 0,
+                "success_rate": 0.0,
+                "steps": 75000,
+                "replans": 9400,
+                "observe_seconds": 1253.3495785109699,
+                "predict_seconds": 8386.373854488134,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/press_button/seed0/evaluation/M5/epoch_050/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 50,
+                "episodes": 26,
+                "complete": true,
+                "successes": 0,
+                "success_rate": null,
+                "steps": 39000,
+                "replans": 4888,
+                "observe_seconds": 563.9595166938379,
+                "predict_seconds": 3177.497516476549,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/press_button/seed0/evaluation/M5/epoch_050/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 50,
+                "episodes": 24,
+                "complete": true,
+                "successes": 0,
+                "success_rate": null,
+                "steps": 36000,
+                "replans": 4512,
+                "observe_seconds": 689.3900618171319,
+                "predict_seconds": 5208.876338011585,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
+        },
+        {
+          "epoch": 100,
+          "episodes": 50,
+          "successes": 1,
+          "complete": true,
+          "success_rate": 0.02,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/press_button/seed0/evaluation/M5/epoch_100/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 100,
+                "episodes": 50,
+                "complete": true,
+                "successes": 1,
+                "success_rate": 0.02,
+                "steps": 73882,
+                "replans": 9260,
+                "observe_seconds": 1931.0754061564803,
+                "predict_seconds": 14215.852042363025,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0",
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/press_button/seed0/evaluation/M5/epoch_100/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 100,
+                "episodes": 26,
+                "complete": true,
+                "successes": 1,
+                "success_rate": null,
+                "steps": 37882,
+                "replans": 4748,
+                "observe_seconds": 967.4149865182117,
+                "predict_seconds": 7041.4172387663275,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/press_button/seed0/evaluation/M5/epoch_100/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 100,
+                "episodes": 24,
+                "complete": true,
+                "successes": 0,
+                "success_rate": null,
+                "steps": 36000,
+                "replans": 4512,
+                "observe_seconds": 963.6604196382686,
+                "predict_seconds": 7174.434803596698,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
+        },
+        {
+          "epoch": 150,
+          "episodes": 46,
+          "successes": 1,
+          "complete": false,
+          "success_rate": null,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/press_button/seed0/evaluation/M5/epoch_150/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 150,
+                "episodes": 22,
+                "complete": false,
+                "successes": 1,
+                "success_rate": null,
+                "steps": 32083,
+                "replans": 4021,
+                "observe_seconds": 1826.1086127432063,
+                "predict_seconds": 11068.556909913197,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/press_button/seed0/evaluation/M5/epoch_150/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 150,
+                "episodes": 22,
+                "complete": false,
+                "successes": 1,
+                "success_rate": null,
+                "steps": 32083,
+                "replans": 4021,
+                "observe_seconds": 1826.1086127432063,
+                "predict_seconds": 11068.556909913197,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/press_button/seed0/evaluation/M5/epoch_150/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 150,
+                "episodes": 24,
+                "complete": true,
+                "successes": 0,
+                "success_rate": null,
+                "steps": 36000,
+                "replans": 4512,
+                "observe_seconds": 429.3847494414076,
+                "predict_seconds": 2564.557257237844,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
+        },
+        {
+          "epoch": 200,
+          "episodes": 16,
+          "successes": 0,
+          "complete": false,
+          "success_rate": null,
+          "duplicate_conflicts": [],
+          "summary_sources": [
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/press_button/seed0/evaluation/M5/epoch_200/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 200,
+                "episodes": 4,
+                "complete": false,
+                "successes": 0,
+                "success_rate": null,
+                "steps": 6000,
+                "replans": 752,
+                "observe_seconds": 551.711095537059,
+                "predict_seconds": 3416.428978548385,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/press_button/seed0/evaluation/M5/epoch_200/shards/00_26/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 200,
+                "episodes": 4,
+                "complete": false,
+                "successes": 0,
+                "success_rate": null,
+                "steps": 6000,
+                "replans": 752,
+                "observe_seconds": 551.711095537059,
+                "predict_seconds": 3416.428978548385,
+                "render_pci": "ab:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ab:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            },
+            {
+              "source": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/press_button/seed0/evaluation/M5/epoch_200/shards/26_50/summary.json",
+              "summary": {
+                "model": "M5",
+                "epoch": 200,
+                "episodes": 12,
+                "complete": false,
+                "successes": 0,
+                "success_rate": null,
+                "steps": 18000,
+                "replans": 2256,
+                "observe_seconds": 216.94532055500895,
+                "predict_seconds": 1369.850823172368,
+                "render_pci": "ba:00.0",
+                "camera_shader": "rt",
+                "render_pcis": [
+                  "ba:00.0"
+                ],
+                "training_parameters": 306605518,
+                "inference_parameters": 305355470
+              }
+            }
+          ]
+        },
+        {
+          "epoch": 250,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false,
+          "success_rate": null,
+          "duplicate_conflicts": [],
+          "summary_sources": []
+        }
+      ],
+      "complete_eval_nodes": 2,
+      "fully_complete": false,
+      "best_complete_node": {
+        "epoch": 100,
+        "successes": 1,
+        "success_rate": 0.02
+      }
     }
   ],
-  "complete_tasks": 4,
-  "status": "paused"
+  "training_complete_tasks": 7,
+  "fully_complete_tasks": 6,
+  "complete_eval_nodes": 37,
+  "evaluation_protocol": {
+    "checkpoints": [
+      50,
+      100,
+      150,
+      200,
+      250
+    ],
+    "episodes_per_checkpoint": 50,
+    "selection": "best complete checkpoint; ties choose earlier epoch",
+    "status": "unfinished nodes list completed episodes and successes only"
+  }
 }
