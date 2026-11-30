@@ -1,13 +1,18 @@
 {
-  "supervisor_pid": 1147598,
-  "coordinator_pid": 1147669,
+  "supervisor_pid": 1164433,
+  "coordinator_pid": 1164505,
   "gpu_indices": [
     7,
-    6
+    1
   ],
   "gpu_uuids": [
     "GPU-66d3f503-bf4f-56dd-bb79-74ca7cda66e5",
-    "GPU-8667433d-39d2-34a0-76d0-b1d2d1a30314"
+    "GPU-fbb77757-29c8-2e42-5ce7-daccc1d85b0a"
+  ],
+  "adopted_job_pids": [
+    1147732,
+    1147733,
+    1147734
   ],
   "max_gpus": 2,
   "slots_per_gpu": 4,
@@ -24,9 +29,9 @@
     "/home/linzhenghong/project/rmbench_m0_m3/source/RMBench",
     "--gpu",
     "GPU-66d3f503-bf4f-56dd-bb79-74ca7cda66e5",
-    "GPU-8667433d-39d2-34a0-76d0-b1d2d1a30314",
-    "--existing-shared-gpu",
-    "GPU-8667433d-39d2-34a0-76d0-b1d2d1a30314",
+    "GPU-fbb77757-29c8-2e42-5ce7-daccc1d85b0a",
+    "--adopt-jobs",
+    "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m7_future_motion_trend/runtime/adopt_gpu7.json",
     "--train-slots",
     "1",
     "--eval-slots",

@@ -5,7 +5,7 @@
   "cron_marker": "rmbench_m7_20261201_0730",
   "scope": "M7 campaign queue jobs only; no server shutdown",
   "gpu_indices": [
-    6,
+    1,
     7
   ]
 }

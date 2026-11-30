@@ -1,0 +1,41 @@
+[
+  {
+    "pid": 1147732,
+    "start_time": "624487732",
+    "gpu": "GPU-66d3f503-bf4f-56dd-bb79-74ca7cda66e5",
+    "kind": "train",
+    "slot_index": 0,
+    "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m7_future_motion_trend/press_button/seed0",
+    "model": "M7",
+    "epoch": 0,
+    "span": null
+  },
+  {
+    "pid": 1147733,
+    "start_time": "624487732",
+    "gpu": "GPU-66d3f503-bf4f-56dd-bb79-74ca7cda66e5",
+    "kind": "eval",
+    "slot_index": 0,
+    "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/press_button/seed0",
+    "model": "M5",
+    "epoch": 250,
+    "span": [
+      0,
+      26
+    ]
+  },
+  {
+    "pid": 1147734,
+    "start_time": "624487732",
+    "gpu": "GPU-66d3f503-bf4f-56dd-bb79-74ca7cda66e5",
+    "kind": "eval",
+    "slot_index": 1,
+    "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/press_button/seed0",
+    "model": "M5",
+    "epoch": 250,
+    "span": [
+      26,
+      50
+    ]
+  }
+]
