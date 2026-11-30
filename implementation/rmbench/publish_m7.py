@@ -4,7 +4,6 @@ from datetime import datetime
 import json
 import os
 from pathlib import Path
-import select
 import shutil
 import subprocess
 import sys
@@ -96,13 +95,8 @@ def main():
     args=parser.parse_args()
     credential=os.environ.pop("RMB_CREDENTIAL",None)
     if args.wait_for:
-        try:
-            fd=os.pidfd_open(args.wait_for)
-        except ProcessLookupError:
-            pass
-        else:
-            try:select.select([fd],[],[])
-            finally:os.close(fd)
+        subprocess.run(["tail","--pid="+str(args.wait_for),"-f","/dev/null",
+                        "--sleep-interval=60"],check=True)
     result=prepare()
     revision=commit() if args.commit else None
     if args.push:
