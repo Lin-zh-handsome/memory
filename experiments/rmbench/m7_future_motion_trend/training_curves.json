@@ -286,6 +286,21 @@
       "valid_trend_steps": "542054",
       "seconds_this_session": "780.8445671126246",
       "peak_gpu_memory_bytes": "6645035520"
+    },
+    {
+      "epoch": "16",
+      "global_step": "2400",
+      "samples": "7118",
+      "total_loss": "0.06666453495249047",
+      "ddpm_loss": "0.044052975720941315",
+      "goal_loss": "0.048782516413420164",
+      "effective_goal_weight": "0.02",
+      "valid_goal_samples": "3698",
+      "trend_loss": "1.1654566623616311",
+      "effective_trend_weight": "0.02",
+      "valid_trend_steps": "542054",
+      "seconds_this_session": "34.28142506722361",
+      "peak_gpu_memory_bytes": "6644954624"
     }
   ]
 }
