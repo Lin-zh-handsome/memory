@@ -262,8 +262,8 @@ def parameter_counts(policy, variant):
     # The normalizer stores data statistics as Parameters for checkpoint loading.
     sizes = {name: p.numel() for name, p in policy.named_parameters()
              if not name.startswith("normalizer.")}
-    prefix = "goal_head." if variant == "M5" else "past_head."
-    return {"training_parameters": sum(sizes.values()),
+    prefix = "goal_head." if variant in ("M5", "M6") else "past_head."
+    return {"training_parameters": sum(sizes.values()) + getattr(policy, "_removed_training_parameters", 0),
             "inference_parameters": sum(n for name, n in sizes.items() if not name.startswith(prefix))}
 
 
@@ -402,8 +402,15 @@ def get_policy(args, protocol):
         if (payload["model_variant"] != args.model or payload["epoch"] != args.epoch
                 or payload["config"] != protocol):
             raise ValueError(f"Checkpoint protocol mismatch: {checkpoint}")
-        policy = build_policy(args.model, payload["shape_meta"], payload["config"])
-        policy.load_state_dict(payload["ema"])
+        # M6 deploys exactly the M5 module tree: progress_head is training-only.
+        variant = "M5" if args.model == "M6" else args.model
+        policy = build_policy(variant, payload["shape_meta"], payload["config"])
+        state = payload["ema"]
+        if args.model == "M6":
+            policy._removed_training_parameters = sum(
+                value.numel() for key, value in state.items() if key.startswith("progress_head."))
+            state = {key: value for key, value in state.items() if not key.startswith("progress_head.")}
+        policy.load_state_dict(state)
     return policy.cuda().eval()
 
 

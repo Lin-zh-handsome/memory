@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "shared_parameter_tensors_identical": 240,
+  "shared_initialization_rng_identical": true,
+  "initial_ddpm_and_goal_losses_identical": {
+    "M5": [
+      1.123909592628479,
+      1.0014877319335938
+    ],
+    "M6": [
+      1.123909592628479,
+      1.0014877319335938
+    ]
+  },
+  "progress_gradient_into_shared_features": {
+    "goal_latent.0.weight": 1822.0224609375,
+    "history_mamba.in_proj.weight": 1077.6956787109375
+  },
+  "tbptt_detach_retained": true,
+  "deployment_progress_head_present": false,
+  "deployment_module_tree_matches_original_M5": true,
+  "same_initialized_action_prediction_within_float32_tolerance": true,
+  "max_action_difference": 1.430511474609375e-06,
+  "training_parameters": 306639833,
+  "inference_parameters": 305355470,
+  "progress_label_statistics": {
+    "definition": "number of annotated events with end_frame <= current observation t",
+    "label_fields_used": [
+      "episode_id",
+      "end_frame"
+    ],
+    "num_classes": 11,
+    "max_valid_progress_label": 10,
+    "valid_action_anchors": 25952,
+    "episodes": 50,
+    "events": 448,
+    "class_histogram": [
+      3800,
+      2531,
+      2500,
+      2571,
+      2403,
+      2436,
+      2703,
+      2475,
+      2035,
+      1390,
+      1108
+    ],
+    "coverage": "all valid action anchors, independent of goal_valid_mask"
+  }
+}

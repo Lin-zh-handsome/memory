@@ -1,0 +1,274 @@
+{
+  "time": "2026-11-30T10:04:24.829373+08:00",
+  "status": "paused_deadline",
+  "epochs_complete": 47,
+  "training_complete": false,
+  "complete_eval_nodes": 0,
+  "completed_progress_probes": 0,
+  "target_successes": 10,
+  "target_episodes": 50,
+  "target_reached": false,
+  "best_complete_node": null,
+  "nodes": [
+    {
+      "epoch": 50,
+      "M5": {
+        "epoch": 50,
+        "episodes": 50,
+        "successes": 0,
+        "complete": true,
+        "diagnostics": {
+          "correct_at_first_confirmation": 0,
+          "overpress_before_confirmation": 28,
+          "underpress_at_confirmation": 39,
+          "wrong_stage_order": 44,
+          "no_confirmation": 1
+        }
+      },
+      "M6": {
+        "epoch": 50,
+        "episodes": 0,
+        "successes": 0,
+        "complete": false,
+        "diagnostics": {
+          "correct_at_first_confirmation": 0,
+          "overpress_before_confirmation": 0,
+          "underpress_at_confirmation": 0,
+          "wrong_stage_order": 0,
+          "no_confirmation": 0
+        }
+      },
+      "paired": {
+        "episodes": 0,
+        "improved": 0,
+        "regressed": 0
+      }
+    },
+    {
+      "epoch": 100,
+      "M5": {
+        "epoch": 100,
+        "episodes": 50,
+        "successes": 1,
+        "complete": true,
+        "diagnostics": {
+          "correct_at_first_confirmation": 1,
+          "overpress_before_confirmation": 34,
+          "underpress_at_confirmation": 44,
+          "wrong_stage_order": 45,
+          "no_confirmation": 0
+        }
+      },
+      "M6": {
+        "epoch": 100,
+        "episodes": 0,
+        "successes": 0,
+        "complete": false,
+        "diagnostics": {
+          "correct_at_first_confirmation": 0,
+          "overpress_before_confirmation": 0,
+          "underpress_at_confirmation": 0,
+          "wrong_stage_order": 0,
+          "no_confirmation": 0
+        }
+      },
+      "paired": {
+        "episodes": 0,
+        "improved": 0,
+        "regressed": 0
+      }
+    },
+    {
+      "epoch": 150,
+      "M5": {
+        "epoch": 150,
+        "episodes": 50,
+        "successes": 1,
+        "complete": true,
+        "diagnostics": {
+          "correct_at_first_confirmation": 1,
+          "overpress_before_confirmation": 40,
+          "underpress_at_confirmation": 40,
+          "wrong_stage_order": 45,
+          "no_confirmation": 0
+        }
+      },
+      "M6": {
+        "epoch": 150,
+        "episodes": 0,
+        "successes": 0,
+        "complete": false,
+        "diagnostics": {
+          "correct_at_first_confirmation": 0,
+          "overpress_before_confirmation": 0,
+          "underpress_at_confirmation": 0,
+          "wrong_stage_order": 0,
+          "no_confirmation": 0
+        }
+      },
+      "paired": {
+        "episodes": 0,
+        "improved": 0,
+        "regressed": 0
+      }
+    },
+    {
+      "epoch": 200,
+      "M5": {
+        "epoch": 200,
+        "episodes": 50,
+        "successes": 2,
+        "complete": true,
+        "diagnostics": {
+          "correct_at_first_confirmation": 2,
+          "overpress_before_confirmation": 38,
+          "underpress_at_confirmation": 41,
+          "wrong_stage_order": 44,
+          "no_confirmation": 0
+        }
+      },
+      "M6": {
+        "epoch": 200,
+        "episodes": 0,
+        "successes": 0,
+        "complete": false,
+        "diagnostics": {
+          "correct_at_first_confirmation": 0,
+          "overpress_before_confirmation": 0,
+          "underpress_at_confirmation": 0,
+          "wrong_stage_order": 0,
+          "no_confirmation": 0
+        }
+      },
+      "paired": {
+        "episodes": 0,
+        "improved": 0,
+        "regressed": 0
+      }
+    },
+    {
+      "epoch": 250,
+      "M5": {
+        "epoch": 250,
+        "episodes": 14,
+        "successes": 1,
+        "complete": false,
+        "diagnostics": {
+          "correct_at_first_confirmation": 1,
+          "overpress_before_confirmation": 11,
+          "underpress_at_confirmation": 10,
+          "wrong_stage_order": 12,
+          "no_confirmation": 0
+        }
+      },
+      "M6": {
+        "epoch": 250,
+        "episodes": 0,
+        "successes": 0,
+        "complete": false,
+        "diagnostics": {
+          "correct_at_first_confirmation": 0,
+          "overpress_before_confirmation": 0,
+          "underpress_at_confirmation": 0,
+          "wrong_stage_order": 0,
+          "no_confirmation": 0
+        }
+      },
+      "paired": {
+        "episodes": 0,
+        "improved": 0,
+        "regressed": 0
+      }
+    }
+  ],
+  "progress_probes": [],
+  "validation": {
+    "passed": true,
+    "shared_parameter_tensors_identical": 240,
+    "shared_initialization_rng_identical": true,
+    "initial_ddpm_and_goal_losses_identical": {
+      "M5": [
+        1.123909592628479,
+        1.0014877319335938
+      ],
+      "M6": [
+        1.123909592628479,
+        1.0014877319335938
+      ]
+    },
+    "progress_gradient_into_shared_features": {
+      "goal_latent.0.weight": 1822.0224609375,
+      "history_mamba.in_proj.weight": 1077.6956787109375
+    },
+    "tbptt_detach_retained": true,
+    "deployment_progress_head_present": false,
+    "deployment_module_tree_matches_original_M5": true,
+    "same_initialized_action_prediction_within_float32_tolerance": true,
+    "max_action_difference": 1.430511474609375e-06,
+    "training_parameters": 306639833,
+    "inference_parameters": 305355470,
+    "progress_label_statistics": {
+      "definition": "number of annotated events with end_frame <= current observation t",
+      "label_fields_used": [
+        "episode_id",
+        "end_frame"
+      ],
+      "num_classes": 11,
+      "max_valid_progress_label": 10,
+      "valid_action_anchors": 25952,
+      "episodes": 50,
+      "events": 448,
+      "class_histogram": [
+        3800,
+        2531,
+        2500,
+        2571,
+        2403,
+        2436,
+        2703,
+        2475,
+        2035,
+        1390,
+        1108
+      ],
+      "coverage": "all valid action anchors, independent of goal_valid_mask"
+    }
+  },
+  "labels": {
+    "definition": "number of annotated events with end_frame <= current observation t",
+    "label_fields_used": [
+      "episode_id",
+      "end_frame"
+    ],
+    "num_classes": 11,
+    "max_valid_progress_label": 10,
+    "valid_action_anchors": 25952,
+    "episodes": 50,
+    "events": 448,
+    "class_histogram": [
+      3800,
+      2531,
+      2500,
+      2571,
+      2403,
+      2436,
+      2703,
+      2475,
+      2035,
+      1390,
+      1108
+    ],
+    "coverage": "all valid action anchors, independent of goal_valid_mask"
+  },
+  "diagnostic_definition": "wrong_stage_order is deviation from expert left-then-middle order, not an added official success rule; counts only used offline",
+  "timing_note": {
+    "affected_field": "seconds_this_session",
+    "affected_complete_epochs": [
+      1,
+      2,
+      3
+    ],
+    "reason": "progress label slice used epoch timer variable name; loss and optimizer updates unaffected",
+    "fix": "separate progress_start index; saved and resumed same optimizer/RNG/carry"
+  }
+}

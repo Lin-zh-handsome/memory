@@ -27,8 +27,10 @@ def matched_processes(root):
             kind = None
             for script, flag, candidate_kind in (
                 ("run_ablation.py", "--queue", "coordinator"),
+                ("run_dual_progress.py", "--queue", "coordinator"),
                 ("train.py", "--root", "train"),
                 ("evaluate.py", "--experiment", "eval"),
+                ("progress_probe.py", "--experiment", "probe"),
             ):
                 if str(CODE / script) not in args or flag not in args:
                     continue

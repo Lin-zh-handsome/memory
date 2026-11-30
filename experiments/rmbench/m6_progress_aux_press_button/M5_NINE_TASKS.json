@@ -1,0 +1,423 @@
+{
+  "time": "2026-11-30T10:04:20.993641+08:00",
+  "status": "paused_deadline",
+  "fully_complete_tasks": 7,
+  "training_complete_tasks": 8,
+  "complete_eval_nodes": 40,
+  "tasks": [
+    {
+      "task": "put_back_block",
+      "name": "方块归位",
+      "rgb": "range",
+      "epochs_complete": 250,
+      "complete_nodes": 5,
+      "fully_complete": true,
+      "best_complete_node": {
+        "epoch": 50,
+        "episodes": 50,
+        "successes": 50,
+        "complete": true
+      },
+      "nodes": [
+        {
+          "epoch": 50,
+          "episodes": 50,
+          "successes": 50,
+          "complete": true
+        },
+        {
+          "epoch": 100,
+          "episodes": 50,
+          "successes": 50,
+          "complete": true
+        },
+        {
+          "epoch": 150,
+          "episodes": 50,
+          "successes": 50,
+          "complete": true
+        },
+        {
+          "epoch": 200,
+          "episodes": 50,
+          "successes": 50,
+          "complete": true
+        },
+        {
+          "epoch": 250,
+          "episodes": 50,
+          "successes": 50,
+          "complete": true
+        }
+      ]
+    },
+    {
+      "task": "swap_blocks",
+      "name": "方块交换",
+      "rgb": "identity",
+      "epochs_complete": 250,
+      "complete_nodes": 5,
+      "fully_complete": true,
+      "best_complete_node": {
+        "epoch": 150,
+        "episodes": 50,
+        "successes": 50,
+        "complete": true
+      },
+      "nodes": [
+        {
+          "epoch": 50,
+          "episodes": 50,
+          "successes": 48,
+          "complete": true
+        },
+        {
+          "epoch": 100,
+          "episodes": 50,
+          "successes": 48,
+          "complete": true
+        },
+        {
+          "epoch": 150,
+          "episodes": 50,
+          "successes": 50,
+          "complete": true
+        },
+        {
+          "epoch": 200,
+          "episodes": 50,
+          "successes": 50,
+          "complete": true
+        },
+        {
+          "epoch": 250,
+          "episodes": 50,
+          "successes": 50,
+          "complete": true
+        }
+      ]
+    },
+    {
+      "task": "battery_try",
+      "name": "电池试插",
+      "rgb": "identity",
+      "epochs_complete": 250,
+      "complete_nodes": 5,
+      "fully_complete": true,
+      "best_complete_node": {
+        "epoch": 200,
+        "episodes": 50,
+        "successes": 47,
+        "complete": true
+      },
+      "nodes": [
+        {
+          "epoch": 50,
+          "episodes": 50,
+          "successes": 17,
+          "complete": true
+        },
+        {
+          "epoch": 100,
+          "episodes": 50,
+          "successes": 42,
+          "complete": true
+        },
+        {
+          "epoch": 150,
+          "episodes": 50,
+          "successes": 46,
+          "complete": true
+        },
+        {
+          "epoch": 200,
+          "episodes": 50,
+          "successes": 47,
+          "complete": true
+        },
+        {
+          "epoch": 250,
+          "episodes": 50,
+          "successes": 47,
+          "complete": true
+        }
+      ]
+    },
+    {
+      "task": "cover_blocks",
+      "name": "方块覆盖",
+      "rgb": "range",
+      "epochs_complete": 250,
+      "complete_nodes": 5,
+      "fully_complete": true,
+      "best_complete_node": {
+        "epoch": 150,
+        "episodes": 50,
+        "successes": 40,
+        "complete": true
+      },
+      "nodes": [
+        {
+          "epoch": 50,
+          "episodes": 50,
+          "successes": 7,
+          "complete": true
+        },
+        {
+          "epoch": 100,
+          "episodes": 50,
+          "successes": 10,
+          "complete": true
+        },
+        {
+          "epoch": 150,
+          "episodes": 50,
+          "successes": 40,
+          "complete": true
+        },
+        {
+          "epoch": 200,
+          "episodes": 50,
+          "successes": 38,
+          "complete": true
+        },
+        {
+          "epoch": 250,
+          "episodes": 50,
+          "successes": 39,
+          "complete": true
+        }
+      ]
+    },
+    {
+      "task": "observe_and_pickup",
+      "name": "观察后抓取",
+      "rgb": "range",
+      "epochs_complete": 250,
+      "complete_nodes": 5,
+      "fully_complete": true,
+      "best_complete_node": {
+        "epoch": 250,
+        "episodes": 50,
+        "successes": 3,
+        "complete": true
+      },
+      "nodes": [
+        {
+          "epoch": 50,
+          "episodes": 50,
+          "successes": 1,
+          "complete": true
+        },
+        {
+          "epoch": 100,
+          "episodes": 50,
+          "successes": 0,
+          "complete": true
+        },
+        {
+          "epoch": 150,
+          "episodes": 50,
+          "successes": 0,
+          "complete": true
+        },
+        {
+          "epoch": 200,
+          "episodes": 50,
+          "successes": 0,
+          "complete": true
+        },
+        {
+          "epoch": 250,
+          "episodes": 50,
+          "successes": 3,
+          "complete": true
+        }
+      ]
+    },
+    {
+      "task": "rearrange_blocks",
+      "name": "方块重排",
+      "rgb": "identity",
+      "epochs_complete": 250,
+      "complete_nodes": 5,
+      "fully_complete": true,
+      "best_complete_node": {
+        "epoch": 150,
+        "episodes": 50,
+        "successes": 50,
+        "complete": true
+      },
+      "nodes": [
+        {
+          "epoch": 50,
+          "episodes": 50,
+          "successes": 16,
+          "complete": true
+        },
+        {
+          "epoch": 100,
+          "episodes": 50,
+          "successes": 28,
+          "complete": true
+        },
+        {
+          "epoch": 150,
+          "episodes": 50,
+          "successes": 50,
+          "complete": true
+        },
+        {
+          "epoch": 200,
+          "episodes": 50,
+          "successes": 50,
+          "complete": true
+        },
+        {
+          "epoch": 250,
+          "episodes": 50,
+          "successes": 50,
+          "complete": true
+        }
+      ]
+    },
+    {
+      "task": "swap_T",
+      "name": "T形块交换",
+      "rgb": "identity",
+      "epochs_complete": 250,
+      "complete_nodes": 5,
+      "fully_complete": true,
+      "best_complete_node": {
+        "epoch": 250,
+        "episodes": 50,
+        "successes": 45,
+        "complete": true
+      },
+      "nodes": [
+        {
+          "epoch": 50,
+          "episodes": 50,
+          "successes": 2,
+          "complete": true
+        },
+        {
+          "epoch": 100,
+          "episodes": 50,
+          "successes": 11,
+          "complete": true
+        },
+        {
+          "epoch": 150,
+          "episodes": 50,
+          "successes": 23,
+          "complete": true
+        },
+        {
+          "epoch": 200,
+          "episodes": 50,
+          "successes": 38,
+          "complete": true
+        },
+        {
+          "epoch": 250,
+          "episodes": 50,
+          "successes": 45,
+          "complete": true
+        }
+      ]
+    },
+    {
+      "task": "blocks_ranking_try",
+      "name": "方块排序",
+      "rgb": "identity",
+      "epochs_complete": 110,
+      "complete_nodes": 1,
+      "fully_complete": false,
+      "best_complete_node": {
+        "epoch": 50,
+        "episodes": 50,
+        "successes": 43,
+        "complete": true
+      },
+      "nodes": [
+        {
+          "epoch": 50,
+          "episodes": 50,
+          "successes": 43,
+          "complete": true
+        },
+        {
+          "epoch": 100,
+          "episodes": 40,
+          "successes": 40,
+          "complete": false
+        },
+        {
+          "epoch": 150,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false
+        },
+        {
+          "epoch": 200,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false
+        },
+        {
+          "epoch": 250,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false
+        }
+      ]
+    },
+    {
+      "task": "press_button",
+      "name": "按按钮",
+      "rgb": "identity",
+      "epochs_complete": 250,
+      "complete_nodes": 4,
+      "fully_complete": false,
+      "best_complete_node": {
+        "epoch": 200,
+        "episodes": 50,
+        "successes": 2,
+        "complete": true
+      },
+      "nodes": [
+        {
+          "epoch": 50,
+          "episodes": 50,
+          "successes": 0,
+          "complete": true
+        },
+        {
+          "epoch": 100,
+          "episodes": 50,
+          "successes": 1,
+          "complete": true
+        },
+        {
+          "epoch": 150,
+          "episodes": 50,
+          "successes": 1,
+          "complete": true
+        },
+        {
+          "epoch": 200,
+          "episodes": 50,
+          "successes": 2,
+          "complete": true
+        },
+        {
+          "epoch": 250,
+          "episodes": 14,
+          "successes": 1,
+          "complete": false
+        }
+      ]
+    }
+  ]
+}

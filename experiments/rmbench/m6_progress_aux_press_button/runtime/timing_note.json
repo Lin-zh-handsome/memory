@@ -1,0 +1,10 @@
+{
+  "affected_field": "seconds_this_session",
+  "affected_complete_epochs": [
+    1,
+    2,
+    3
+  ],
+  "reason": "progress label slice used epoch timer variable name; loss and optimizer updates unaffected",
+  "fix": "separate progress_start index; saved and resumed same optimizer/RNG/carry"
+}

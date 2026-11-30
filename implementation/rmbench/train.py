@@ -38,7 +38,7 @@ def cuda_observations(observations):
     }
 
 
-def move_batch(batch, variant, goal_weight=None):
+def move_batch(batch, variant, goal_weight=None, progress_weight=None):
     obs = cuda_observations(batch["obs"])
     action = batch["action"].to("cuda")
     if variant == "M0":
@@ -50,12 +50,15 @@ def move_batch(batch, variant, goal_weight=None):
         }
         return {"obs": obs, "action": action}
     result = {"obs": obs, "action": action, "anchors": batch["anchors"].to("cuda")}
-    if variant == "M5":
+    if variant in ("M5", "M6"):
         result.update(goal_feature=batch["goal_feature"].to("cuda"),
                       goal_valid_mask=batch["goal_valid_mask"].to("cuda"), goal_weight=goal_weight)
     elif variant in PAST_ACTION_VARIANTS:
         result.update(past_action=batch["past_action"].to("cuda"),
                       past_mask=batch["past_mask"].to("cuda"))
+    if variant == "M6":
+        result.update(progress_label=batch["progress_label"].to("cuda"),
+                      progress_weight=progress_weight)
     return result
 
 
@@ -72,10 +75,11 @@ def main():
     args = parser.parse_args()
     root, variant = args.root, args.model
     uses_memory = variant != "M0"
-    uses_goal = variant == "M5"
+    uses_goal = variant in ("M5", "M6")
+    uses_progress = variant == "M6"
     uses_past = variant in PAST_ACTION_VARIANTS
     if uses_goal != (args.goal_targets is not None):
-        parser.error("--goal-targets is required only for M5")
+        parser.error("--goal-targets is required for M5 and M6 only")
     cfg = json.loads((root / "configs/protocol.json").read_text())
     if variant in EVENT_VARIANTS and "event_thresholds" not in cfg:
         raise RuntimeError("Set the event thresholds calibrated on training demonstrations first")
@@ -92,6 +96,15 @@ def main():
         from goal_targets import GoalTargets
         dataset.goal_targets = GoalTargets(args.goal_targets, dataset.episodes,
                                           cfg["goal_aux"].get("target_shape", (512,)))
+    progress_targets = None
+    if uses_progress:
+        from progress_targets import ProgressTargets
+        progress_targets = ProgressTargets(args.goal_targets, dataset.episodes,
+                                           cfg["horizon"], cfg["n_action_steps"])
+        if progress_targets.num_classes != cfg["progress_aux"]["num_classes"]:
+            raise ValueError("Progress class count disagrees with valid training anchors")
+        (root / "configs/progress_labels.json").write_text(
+            json.dumps(progress_targets.statistics, indent=2) + "\n")
     batch_size, horizon = cfg["batch_size"], cfg["horizon"]
     n_action_steps = cfg["n_action_steps"]
     steps_per_epoch = dataset.num_batches(batch_size, horizon, n_action_steps)
@@ -118,17 +131,18 @@ def main():
     (root / "logs").mkdir(exist_ok=True)
     log_path = root / "logs" / f"{variant}_epochs.csv"
     trainable = {name: param.numel() for name, param in policy.named_parameters() if param.requires_grad}
-    auxiliary_prefix = "goal_head." if uses_goal else "past_head."
+    auxiliary_prefixes = (("goal_head.", "progress_head.") if uses_progress else
+                          ("goal_head.",) if uses_goal else ("past_head.",))
     parameter_counts = {
         "trainable_parameters": sum(trainable.values()),
         "inference_parameters": sum(size for name, size in trainable.items()
-                                    if not name.startswith(auxiliary_prefix)),
+                                    if not name.startswith(auxiliary_prefixes)),
     }
     model_config = {**cfg, "model": variant, "shape_meta": meta, **parameter_counts,
                     "updates_per_epoch": steps_per_epoch, "samples_per_epoch": samples_per_epoch}
     (root / "configs" / f"{variant}.json").write_text(json.dumps(model_config, indent=2) + "\n")
     first_epoch, consumed_batches, global_step = 1, 0, 0
-    totals = np.zeros(4 if uses_goal else 3)
+    totals = np.zeros(7 if uses_progress else 4 if uses_goal else 3)
     count = 0
     carry = None
 
@@ -187,13 +201,18 @@ def main():
         start = time.monotonic()
         policy.train()
         weight = effective_goal_weight(cfg["goal_aux"], epoch) if uses_goal else None
+        progress_weight = effective_goal_weight(cfg["progress_aux"], epoch) if uses_progress else None
         torch.cuda.reset_peak_memory_stats()
         for index, cpu_batch in enumerate(
             dataset.batches(batch_size, horizon, n_action_steps, epoch, seed), start=1
         ):
             if index <= consumed_batches:
                 continue
-            batch = move_batch(cpu_batch, variant, weight)
+            if uses_progress:
+                progress_start = cpu_batch["segment_start"]
+                cpu_batch["progress_label"] = progress_targets.batch(
+                    cpu_batch["episode_id"], progress_start, progress_start + len(cpu_batch["action"]))
+            batch = move_batch(cpu_batch, variant, weight, progress_weight)
             optimizer.zero_grad(set_to_none=True)
             if uses_memory:
                 if cpu_batch["segment_start"] == 0:
@@ -227,6 +246,14 @@ def main():
                 auxiliary_metrics = {"past_loss": auxiliary}
             else:
                 auxiliary_metrics = {}
+            if uses_progress:
+                progress_loss = float(parts[2])
+                correct, absolute_error = map(float, policy.progress_statistics)
+                totals[4:] += np.array([n * progress_loss, correct, absolute_error])
+                auxiliary_metrics.update(
+                    progress_loss=progress_loss, effective_progress_weight=progress_weight,
+                    progress_accuracy=correct / n, progress_mae=absolute_error / n,
+                    progress_samples=n)
             count += n
             if global_step <= 3 or global_step % 100 == 0:
                 print(json.dumps({"epoch": epoch, "step": global_step,
@@ -251,6 +278,11 @@ def main():
             auxiliary_metrics = {"past_loss": totals[2] / count}
         else:
             auxiliary_metrics = {}
+        if uses_progress:
+            auxiliary_metrics.update(
+                progress_loss=totals[4] / count, effective_progress_weight=progress_weight,
+                progress_accuracy=totals[5] / count, progress_mae=totals[6] / count,
+                progress_samples=count)
         row = {"epoch": epoch, "global_step": global_step, "samples": count,
                ("total_loss" if uses_goal else "loss"): totals[0] / count,
                "ddpm_loss": totals[1] / count, **auxiliary_metrics,

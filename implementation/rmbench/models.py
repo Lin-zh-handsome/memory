@@ -23,8 +23,8 @@ MEMORY_CAPACITY = 8
 HISTORY_DIM = 256
 PAST_STEPS = 8
 PAST_ACTION_VARIANTS = ("M2", "M3", "M4")
-EVENT_VARIANTS = ("M3", "M4", "M5", "memory_only")
-POLICY_VARIANTS = ("M0", *PAST_ACTION_VARIANTS, "M5", "mamba_only", "memory_only")
+EVENT_VARIANTS = ("M3", "M4", "M5", "M6", "memory_only")
+POLICY_VARIANTS = ("M0", *PAST_ACTION_VARIANTS, "M5", "M6", "mamba_only", "memory_only")
 
 
 def build_policy(variant, shape_meta, cfg):
@@ -54,12 +54,20 @@ def build_policy(variant, shape_meta, cfg):
     if variant == "M0":
         return DiffusionUnetImagePolicy(**common, **unet)
     if variant in POLICY_VARIANTS:
-        return ContinuousMemoryPolicy(
+        policy = ContinuousMemoryPolicy(
             cfg, unet, use_events=variant in EVENT_VARIANTS,
-            use_event_attention=variant in ("M4", "M5", "memory_only"),
-            use_goal_aux=variant == "M5", use_shared_fusion=variant in ("M5", "memory_only"),
+            use_event_attention=variant in ("M4", "M5", "M6", "memory_only"),
+            use_goal_aux=variant in ("M5", "M6"), use_shared_fusion=variant in ("M5", "M6", "memory_only"),
             use_past_aux=variant in PAST_ACTION_VARIANTS, **common,
         )
+        if variant == "M6":
+            # Append after all M5 modules and preserve the shared training RNG stream.
+            with torch.random.fork_rng(devices=[]):
+                policy.progress_head = nn.Sequential(
+                    nn.Linear(HISTORY_DIM, 128), nn.GELU(),
+                    nn.Linear(128, cfg["progress_aux"]["num_classes"]),
+                )
+        return policy
     raise ValueError(f"Unknown model {variant}")
 
 
@@ -422,6 +430,19 @@ class ContinuousMemoryPolicy(DiffusionUnetImagePolicy):
         if self.use_goal_aux:
             loss_goal = self.goal_loss(condition[..., -HISTORY_DIM:], batch["goal_feature"],
                                        batch["goal_valid_mask"])
+            if hasattr(self, "progress_head"):
+                # The same 256-d shared feature as the original goal head.
+                logits = self.progress_head(condition[..., -HISTORY_DIM:])
+                labels = batch["progress_label"]
+                loss_progress = F.cross_entropy(logits, labels)
+                prediction_progress = logits.detach().argmax(-1)
+                self.progress_statistics = (
+                    (prediction_progress == labels).sum(),
+                    (prediction_progress - labels).abs().sum(),
+                )
+                self.loss_parts = (loss_ddpm.detach(), loss_goal.detach(), loss_progress.detach())
+                return (loss_ddpm + batch["goal_weight"] * loss_goal
+                        + batch["progress_weight"] * loss_progress), carry
             self.loss_parts = (loss_ddpm.detach(), loss_goal.detach())
             return loss_ddpm + batch["goal_weight"] * loss_goal, carry
         if not self.use_past_aux:
