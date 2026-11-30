@@ -22,9 +22,9 @@ def prepare():
                      for t,d in results["tasks"].items())
     summary=(f"\n## {stamp} M7未来运动趋势辅助监督\n\n"
       +details+"。当前监督状态："+status+"。"
-      "本轮H200 GPU6单卡四槽，两项M7训练，两个槽先补原M5按钮250轮缺失评测，随后评测M7并生成趋势曲线。"
+      "本轮H200 GPU6/7两卡、每卡最多四槽，两项M7分卡训练，空槽先补原M5按钮250轮，随后评测M7并生成趋势曲线。"
       "M7唯一新增128×14未来增量训练辅助，权重0.02、前10轮预热；保留各任务原M5的RGB、记忆、TBPTT与正式规则。"
-      "M5算法/训练权重不改，M6保持停止，无新增截止时间。"
+      "M5算法/训练权重不改，M6保持停止。北京时间2026-12-01 07:27开始保存，07:29:30清理残留，07:30前释放算力，仅停止本项目进程。"
       +("两任务全部训练与评测完成。" if results["complete"] else "闭环目标是否达到以完整节点为准。")
       +"\n\n[本次代码与结果](../m7_future_motion_trend/REPORT.md)。\n")
     for folder in FOLDERS:
@@ -41,7 +41,9 @@ def prepare():
     files=["task_plan.md","findings.md","progress.md","REPORT.md","RESULTS.json","VALIDATION.json","DATA_AUDIT.json",
       "source_jobs.json","queue.json","per_episode_results.jsonl","paired_results.csv","training_curves.json",
       "training_losses.png","runtime/launch.json","runtime/run_campaign.py","runtime/validate_m7.py",
-      "runtime/validation.log","runtime/supervisor_status.json"]
+      "runtime/validation.log","runtime/supervisor_status.json","runtime/deadline_guard.py",
+      "runtime/deadline_status.json","runtime/publication_watcher.json","logs/stop_schedule.json",
+      "logs/stop_graceful.json","logs/stop_force.json","logs/stop_result.json"]
     for task in ["press_button","observe_and_pickup"]:
         run=EXP/task/"seed0"
         files.extend(str(p.relative_to(EXP)) for p in (run/"configs").glob("*.json"))

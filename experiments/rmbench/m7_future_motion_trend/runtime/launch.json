@@ -1,12 +1,19 @@
 {
-  "supervisor_pid": 772135,
-  "coordinator_pid": 772207,
-  "gpu_index": 6,
-  "gpu_uuid": "GPU-8667433d-39d2-34a0-76d0-b1d2d1a30314",
-  "max_gpus": 1,
-  "slots": 4,
-  "training_slots": 2,
-  "evaluation_slots": 2,
+  "supervisor_pid": 1147598,
+  "coordinator_pid": 1147669,
+  "gpu_indices": [
+    7,
+    6
+  ],
+  "gpu_uuids": [
+    "GPU-66d3f503-bf4f-56dd-bb79-74ca7cda66e5",
+    "GPU-8667433d-39d2-34a0-76d0-b1d2d1a30314"
+  ],
+  "max_gpus": 2,
+  "slots_per_gpu": 4,
+  "max_total_slots": 8,
+  "training_slots_per_gpu": 1,
+  "evaluation_slots_per_gpu": 3,
   "command": [
     "/home/linzhenghong/miniconda3/envs/coffee-dp/bin/python",
     "-u",
@@ -16,16 +23,18 @@
     "--rmbench",
     "/home/linzhenghong/project/rmbench_m0_m3/source/RMBench",
     "--gpu",
+    "GPU-66d3f503-bf4f-56dd-bb79-74ca7cda66e5",
+    "GPU-8667433d-39d2-34a0-76d0-b1d2d1a30314",
+    "--existing-shared-gpu",
     "GPU-8667433d-39d2-34a0-76d0-b1d2d1a30314",
     "--train-slots",
-    "2",
+    "1",
     "--eval-slots",
-    "2",
+    "3",
     "--trend-probes",
-    "--split-evaluations",
-    "--fill-idle-slots"
+    "--split-evaluations"
   ],
-  "scope": "M7 press_button and observe_and_pickup seed0 only",
-  "deadline": null,
+  "scope": "M7 two-task seed0; existing M5 button baseline evaluation only",
+  "deadline": "2026-12-01T07:30:00+08:00",
   "source": "/home/linzhenghong/project/rmbench_m0_m3/source/m7-future-motion/implementation/rmbench"
 }

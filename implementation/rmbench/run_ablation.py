@@ -184,7 +184,7 @@ def run(args, lock):
                 raise RuntimeError(f"No runnable jobs remain. {details}")
             for uuid in args.gpu:
                 card = devices[uuid]
-                if not card_is_available(card, running, busy.get(uuid, ())):
+                if uuid not in args.existing_shared_gpu and not card_is_available(card, running, busy.get(uuid, ())):
                     continue
                 slots = [("train", i) for i in range(args.train_slots)]
                 slots.extend(("eval", i) for i in range(args.eval_slots))
@@ -225,6 +225,8 @@ def main():
     parser.add_argument("--queue", type=Path, required=True)
     parser.add_argument("--rmbench", type=Path, required=True)
     parser.add_argument("--gpu", nargs="+", required=True)
+    parser.add_argument("--existing-shared-gpu", nargs="*", default=[],
+                        help="Continue the existing project allocation on an already shared selected GPU")
     parser.add_argument("--train-slots", type=int, default=1)
     parser.add_argument("--eval-slots", type=int, default=1)
     parser.add_argument("--split-evaluations", action="store_true")
