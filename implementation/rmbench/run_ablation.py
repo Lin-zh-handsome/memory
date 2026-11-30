@@ -88,9 +88,14 @@ def launch(candidate, card, lock, rmbench):
     kind, spec, epoch, span = candidate
     logs = spec.root / "logs"
     logs.mkdir(exist_ok=True)
+    if kind == "probe":
+        args = ["--experiment", spec.root, "--data", spec.data,
+                "--epoch", epoch]
+        return run_job("motion_trend_probe.py", args,
+                       logs / f"M7_trend_{epoch:03d}.log", card, lock)
     if kind == "train":
         args = ["--root", spec.root, "--data", spec.data, "--model", spec.model]
-        if spec.model == "M5":
+        if spec.model in ("M5", "M7"):
             args.extend(("--goal-targets", spec.targets))
         return run_job("train.py", args, logs / f"{spec.model}_train.log", card, lock)
     args = ("--experiment", spec.root, "--rmbench", rmbench, "--data", spec.data,
@@ -112,6 +117,7 @@ def priority(spec):
 
 def record_status(queue_path, state, **details):
     target = queue_path.parent / "logs/campaign_status.json"
+    target.parent.mkdir(parents=True, exist_ok=True)
     tmp = target.with_suffix(".tmp")
     tmp.write_text(json.dumps({"status": state, **details}, indent=2) + "\n")
     tmp.replace(target)
@@ -135,7 +141,8 @@ def run(args, lock):
                 del running[slot]
                 kind, spec, epoch, span = candidate
                 finished = (complete(train_marker(spec), epoch=250) if kind == "train" else
-                            evaluation_done(spec, epoch, span))
+                            complete(spec.root / f"analysis/trend_epoch_{epoch:03d}.json", complete=True)
+                            if kind == "probe" else evaluation_done(spec, epoch, span))
                 key = (kind, spec.root, spec.model, epoch, span)
                 if status or not finished:
                     failures[key] = failures.get(key, 0) + 1
@@ -146,6 +153,15 @@ def run(args, lock):
             pending = list(jobs(first_specs, args.split_evaluations))
             if not pending and not any(spec.model == first_model for (_, spec, _, _), _ in running.values()):
                 pending = list(jobs(specs, args.split_evaluations))
+            if args.trend_probes:
+                for spec in specs:
+                    if spec.model != "M7":
+                        continue
+                    for epoch in (50, 100, 150, 200, 250):
+                        checkpoint = spec.root / f"checkpoints/M7/epoch_{epoch:03d}.pt"
+                        result = spec.root / f"analysis/trend_epoch_{epoch:03d}.json"
+                        if checkpoint.is_file() and not complete(result, complete=True):
+                            pending.append(("probe", spec, epoch, None))
             if not pending and not running and queue["fully_prepared"]:
                 record_status(args.queue, "completed")
                 record("campaign_complete")
@@ -183,6 +199,8 @@ def run(args, lock):
                     fill_idle = args.fill_idle_slots or (
                         kind == "eval" and args.fill_eval_slot_with_training
                     )
+                    if candidate is None and args.trend_probes:
+                        candidate = choose_job(available, "probe")
                     if candidate is None and fill_idle:
                         alternative = "eval" if kind == "train" else "train"
                         if alternative == "eval" or args.train_slots:
@@ -210,6 +228,8 @@ def main():
     parser.add_argument("--train-slots", type=int, default=1)
     parser.add_argument("--eval-slots", type=int, default=1)
     parser.add_argument("--split-evaluations", action="store_true")
+    parser.add_argument("--trend-probes", action="store_true",
+                        help="Run offline trend plots within the same four GPU slots")
     parser.add_argument("--fill-eval-slot-with-training", action="store_true")
     parser.add_argument("--fill-idle-slots", action="store_true")
     args = parser.parse_args()

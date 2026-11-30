@@ -29,6 +29,7 @@ def matched_processes(root):
                 ("run_ablation.py", "--queue", "coordinator"),
                 ("train.py", "--root", "train"),
                 ("evaluate.py", "--experiment", "eval"),
+                ("motion_trend_probe.py", "--experiment", "probe"),
             ):
                 if str(CODE / script) not in args or flag not in args:
                     continue

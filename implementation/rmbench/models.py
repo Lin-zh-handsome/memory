@@ -23,8 +23,8 @@ MEMORY_CAPACITY = 8
 HISTORY_DIM = 256
 PAST_STEPS = 8
 PAST_ACTION_VARIANTS = ("M2", "M3", "M4")
-EVENT_VARIANTS = ("M3", "M4", "M5", "memory_only")
-POLICY_VARIANTS = ("M0", *PAST_ACTION_VARIANTS, "M5", "mamba_only", "memory_only")
+EVENT_VARIANTS = ("M3", "M4", "M5", "M7", "memory_only")
+POLICY_VARIANTS = ("M0", *PAST_ACTION_VARIANTS, "M5", "M7", "mamba_only", "memory_only")
 
 
 def build_policy(variant, shape_meta, cfg):
@@ -54,12 +54,18 @@ def build_policy(variant, shape_meta, cfg):
     if variant == "M0":
         return DiffusionUnetImagePolicy(**common, **unet)
     if variant in POLICY_VARIANTS:
-        return ContinuousMemoryPolicy(
+        policy = ContinuousMemoryPolicy(
             cfg, unet, use_events=variant in EVENT_VARIANTS,
-            use_event_attention=variant in ("M4", "M5", "memory_only"),
-            use_goal_aux=variant == "M5", use_shared_fusion=variant in ("M5", "memory_only"),
+            use_event_attention=variant in ("M4", "M5", "M7", "memory_only"),
+            use_goal_aux=variant in ("M5", "M7"), use_shared_fusion=variant in ("M5", "M7", "memory_only"),
             use_past_aux=variant in PAST_ACTION_VARIANTS, **common,
         )
+        if variant == "M7":
+            policy.trend_steps = cfg["trend_aux"]["horizon"]
+            # Preserve all M5 weights and the subsequent training RNG stream.
+            with torch.random.fork_rng(devices=[]):
+                policy.trend_head = nn.Linear(HISTORY_DIM, policy.trend_steps * policy.action_dim)
+        return policy
     raise ValueError(f"Unknown model {variant}")
 
 
@@ -393,14 +399,21 @@ class ContinuousMemoryPolicy(DiffusionUnetImagePolicy):
         mask = past_mask.unsqueeze(-1).to(prediction.dtype)
         return ((prediction - label).square() * mask).sum() / (mask.sum() * self.action_dim).clamp_min(1)
 
-    def goal_loss(self, goal_latent, goal_feature, valid_mask):
-        prediction = self.goal_head(goal_latent).reshape(len(goal_latent), *self.goal_shape)
+    def goal_loss(self, goal_latent, goal_feature, valid_mask, auxiliary_hidden=None):
+        prediction = (self.goal_head(goal_latent) if auxiliary_hidden is None
+                      else self.goal_head[2](auxiliary_hidden))
+        prediction = prediction.reshape(len(goal_latent), *self.goal_shape)
         if prediction.shape != goal_feature.shape:
             raise ValueError(f"Expected goal feature shape {prediction.shape}, got {goal_feature.shape}")
         error = 1 - F.cosine_similarity(prediction, goal_feature, dim=-1)
         if error.ndim == 2:
             error = error.mean(dim=1)
         return error.masked_fill(~valid_mask, 0).sum() / valid_mask.sum().clamp_min(1)
+
+    def motion_trend_loss(self, prediction, target, valid_mask):
+        valid = valid_mask.unsqueeze(-1)
+        difference = (prediction - target).square().masked_fill(~valid, 0)
+        return difference.sum() / (valid.sum() * self.action_dim).clamp_min(1)
 
     def compute_loss(self, batch, carry=None):
         condition, history, carry = self.segment_condition(batch["obs"], carry)
@@ -420,8 +433,18 @@ class ContinuousMemoryPolicy(DiffusionUnetImagePolicy):
             raise ValueError(f"Unsupported prediction type {prediction_type}")
         loss_ddpm = F.mse_loss(prediction, target)
         if self.use_goal_aux:
-            loss_goal = self.goal_loss(condition[..., -HISTORY_DIM:], batch["goal_feature"],
-                                       batch["goal_valid_mask"])
+            latent = condition[..., -HISTORY_DIM:]
+            auxiliary_hidden = (self.goal_head[1](self.goal_head[0](latent))
+                                if hasattr(self, "trend_head") else None)
+            loss_goal = self.goal_loss(latent, batch["goal_feature"],
+                                       batch["goal_valid_mask"], auxiliary_hidden)
+            if hasattr(self, "trend_head"):
+                trend = self.trend_head(auxiliary_hidden).reshape(-1, self.trend_steps, self.action_dim)
+                loss_trend = self.motion_trend_loss(
+                    trend, batch["trend_target"], batch["trend_valid_mask"])
+                self.loss_parts = (loss_ddpm.detach(), loss_goal.detach(), loss_trend.detach())
+                return (loss_ddpm + batch["goal_weight"] * loss_goal
+                        + batch["trend_weight"] * loss_trend), carry
             self.loss_parts = (loss_ddpm.detach(), loss_goal.detach())
             return loss_ddpm + batch["goal_weight"] * loss_goal, carry
         if not self.use_past_aux:

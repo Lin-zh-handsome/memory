@@ -1,0 +1,27 @@
+/home/linzhenghong/miniconda3/envs/coffee-dp/lib/python3.10/site-packages/transformers/utils/generic.py:441: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/home/linzhenghong/miniconda3/envs/coffee-dp/lib/python3.10/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/home/linzhenghong/miniconda3/envs/coffee-dp/lib/python3.10/site-packages/mamba_ssm/ops/selective_scan_interface.py:164: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, xz, conv1d_weight, conv1d_bias, x_proj_weight, delta_proj_weight,
+/home/linzhenghong/miniconda3/envs/coffee-dp/lib/python3.10/site-packages/mamba_ssm/ops/selective_scan_interface.py:240: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, dout):
+/home/linzhenghong/miniconda3/envs/coffee-dp/lib/python3.10/site-packages/mamba_ssm/ops/triton/layer_norm.py:986: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(
+/home/linzhenghong/miniconda3/envs/coffee-dp/lib/python3.10/site-packages/mamba_ssm/ops/triton/layer_norm.py:1045: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, dout, *args):
+/home/linzhenghong/miniconda3/envs/coffee-dp/lib/python3.10/site-packages/mamba_ssm/distributed/tensor_parallel.py:26: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, x, weight, bias, process_group=None, sequence_parallel=True):
+/home/linzhenghong/miniconda3/envs/coffee-dp/lib/python3.10/site-packages/mamba_ssm/distributed/tensor_parallel.py:62: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, grad_output):
+/home/linzhenghong/miniconda3/envs/coffee-dp/lib/python3.10/site-packages/mamba_ssm/ops/triton/ssd_combined.py:758: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  def forward(ctx, zxbcdt, conv1d_weight, conv1d_bias, dt_bias, A, D, chunk_size, initial_states=None, seq_idx=None, dt_limit=(0.0, float("inf")), return_final_states=False, activation="silu",
+/home/linzhenghong/miniconda3/envs/coffee-dp/lib/python3.10/site-packages/mamba_ssm/ops/triton/ssd_combined.py:836: FutureWarning: `torch.cuda.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='cuda')` instead.
+  def backward(ctx, dout, *args):
+{"model": "M7", "seed": 0, "updates_per_epoch": 430, "samples_per_epoch": 25952, "trainable_parameters": 307066062, "inference_parameters": 305355470}
+/home/linzhenghong/miniconda3/envs/coffee-dp/lib/python3.10/site-packages/torch/utils/checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+  with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+{"epoch": 1, "step": 1, "total_loss": 1.1328320503234863, "ddpm_loss": 1.1328320503234863, "goal_loss": 1.0017330646514893, "effective_goal_weight": 0.0, "valid_goal_samples": 38, "trend_loss": 0.538130521774292, "effective_trend_weight": 0.0, "valid_trend_steps": 8192, "lr": 2.0000000000000002e-07}
+{"epoch": 1, "step": 2, "total_loss": 1.132035493850708, "ddpm_loss": 1.132035493850708, "goal_loss": 1.0029093027114868, "effective_goal_weight": 0.0, "valid_goal_samples": 30, "trend_loss": 0.1306191384792328, "effective_trend_weight": 0.0, "valid_trend_steps": 8192, "lr": 4.0000000000000003e-07}
+{"epoch": 1, "step": 3, "total_loss": 1.132897138595581, "ddpm_loss": 1.132897138595581, "goal_loss": 1.0035687685012817, "effective_goal_weight": 0.0, "valid_goal_samples": 30, "trend_loss": 0.08865221589803696, "effective_trend_weight": 0.0, "valid_trend_steps": 8192, "lr": 6.000000000000001e-07}
+{"epoch": 1, "step": 100, "total_loss": 0.7002183794975281, "ddpm_loss": 0.7002183794975281, "goal_loss": 0.9913793206214905, "effective_goal_weight": 0.0, "valid_goal_samples": 29, "trend_loss": 1.9005404710769653, "effective_trend_weight": 0.0, "valid_trend_steps": 8192, "lr": 2e-05}

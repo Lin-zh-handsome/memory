@@ -1,0 +1,2 @@
+epoch,global_step,samples,total_loss,ddpm_loss,goal_loss,effective_goal_weight,valid_goal_samples,trend_loss,effective_trend_weight,valid_trend_steps,seconds_this_session,peak_gpu_memory_bytes
+1,150,7118,0.8543595877774615,0.8543595877774615,0.9875571905857424,0.0,3698,1.3647968687368277,0.0,542054,187.80629483051598,6645035520

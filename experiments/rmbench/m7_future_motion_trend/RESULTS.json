@@ -1,0 +1,383 @@
+{
+  "time": "2026-11-30T21:02:34.550677+08:00",
+  "model": "M7",
+  "tasks": {
+    "press_button": {
+      "epochs_complete": 0,
+      "training_complete": false,
+      "complete_eval_nodes": 0,
+      "best_complete_node": null,
+      "target_reached": false,
+      "trend_probe_complete": 0,
+      "trend_probes": [],
+      "checkpoints": [
+        {
+          "epoch": 50,
+          "M5": {
+            "epoch": 50,
+            "episodes": 50,
+            "successes": 0,
+            "complete": true,
+            "diagnostic_counts": {
+              "correct_at_first_confirmation": 0,
+              "overpress_before_confirmation": 28,
+              "underpress_at_confirmation": 39,
+              "wrong_stage_order": 44,
+              "no_confirmation": 1
+            }
+          },
+          "M7": {
+            "epoch": 50,
+            "episodes": 0,
+            "successes": 0,
+            "complete": false,
+            "diagnostic_counts": {
+              "correct_at_first_confirmation": 0,
+              "overpress_before_confirmation": 0,
+              "underpress_at_confirmation": 0,
+              "wrong_stage_order": 0,
+              "no_confirmation": 0
+            }
+          },
+          "paired": {
+            "episodes": 0,
+            "improved": 0,
+            "regressed": 0
+          }
+        },
+        {
+          "epoch": 100,
+          "M5": {
+            "epoch": 100,
+            "episodes": 50,
+            "successes": 1,
+            "complete": true,
+            "diagnostic_counts": {
+              "correct_at_first_confirmation": 1,
+              "overpress_before_confirmation": 34,
+              "underpress_at_confirmation": 44,
+              "wrong_stage_order": 45,
+              "no_confirmation": 0
+            }
+          },
+          "M7": {
+            "epoch": 100,
+            "episodes": 0,
+            "successes": 0,
+            "complete": false,
+            "diagnostic_counts": {
+              "correct_at_first_confirmation": 0,
+              "overpress_before_confirmation": 0,
+              "underpress_at_confirmation": 0,
+              "wrong_stage_order": 0,
+              "no_confirmation": 0
+            }
+          },
+          "paired": {
+            "episodes": 0,
+            "improved": 0,
+            "regressed": 0
+          }
+        },
+        {
+          "epoch": 150,
+          "M5": {
+            "epoch": 150,
+            "episodes": 50,
+            "successes": 1,
+            "complete": true,
+            "diagnostic_counts": {
+              "correct_at_first_confirmation": 1,
+              "overpress_before_confirmation": 40,
+              "underpress_at_confirmation": 40,
+              "wrong_stage_order": 45,
+              "no_confirmation": 0
+            }
+          },
+          "M7": {
+            "epoch": 150,
+            "episodes": 0,
+            "successes": 0,
+            "complete": false,
+            "diagnostic_counts": {
+              "correct_at_first_confirmation": 0,
+              "overpress_before_confirmation": 0,
+              "underpress_at_confirmation": 0,
+              "wrong_stage_order": 0,
+              "no_confirmation": 0
+            }
+          },
+          "paired": {
+            "episodes": 0,
+            "improved": 0,
+            "regressed": 0
+          }
+        },
+        {
+          "epoch": 200,
+          "M5": {
+            "epoch": 200,
+            "episodes": 50,
+            "successes": 2,
+            "complete": true,
+            "diagnostic_counts": {
+              "correct_at_first_confirmation": 2,
+              "overpress_before_confirmation": 38,
+              "underpress_at_confirmation": 41,
+              "wrong_stage_order": 44,
+              "no_confirmation": 0
+            }
+          },
+          "M7": {
+            "epoch": 200,
+            "episodes": 0,
+            "successes": 0,
+            "complete": false,
+            "diagnostic_counts": {
+              "correct_at_first_confirmation": 0,
+              "overpress_before_confirmation": 0,
+              "underpress_at_confirmation": 0,
+              "wrong_stage_order": 0,
+              "no_confirmation": 0
+            }
+          },
+          "paired": {
+            "episodes": 0,
+            "improved": 0,
+            "regressed": 0
+          }
+        },
+        {
+          "epoch": 250,
+          "M5": {
+            "epoch": 250,
+            "episodes": 14,
+            "successes": 1,
+            "complete": false,
+            "diagnostic_counts": {
+              "correct_at_first_confirmation": 1,
+              "overpress_before_confirmation": 11,
+              "underpress_at_confirmation": 10,
+              "wrong_stage_order": 12,
+              "no_confirmation": 0
+            }
+          },
+          "M7": {
+            "epoch": 250,
+            "episodes": 0,
+            "successes": 0,
+            "complete": false,
+            "diagnostic_counts": {
+              "correct_at_first_confirmation": 0,
+              "overpress_before_confirmation": 0,
+              "underpress_at_confirmation": 0,
+              "wrong_stage_order": 0,
+              "no_confirmation": 0
+            }
+          },
+          "paired": {
+            "episodes": 0,
+            "improved": 0,
+            "regressed": 0
+          }
+        }
+      ]
+    },
+    "observe_and_pickup": {
+      "epochs_complete": 1,
+      "training_complete": false,
+      "complete_eval_nodes": 0,
+      "best_complete_node": null,
+      "target_reached": false,
+      "trend_probe_complete": 0,
+      "trend_probes": [],
+      "checkpoints": [
+        {
+          "epoch": 50,
+          "M5": {
+            "epoch": 50,
+            "episodes": 50,
+            "successes": 1,
+            "complete": true,
+            "first_selection": {
+              "known_cases": 0,
+              "correct": 0,
+              "no_contact": 0
+            }
+          },
+          "M7": {
+            "epoch": 50,
+            "episodes": 0,
+            "successes": 0,
+            "complete": false,
+            "first_selection": {
+              "known_cases": 0,
+              "correct": 0,
+              "no_contact": 0
+            }
+          },
+          "paired": {
+            "episodes": 0,
+            "improved": 0,
+            "regressed": 0
+          }
+        },
+        {
+          "epoch": 100,
+          "M5": {
+            "epoch": 100,
+            "episodes": 50,
+            "successes": 0,
+            "complete": true,
+            "first_selection": {
+              "known_cases": 0,
+              "correct": 0,
+              "no_contact": 0
+            }
+          },
+          "M7": {
+            "epoch": 100,
+            "episodes": 0,
+            "successes": 0,
+            "complete": false,
+            "first_selection": {
+              "known_cases": 0,
+              "correct": 0,
+              "no_contact": 0
+            }
+          },
+          "paired": {
+            "episodes": 0,
+            "improved": 0,
+            "regressed": 0
+          }
+        },
+        {
+          "epoch": 150,
+          "M5": {
+            "epoch": 150,
+            "episodes": 50,
+            "successes": 0,
+            "complete": true,
+            "first_selection": {
+              "known_cases": 0,
+              "correct": 0,
+              "no_contact": 0
+            }
+          },
+          "M7": {
+            "epoch": 150,
+            "episodes": 0,
+            "successes": 0,
+            "complete": false,
+            "first_selection": {
+              "known_cases": 0,
+              "correct": 0,
+              "no_contact": 0
+            }
+          },
+          "paired": {
+            "episodes": 0,
+            "improved": 0,
+            "regressed": 0
+          }
+        },
+        {
+          "epoch": 200,
+          "M5": {
+            "epoch": 200,
+            "episodes": 50,
+            "successes": 0,
+            "complete": true,
+            "first_selection": {
+              "known_cases": 0,
+              "correct": 0,
+              "no_contact": 0
+            }
+          },
+          "M7": {
+            "epoch": 200,
+            "episodes": 0,
+            "successes": 0,
+            "complete": false,
+            "first_selection": {
+              "known_cases": 0,
+              "correct": 0,
+              "no_contact": 0
+            }
+          },
+          "paired": {
+            "episodes": 0,
+            "improved": 0,
+            "regressed": 0
+          }
+        },
+        {
+          "epoch": 250,
+          "M5": {
+            "epoch": 250,
+            "episodes": 50,
+            "successes": 3,
+            "complete": true,
+            "first_selection": {
+              "known_cases": 0,
+              "correct": 0,
+              "no_contact": 0
+            }
+          },
+          "M7": {
+            "epoch": 250,
+            "episodes": 0,
+            "successes": 0,
+            "complete": false,
+            "first_selection": {
+              "known_cases": 0,
+              "correct": 0,
+              "no_contact": 0
+            }
+          },
+          "paired": {
+            "episodes": 0,
+            "improved": 0,
+            "regressed": 0
+          }
+        }
+      ]
+    }
+  },
+  "supervisor": {
+    "time": "2026-11-30T20:56:12.907534+08:00",
+    "status": "running",
+    "supervisor_pid": 772135,
+    "coordinator_pid": 772207,
+    "gpu_index": 6,
+    "gpu_uuid": "GPU-8667433d-39d2-34a0-76d0-b1d2d1a30314",
+    "max_gpus": 1,
+    "slots": 4,
+    "training_slots": 2,
+    "evaluation_slots": 2,
+    "command": [
+      "/home/linzhenghong/miniconda3/envs/coffee-dp/bin/python",
+      "-u",
+      "/home/linzhenghong/project/rmbench_m0_m3/source/m7-future-motion/implementation/rmbench/run_ablation.py",
+      "--queue",
+      "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m7_future_motion_trend/queue.json",
+      "--rmbench",
+      "/home/linzhenghong/project/rmbench_m0_m3/source/RMBench",
+      "--gpu",
+      "GPU-8667433d-39d2-34a0-76d0-b1d2d1a30314",
+      "--train-slots",
+      "2",
+      "--eval-slots",
+      "2",
+      "--trend-probes",
+      "--split-evaluations",
+      "--fill-idle-slots"
+    ],
+    "scope": "M7 press_button and observe_and_pickup seed0 only",
+    "deadline": null,
+    "source": "/home/linzhenghong/project/rmbench_m0_m3/source/m7-future-motion/implementation/rmbench"
+  },
+  "complete": false,
+  "both_tasks_reached_20_percent": false
+}

@@ -38,7 +38,7 @@ def cuda_observations(observations):
     }
 
 
-def move_batch(batch, variant, goal_weight=None):
+def move_batch(batch, variant, goal_weight=None, trend_weight=None):
     obs = cuda_observations(batch["obs"])
     action = batch["action"].to("cuda")
     if variant == "M0":
@@ -50,12 +50,15 @@ def move_batch(batch, variant, goal_weight=None):
         }
         return {"obs": obs, "action": action}
     result = {"obs": obs, "action": action, "anchors": batch["anchors"].to("cuda")}
-    if variant == "M5":
+    if variant in ("M5", "M7"):
         result.update(goal_feature=batch["goal_feature"].to("cuda"),
                       goal_valid_mask=batch["goal_valid_mask"].to("cuda"), goal_weight=goal_weight)
     elif variant in PAST_ACTION_VARIANTS:
         result.update(past_action=batch["past_action"].to("cuda"),
                       past_mask=batch["past_mask"].to("cuda"))
+    if variant == "M7":
+        result.update(trend_target=batch["trend_target"].to("cuda"),
+                      trend_valid_mask=batch["trend_valid_mask"].to("cuda"), trend_weight=trend_weight)
     return result
 
 
@@ -72,10 +75,11 @@ def main():
     args = parser.parse_args()
     root, variant = args.root, args.model
     uses_memory = variant != "M0"
-    uses_goal = variant == "M5"
+    uses_goal = variant in ("M5", "M7")
+    uses_trend = variant == "M7"
     uses_past = variant in PAST_ACTION_VARIANTS
     if uses_goal != (args.goal_targets is not None):
-        parser.error("--goal-targets is required only for M5")
+        parser.error("--goal-targets is required for M5 and M7 only")
     cfg = json.loads((root / "configs/protocol.json").read_text())
     if variant in EVENT_VARIANTS and "event_thresholds" not in cfg:
         raise RuntimeError("Set the event thresholds calibrated on training demonstrations first")
@@ -92,6 +96,13 @@ def main():
         from goal_targets import GoalTargets
         dataset.goal_targets = GoalTargets(args.goal_targets, dataset.episodes,
                                           cfg["goal_aux"].get("target_shape", (512,)))
+    trend_targets = None
+    if uses_trend:
+        from motion_trend_targets import MotionTrendTargets
+        trend_targets = MotionTrendTargets(dataset, cfg["trend_aux"]["horizon"])
+        expected = json.loads((root / "configs/trend_scale.json").read_text())
+        if trend_targets.statistics != expected:
+            raise ValueError("Training-only delta statistics changed")
     batch_size, horizon = cfg["batch_size"], cfg["horizon"]
     n_action_steps = cfg["n_action_steps"]
     steps_per_epoch = dataset.num_batches(batch_size, horizon, n_action_steps)
@@ -118,17 +129,18 @@ def main():
     (root / "logs").mkdir(exist_ok=True)
     log_path = root / "logs" / f"{variant}_epochs.csv"
     trainable = {name: param.numel() for name, param in policy.named_parameters() if param.requires_grad}
-    auxiliary_prefix = "goal_head." if uses_goal else "past_head."
+    auxiliary_prefixes = (("goal_head.", "trend_head.") if uses_trend else
+                          ("goal_head.",) if uses_goal else ("past_head.",))
     parameter_counts = {
         "trainable_parameters": sum(trainable.values()),
         "inference_parameters": sum(size for name, size in trainable.items()
-                                    if not name.startswith(auxiliary_prefix)),
+                                    if not name.startswith(auxiliary_prefixes)),
     }
     model_config = {**cfg, "model": variant, "shape_meta": meta, **parameter_counts,
                     "updates_per_epoch": steps_per_epoch, "samples_per_epoch": samples_per_epoch}
     (root / "configs" / f"{variant}.json").write_text(json.dumps(model_config, indent=2) + "\n")
     first_epoch, consumed_batches, global_step = 1, 0, 0
-    totals = np.zeros(4 if uses_goal else 3)
+    totals = np.zeros(6 if uses_trend else 4 if uses_goal else 3)
     count = 0
     carry = None
 
@@ -187,13 +199,18 @@ def main():
         start = time.monotonic()
         policy.train()
         weight = effective_goal_weight(cfg["goal_aux"], epoch) if uses_goal else None
+        trend_weight = effective_goal_weight(cfg["trend_aux"], epoch) if uses_trend else None
         torch.cuda.reset_peak_memory_stats()
         for index, cpu_batch in enumerate(
             dataset.batches(batch_size, horizon, n_action_steps, epoch, seed), start=1
         ):
             if index <= consumed_batches:
                 continue
-            batch = move_batch(cpu_batch, variant, weight)
+            if uses_trend:
+                trend_start = cpu_batch["segment_start"]
+                cpu_batch.update(trend_targets.batch(
+                    cpu_batch["episode_id"], trend_start, trend_start + len(cpu_batch["action"])))
+            batch = move_batch(cpu_batch, variant, weight, trend_weight)
             optimizer.zero_grad(set_to_none=True)
             if uses_memory:
                 if cpu_batch["segment_start"] == 0:
@@ -227,6 +244,13 @@ def main():
                 auxiliary_metrics = {"past_loss": auxiliary}
             else:
                 auxiliary_metrics = {}
+            if uses_trend:
+                valid_trend_steps = int(cpu_batch["trend_valid_mask"].sum())
+                trend_loss = float(parts[2])
+                totals[4] += valid_trend_steps * trend_loss
+                totals[5] += valid_trend_steps
+                auxiliary_metrics.update(trend_loss=trend_loss, effective_trend_weight=trend_weight,
+                                         valid_trend_steps=valid_trend_steps)
             count += n
             if global_step <= 3 or global_step % 100 == 0:
                 print(json.dumps({"epoch": epoch, "step": global_step,
@@ -251,6 +275,12 @@ def main():
             auxiliary_metrics = {"past_loss": totals[2] / count}
         else:
             auxiliary_metrics = {}
+        if uses_trend:
+            if totals[5] <= 0:
+                raise RuntimeError("M7 has no valid future motion targets")
+            auxiliary_metrics.update(trend_loss=totals[4] / totals[5],
+                                     effective_trend_weight=trend_weight,
+                                     valid_trend_steps=int(totals[5]))
         row = {"epoch": epoch, "global_step": global_step, "samples": count,
                ("total_loss" if uses_goal else "loss"): totals[0] / count,
                "ddpm_loss": totals[1] / count, **auxiliary_metrics,

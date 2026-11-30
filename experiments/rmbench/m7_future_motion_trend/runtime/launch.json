@@ -1,0 +1,31 @@
+{
+  "supervisor_pid": 772135,
+  "coordinator_pid": 772207,
+  "gpu_index": 6,
+  "gpu_uuid": "GPU-8667433d-39d2-34a0-76d0-b1d2d1a30314",
+  "max_gpus": 1,
+  "slots": 4,
+  "training_slots": 2,
+  "evaluation_slots": 2,
+  "command": [
+    "/home/linzhenghong/miniconda3/envs/coffee-dp/bin/python",
+    "-u",
+    "/home/linzhenghong/project/rmbench_m0_m3/source/m7-future-motion/implementation/rmbench/run_ablation.py",
+    "--queue",
+    "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m7_future_motion_trend/queue.json",
+    "--rmbench",
+    "/home/linzhenghong/project/rmbench_m0_m3/source/RMBench",
+    "--gpu",
+    "GPU-8667433d-39d2-34a0-76d0-b1d2d1a30314",
+    "--train-slots",
+    "2",
+    "--eval-slots",
+    "2",
+    "--trend-probes",
+    "--split-evaluations",
+    "--fill-idle-slots"
+  ],
+  "scope": "M7 press_button and observe_and_pickup seed0 only",
+  "deadline": null,
+  "source": "/home/linzhenghong/project/rmbench_m0_m3/source/m7-future-motion/implementation/rmbench"
+}

@@ -1,0 +1,27 @@
+{
+  "jobs": [
+    {
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m7_future_motion_trend/press_button/seed0",
+      "data": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/datasets/press_button/prepared",
+      "model": "M7",
+      "targets": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/press_button/annotations",
+      "reference_M5": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/press_button/seed0"
+    },
+    {
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m7_future_motion_trend/observe_and_pickup/seed0",
+      "data": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/datasets/observe_and_pickup/prepared",
+      "model": "M7",
+      "targets": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/observe_and_pickup/annotations",
+      "reference_M5": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/observe_and_pickup/seed0"
+    },
+    {
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/press_button/seed0",
+      "data": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/datasets/press_button/prepared",
+      "targets": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/press_button/annotations",
+      "model": "M5",
+      "role": "complete existing 250-epoch baseline evaluation; no baseline training"
+    }
+  ],
+  "fully_prepared": true,
+  "preparation_finished": true
+}

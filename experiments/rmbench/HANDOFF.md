@@ -1,6 +1,12 @@
 # 连续 Mamba 与情景记忆 · 研究交接
 
-## 当前执行 · M5种子0九任务
+## 当前执行 · M7未来运动趋势监督
+
+快照：2026-11-30T21:02:34.550677+08:00。press_button完整训练0/250轮、评测0/5节点、趋势分析0/5节点；observe_and_pickup完整训练1/250轮、评测0/5节点、趋势分析0/5节点。当前状态：running。
+
+[M7模型与结果](m7_future_motion_trend/REPORT.md) · [第三章计划](chapter3_planning/task_plan.md) · [第三章发现](chapter3_planning/findings.md) · [第三章进度](chapter3_planning/progress.md) · [网页版ChatGPT](https://chatgpt.com/)
+
+## 此前发布状态 · M5种子0九任务
 
 北京时间 2026-11-29T22:26:52.143394+08:00：完整完成6/9任务，训练完成7/9，完整评测37/45节点。按钮214轮、排序92轮仍在训练，电池250轮评测未完。沿用两张卡、每卡最多四槽的现有调度；本次仅同步结果与诊断，没有改变运行进程。
 

@@ -1,0 +1,20 @@
+{
+  "press_button": [],
+  "observe_and_pickup": [
+    {
+      "epoch": "1",
+      "global_step": "150",
+      "samples": "7118",
+      "total_loss": "0.8543595877774615",
+      "ddpm_loss": "0.8543595877774615",
+      "goal_loss": "0.9875571905857424",
+      "effective_goal_weight": "0.0",
+      "valid_goal_samples": "3698",
+      "trend_loss": "1.3647968687368277",
+      "effective_trend_weight": "0.0",
+      "valid_trend_steps": "542054",
+      "seconds_this_session": "187.80629483051598",
+      "peak_gpu_memory_bytes": "6645035520"
+    }
+  ]
+}
