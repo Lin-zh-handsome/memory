@@ -1,6 +1,7 @@
 {
-  "time": "2026-11-30T23:31:34.987029+08:00",
-  "status": "running",
+  "time": "2026-12-01T07:27:06.420272+08:00",
+  "status": "stopped",
+  "exit_code": -2,
   "supervisor_pid": 1164433,
   "coordinator_pid": 1164505,
   "gpu_indices": [

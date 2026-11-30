@@ -1,6 +1,6 @@
 {
-  "time": "2026-11-30T23:31:34.533642+08:00",
-  "status": "armed",
+  "time": "2026-12-01T07:27:00.091154+08:00",
+  "status": "graceful",
   "release_before": "2026-12-01T07:30:00+08:00",
   "graceful_at": "2026-12-01T07:27:00+08:00",
   "force_at": "2026-12-01T07:29:30+08:00",
@@ -9,5 +9,8 @@
   "gpu_indices": [
     1,
     7
-  ]
+  ],
+  "returncode": 0,
+  "stdout": "{\"stage\": \"graceful\", \"time\": \"2026-12-01T07:27:00.065409+08:00\", \"target_time\": \"2026-12-01T07:30:00+08:00\", \"processes\": [{\"pid\": 1147732, \"group\": 1147732, \"kind\": \"train\"}, {\"pid\": 1164505, \"group\": 1164505, \"kind\": \"coordinator\"}, {\"pid\": 2006470, \"group\": 2006470, \"kind\": \"eval\"}, {\"pid\": 2006471, \"group\": 2006470, \"kind\": \"eval\"}, {\"pid\": 2006472, \"group\": 2006472, \"kind\": \"eval\"}, {\"pid\": 2006473, \"group\": 2006473, \"kind\": \"eval\"}, {\"pid\": 2006474, \"group\": 2006472, \"kind\": \"eval\"}, {\"pid\": 2006476, \"group\": 2006473, \"kind\": \"eval\"}]}\n",
+  "stderr": ""
 }
