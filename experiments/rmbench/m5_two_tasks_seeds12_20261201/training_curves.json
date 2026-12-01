@@ -1,6 +1,262 @@
 {
-  "press_button/seed1": [],
-  "press_button/seed2": [],
-  "observe_and_pickup/seed1": [],
-  "observe_and_pickup/seed2": []
+  "press_button/seed1": [
+    {
+      "epoch": "1",
+      "global_step": "430",
+      "samples": "25952",
+      "total_loss": "0.42249753658858424",
+      "ddpm_loss": "0.42249753658858424",
+      "goal_loss": "0.9971401462533664",
+      "effective_goal_weight": "0.0",
+      "valid_goal_samples": "13004",
+      "seconds_this_session": "109.65659632254392",
+      "peak_gpu_memory_bytes": "7176394240"
+    },
+    {
+      "epoch": "2",
+      "global_step": "860",
+      "samples": "25952",
+      "total_loss": "0.0844656831680185",
+      "ddpm_loss": "0.08427631909472112",
+      "goal_loss": "0.08814063812554472",
+      "effective_goal_weight": "0.0022222222222222222",
+      "valid_goal_samples": "13004",
+      "seconds_this_session": "115.46827058773488",
+      "peak_gpu_memory_bytes": "7176525312"
+    }
+  ],
+  "press_button/seed2": [
+    {
+      "epoch": "1",
+      "global_step": "430",
+      "samples": "25952",
+      "total_loss": "0.42182740999980567",
+      "ddpm_loss": "0.42182740999980567",
+      "goal_loss": "1.010616628679449",
+      "effective_goal_weight": "0.0",
+      "valid_goal_samples": "13004",
+      "seconds_this_session": "110.18297783471644",
+      "peak_gpu_memory_bytes": "7176394240"
+    },
+    {
+      "epoch": "2",
+      "global_step": "860",
+      "samples": "25952",
+      "total_loss": "0.08575413264428942",
+      "ddpm_loss": "0.08556611317484933",
+      "goal_loss": "0.0887730285807211",
+      "effective_goal_weight": "0.0022222222222222222",
+      "valid_goal_samples": "13004",
+      "seconds_this_session": "118.7098355544731",
+      "peak_gpu_memory_bytes": "7176394240"
+    }
+  ],
+  "observe_and_pickup/seed1": [
+    {
+      "epoch": "1",
+      "global_step": "150",
+      "samples": "7118",
+      "total_loss": "0.8263367249720148",
+      "ddpm_loss": "0.8263367249720148",
+      "goal_loss": "1.0114517921270585",
+      "effective_goal_weight": "0.0",
+      "valid_goal_samples": "3698",
+      "seconds_this_session": "31.283487197943032",
+      "peak_gpu_memory_bytes": "6632603136"
+    },
+    {
+      "epoch": "2",
+      "global_step": "300",
+      "samples": "7118",
+      "total_loss": "0.3107982885179375",
+      "ddpm_loss": "0.3097727164295357",
+      "goal_loss": "0.5138172806135347",
+      "effective_goal_weight": "0.0022222222222222222",
+      "valid_goal_samples": "3698",
+      "seconds_this_session": "34.11439957655966",
+      "peak_gpu_memory_bytes": "6630522880"
+    },
+    {
+      "epoch": "3",
+      "global_step": "450",
+      "samples": "7118",
+      "total_loss": "0.18024380718407318",
+      "ddpm_loss": "0.1799683970815012",
+      "goal_loss": "0.06867299153202043",
+      "effective_goal_weight": "0.0044444444444444444",
+      "valid_goal_samples": "3698",
+      "seconds_this_session": "30.406355566345155",
+      "peak_gpu_memory_bytes": "6630522880"
+    },
+    {
+      "epoch": "4",
+      "global_step": "600",
+      "samples": "7118",
+      "total_loss": "0.1486236486164212",
+      "ddpm_loss": "0.14826789875463778",
+      "goal_loss": "0.05904062254391631",
+      "effective_goal_weight": "0.006666666666666666",
+      "valid_goal_samples": "3698",
+      "seconds_this_session": "23.070272132754326",
+      "peak_gpu_memory_bytes": "6630522880"
+    },
+    {
+      "epoch": "5",
+      "global_step": "750",
+      "samples": "7118",
+      "total_loss": "0.11140847056748225",
+      "ddpm_loss": "0.11096606161482014",
+      "goal_loss": "0.05501186913569403",
+      "effective_goal_weight": "0.008888888888888889",
+      "valid_goal_samples": "3698",
+      "seconds_this_session": "32.296849991194904",
+      "peak_gpu_memory_bytes": "6630522880"
+    },
+    {
+      "epoch": "6",
+      "global_step": "900",
+      "samples": "7118",
+      "total_loss": "0.09827025246160875",
+      "ddpm_loss": "0.09771804786783134",
+      "goal_loss": "0.05477005917591024",
+      "effective_goal_weight": "0.011111111111111112",
+      "valid_goal_samples": "3698",
+      "seconds_this_session": "31.559335997328162",
+      "peak_gpu_memory_bytes": "6630522880"
+    },
+    {
+      "epoch": "7",
+      "global_step": "1050",
+      "samples": "7118",
+      "total_loss": "0.08407987893071527",
+      "ddpm_loss": "0.08343370251481069",
+      "goal_loss": "0.053422858936560035",
+      "effective_goal_weight": "0.013333333333333332",
+      "valid_goal_samples": "3698",
+      "seconds_this_session": "32.46972491312772",
+      "peak_gpu_memory_bytes": "6630522880"
+    },
+    {
+      "epoch": "8",
+      "global_step": "1200",
+      "samples": "7118",
+      "total_loss": "0.07310254142749725",
+      "ddpm_loss": "0.07236669989719874",
+      "goal_loss": "0.052142750218474365",
+      "effective_goal_weight": "0.015555555555555557",
+      "valid_goal_samples": "3698",
+      "seconds_this_session": "32.54882842861116",
+      "peak_gpu_memory_bytes": "6630522880"
+    },
+    {
+      "epoch": "9",
+      "global_step": "1350",
+      "samples": "7118",
+      "total_loss": "0.06734442933933324",
+      "ddpm_loss": "0.0665247459629256",
+      "goal_loss": "0.05089270720069975",
+      "effective_goal_weight": "0.017777777777777778",
+      "valid_goal_samples": "3698",
+      "seconds_this_session": "33.24743861053139",
+      "peak_gpu_memory_bytes": "6630522880"
+    }
+  ],
+  "observe_and_pickup/seed2": [
+    {
+      "epoch": "1",
+      "global_step": "150",
+      "samples": "7118",
+      "total_loss": "0.8495380604709256",
+      "ddpm_loss": "0.8495380604709256",
+      "goal_loss": "1.0098562933355488",
+      "effective_goal_weight": "0.0",
+      "valid_goal_samples": "3698",
+      "seconds_this_session": "33.67483357619494",
+      "peak_gpu_memory_bytes": "6632603136"
+    },
+    {
+      "epoch": "2",
+      "global_step": "300",
+      "samples": "7118",
+      "total_loss": "0.31592005924809746",
+      "ddpm_loss": "0.31488268681333187",
+      "goal_loss": "0.5199119755328346",
+      "effective_goal_weight": "0.0022222222222222222",
+      "valid_goal_samples": "3698",
+      "seconds_this_session": "32.71130593493581",
+      "peak_gpu_memory_bytes": "6630522880"
+    },
+    {
+      "epoch": "3",
+      "global_step": "450",
+      "samples": "7118",
+      "total_loss": "0.1936289903051768",
+      "ddpm_loss": "0.1933471330533908",
+      "goal_loss": "0.07075825097263988",
+      "effective_goal_weight": "0.0044444444444444444",
+      "valid_goal_samples": "3698",
+      "seconds_this_session": "32.93761679157615",
+      "peak_gpu_memory_bytes": "6630522880"
+    },
+    {
+      "epoch": "4",
+      "global_step": "600",
+      "samples": "7118",
+      "total_loss": "0.14453207419980574",
+      "ddpm_loss": "0.1441792793484024",
+      "goal_loss": "0.05853848876164629",
+      "effective_goal_weight": "0.006666666666666666",
+      "valid_goal_samples": "3698",
+      "seconds_this_session": "19.11317470110953",
+      "peak_gpu_memory_bytes": "6630522880"
+    },
+    {
+      "epoch": "5",
+      "global_step": "750",
+      "samples": "7118",
+      "total_loss": "0.10633005193652112",
+      "ddpm_loss": "0.10589319125684536",
+      "goal_loss": "0.05415742534019855",
+      "effective_goal_weight": "0.008888888888888889",
+      "valid_goal_samples": "3698",
+      "seconds_this_session": "32.33664867840707",
+      "peak_gpu_memory_bytes": "6630522880"
+    },
+    {
+      "epoch": "6",
+      "global_step": "900",
+      "samples": "7118",
+      "total_loss": "0.09930353387290088",
+      "ddpm_loss": "0.09876112979670594",
+      "goal_loss": "0.05391834777910333",
+      "effective_goal_weight": "0.011111111111111112",
+      "valid_goal_samples": "3698",
+      "seconds_this_session": "34.11310731526464",
+      "peak_gpu_memory_bytes": "6630522880"
+    },
+    {
+      "epoch": "7",
+      "global_step": "1050",
+      "samples": "7118",
+      "total_loss": "0.08293513713619638",
+      "ddpm_loss": "0.08227974442536408",
+      "goal_loss": "0.0541920307535112",
+      "effective_goal_weight": "0.013333333333333332",
+      "valid_goal_samples": "3698",
+      "seconds_this_session": "33.50073258765042",
+      "peak_gpu_memory_bytes": "6630522880"
+    },
+    {
+      "epoch": "8",
+      "global_step": "1200",
+      "samples": "7118",
+      "total_loss": "0.07184669166127176",
+      "ddpm_loss": "0.07111441528926525",
+      "goal_loss": "0.05202173169706321",
+      "effective_goal_weight": "0.015555555555555557",
+      "valid_goal_samples": "3698",
+      "seconds_this_session": "33.3785117296502",
+      "peak_gpu_memory_bytes": "6630522880"
+    }
+  ]
 }
