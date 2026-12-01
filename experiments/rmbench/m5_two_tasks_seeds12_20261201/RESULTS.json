@@ -1,0 +1,466 @@
+{
+  "time": "2026-12-01T16:54:43.321997+08:00",
+  "model": "M5",
+  "new_training_seeds": [
+    1,
+    2
+  ],
+  "supervisor": {
+    "time": "2026-12-01T16:53:27.766566+08:00",
+    "status": "waiting_for_gpu",
+    "controller_pid": 3172647,
+    "next_check": "2026-12-01T17:49:41+08:00",
+    "scope": "four M5 seed1/2 runs; no training started",
+    "max_gpus": 2,
+    "deadline": null
+  },
+  "runs": [
+    {
+      "task": "press_button",
+      "seed": 1,
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/press_button/seed1",
+      "epochs_complete": 0,
+      "training_complete": false,
+      "complete_eval_nodes": 0,
+      "complete": false,
+      "best": null,
+      "checkpoints": [
+        {
+          "epoch": 50,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false
+        },
+        {
+          "epoch": 100,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false
+        },
+        {
+          "epoch": 150,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false
+        },
+        {
+          "epoch": 200,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false
+        },
+        {
+          "epoch": 250,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false
+        }
+      ]
+    },
+    {
+      "task": "press_button",
+      "seed": 2,
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/press_button/seed2",
+      "epochs_complete": 0,
+      "training_complete": false,
+      "complete_eval_nodes": 0,
+      "complete": false,
+      "best": null,
+      "checkpoints": [
+        {
+          "epoch": 50,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false
+        },
+        {
+          "epoch": 100,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false
+        },
+        {
+          "epoch": 150,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false
+        },
+        {
+          "epoch": 200,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false
+        },
+        {
+          "epoch": 250,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false
+        }
+      ]
+    },
+    {
+      "task": "observe_and_pickup",
+      "seed": 1,
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/observe_and_pickup/seed1",
+      "epochs_complete": 0,
+      "training_complete": false,
+      "complete_eval_nodes": 0,
+      "complete": false,
+      "best": null,
+      "checkpoints": [
+        {
+          "epoch": 50,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false
+        },
+        {
+          "epoch": 100,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false
+        },
+        {
+          "epoch": 150,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false
+        },
+        {
+          "epoch": 200,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false
+        },
+        {
+          "epoch": 250,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false
+        }
+      ]
+    },
+    {
+      "task": "observe_and_pickup",
+      "seed": 2,
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/observe_and_pickup/seed2",
+      "epochs_complete": 0,
+      "training_complete": false,
+      "complete_eval_nodes": 0,
+      "complete": false,
+      "best": null,
+      "checkpoints": [
+        {
+          "epoch": 50,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false
+        },
+        {
+          "epoch": 100,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false
+        },
+        {
+          "epoch": 150,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false
+        },
+        {
+          "epoch": 200,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false
+        },
+        {
+          "epoch": 250,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false
+        }
+      ]
+    }
+  ],
+  "tasks": {
+    "press_button": {
+      "runs": [
+        {
+          "task": "press_button",
+          "seed": 0,
+          "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/press_button/seed0",
+          "epochs_complete": 250,
+          "training_complete": true,
+          "complete_eval_nodes": 5,
+          "complete": true,
+          "best": {
+            "epoch": 200,
+            "successes": 2,
+            "success_rate": 0.04
+          },
+          "checkpoints": [
+            {
+              "epoch": 50,
+              "episodes": 50,
+              "successes": 0,
+              "complete": true
+            },
+            {
+              "epoch": 100,
+              "episodes": 50,
+              "successes": 1,
+              "complete": true
+            },
+            {
+              "epoch": 150,
+              "episodes": 50,
+              "successes": 1,
+              "complete": true
+            },
+            {
+              "epoch": 200,
+              "episodes": 50,
+              "successes": 2,
+              "complete": true
+            },
+            {
+              "epoch": 250,
+              "episodes": 50,
+              "successes": 1,
+              "complete": true
+            }
+          ]
+        },
+        {
+          "task": "press_button",
+          "seed": 1,
+          "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/press_button/seed1",
+          "epochs_complete": 0,
+          "training_complete": false,
+          "complete_eval_nodes": 0,
+          "complete": false,
+          "best": null,
+          "checkpoints": [
+            {
+              "epoch": 50,
+              "episodes": 0,
+              "successes": 0,
+              "complete": false
+            },
+            {
+              "epoch": 100,
+              "episodes": 0,
+              "successes": 0,
+              "complete": false
+            },
+            {
+              "epoch": 150,
+              "episodes": 0,
+              "successes": 0,
+              "complete": false
+            },
+            {
+              "epoch": 200,
+              "episodes": 0,
+              "successes": 0,
+              "complete": false
+            },
+            {
+              "epoch": 250,
+              "episodes": 0,
+              "successes": 0,
+              "complete": false
+            }
+          ]
+        },
+        {
+          "task": "press_button",
+          "seed": 2,
+          "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/press_button/seed2",
+          "epochs_complete": 0,
+          "training_complete": false,
+          "complete_eval_nodes": 0,
+          "complete": false,
+          "best": null,
+          "checkpoints": [
+            {
+              "epoch": 50,
+              "episodes": 0,
+              "successes": 0,
+              "complete": false
+            },
+            {
+              "epoch": 100,
+              "episodes": 0,
+              "successes": 0,
+              "complete": false
+            },
+            {
+              "epoch": 150,
+              "episodes": 0,
+              "successes": 0,
+              "complete": false
+            },
+            {
+              "epoch": 200,
+              "episodes": 0,
+              "successes": 0,
+              "complete": false
+            },
+            {
+              "epoch": 250,
+              "episodes": 0,
+              "successes": 0,
+              "complete": false
+            }
+          ]
+        }
+      ],
+      "aggregate": null,
+      "rgb_normalization": "identity"
+    },
+    "observe_and_pickup": {
+      "runs": [
+        {
+          "task": "observe_and_pickup",
+          "seed": 0,
+          "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/observe_and_pickup/seed0",
+          "epochs_complete": 250,
+          "training_complete": true,
+          "complete_eval_nodes": 5,
+          "complete": true,
+          "best": {
+            "epoch": 250,
+            "successes": 3,
+            "success_rate": 0.06
+          },
+          "checkpoints": [
+            {
+              "epoch": 50,
+              "episodes": 50,
+              "successes": 1,
+              "complete": true
+            },
+            {
+              "epoch": 100,
+              "episodes": 50,
+              "successes": 0,
+              "complete": true
+            },
+            {
+              "epoch": 150,
+              "episodes": 50,
+              "successes": 0,
+              "complete": true
+            },
+            {
+              "epoch": 200,
+              "episodes": 50,
+              "successes": 0,
+              "complete": true
+            },
+            {
+              "epoch": 250,
+              "episodes": 50,
+              "successes": 3,
+              "complete": true
+            }
+          ]
+        },
+        {
+          "task": "observe_and_pickup",
+          "seed": 1,
+          "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/observe_and_pickup/seed1",
+          "epochs_complete": 0,
+          "training_complete": false,
+          "complete_eval_nodes": 0,
+          "complete": false,
+          "best": null,
+          "checkpoints": [
+            {
+              "epoch": 50,
+              "episodes": 0,
+              "successes": 0,
+              "complete": false
+            },
+            {
+              "epoch": 100,
+              "episodes": 0,
+              "successes": 0,
+              "complete": false
+            },
+            {
+              "epoch": 150,
+              "episodes": 0,
+              "successes": 0,
+              "complete": false
+            },
+            {
+              "epoch": 200,
+              "episodes": 0,
+              "successes": 0,
+              "complete": false
+            },
+            {
+              "epoch": 250,
+              "episodes": 0,
+              "successes": 0,
+              "complete": false
+            }
+          ]
+        },
+        {
+          "task": "observe_and_pickup",
+          "seed": 2,
+          "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/observe_and_pickup/seed2",
+          "epochs_complete": 0,
+          "training_complete": false,
+          "complete_eval_nodes": 0,
+          "complete": false,
+          "best": null,
+          "checkpoints": [
+            {
+              "epoch": 50,
+              "episodes": 0,
+              "successes": 0,
+              "complete": false
+            },
+            {
+              "epoch": 100,
+              "episodes": 0,
+              "successes": 0,
+              "complete": false
+            },
+            {
+              "epoch": 150,
+              "episodes": 0,
+              "successes": 0,
+              "complete": false
+            },
+            {
+              "epoch": 200,
+              "episodes": 0,
+              "successes": 0,
+              "complete": false
+            },
+            {
+              "epoch": 250,
+              "episodes": 0,
+              "successes": 0,
+              "complete": false
+            }
+          ]
+        }
+      ],
+      "aggregate": null,
+      "rgb_normalization": "range"
+    }
+  },
+  "complete": false,
+  "complete_new_groups": 0,
+  "complete_new_eval_nodes": 0,
+  "new_evaluation_episodes": 0,
+  "total_planned_new_evaluation_episodes": 1000
+}

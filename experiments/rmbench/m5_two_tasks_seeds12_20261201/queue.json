@@ -1,0 +1,40 @@
+{
+  "jobs": [
+    {
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/press_button/seed1",
+      "data": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/datasets/press_button/prepared",
+      "targets": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/press_button/annotations",
+      "model": "M5",
+      "reference_seed0": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/press_button/seed0"
+    },
+    {
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/press_button/seed2",
+      "data": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/datasets/press_button/prepared",
+      "targets": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/press_button/annotations",
+      "model": "M5",
+      "reference_seed0": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/press_button/seed0"
+    },
+    {
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/observe_and_pickup/seed1",
+      "data": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/datasets/observe_and_pickup/prepared",
+      "targets": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/observe_and_pickup/annotations",
+      "model": "M5",
+      "reference_seed0": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/observe_and_pickup/seed0"
+    },
+    {
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/observe_and_pickup/seed2",
+      "data": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/datasets/observe_and_pickup/prepared",
+      "targets": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/observe_and_pickup/annotations",
+      "model": "M5",
+      "reference_seed0": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/observe_and_pickup/seed0"
+    }
+  ],
+  "fully_prepared": true,
+  "preparation_finished": true,
+  "finish_model_first": "M5",
+  "scope": "M5 two tasks, new training seeds1/2 only",
+  "training_seeds": [
+    1,
+    2
+  ]
+}

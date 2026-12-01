@@ -1,0 +1,6 @@
+{
+  "pid": 3172647,
+  "scope": "M5 new seeds1/2",
+  "waits_for_idle_gpu": true,
+  "first_resource_check": "2026-12-01T17:49:41+08:00"
+}

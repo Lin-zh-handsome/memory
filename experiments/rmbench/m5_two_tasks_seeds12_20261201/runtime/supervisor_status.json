@@ -1,0 +1,9 @@
+{
+  "time": "2026-12-01T16:53:27.766566+08:00",
+  "status": "waiting_for_gpu",
+  "controller_pid": 3172647,
+  "next_check": "2026-12-01T17:49:41+08:00",
+  "scope": "four M5 seed1/2 runs; no training started",
+  "max_gpus": 2,
+  "deadline": null
+}
