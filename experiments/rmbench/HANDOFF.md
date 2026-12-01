@@ -2,7 +2,7 @@
 
 ## 当前执行 · M5两弱任务训练种子1、2
 
-快照：2026-12-01T19:19:58.085043+08:00。当前状态：running。两任务各训练种子1、2，共4组，模型为原M5；固定50初态、250轮、五节点择优。
+快照：2026-12-01T20:19:58.105149+08:00。当前状态：running。两任务各训练种子1、2，共4组，模型为原M5；固定50初态、250轮、五节点择优。
 
 [本轮配置与结果](m5_two_tasks_seeds12_20261201/REPORT.md) · [第三章计划](chapter3_planning/task_plan.md) · [发现](chapter3_planning/findings.md) · [进度](chapter3_planning/progress.md) · [网页版ChatGPT](https://chatgpt.com/)
 
