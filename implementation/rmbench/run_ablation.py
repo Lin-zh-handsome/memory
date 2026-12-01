@@ -12,6 +12,54 @@ from ablation_eval_shards import RANGES, merge, shard_dir
 from run_m4 import cards, compute_processes, record, run_job, stop_own_job
 
 
+class AdoptedProcess:
+    """Continue supervising an existing campaign process without restarting it."""
+    def __init__(self, pid, start_time):
+        self.pid = pid
+        self.start_time = str(start_time)
+
+    def poll(self):
+        try:
+            status = Path(f"/proc/{self.pid}/stat").read_text().split(") ", 1)[1].split()
+            return None if status[0] != "Z" and status[19] == self.start_time else 0
+        except FileNotFoundError:
+            return 0
+
+    def terminate(self):
+        if self.poll() is None:
+            os.kill(self.pid, signal.SIGTERM)
+
+    def wait(self):
+        while self.poll() is None:
+            time.sleep(1)
+        return 0
+
+
+def adopt_jobs(args):
+    running = {}
+    if not args.adopt_jobs:
+        return running
+    queue = json.loads(args.queue.read_text())
+    specs = {(job["root"], job["model"]):
+             SimpleNamespace(**{**job, "root": Path(job["root"])}) for job in queue["jobs"]}
+    for row in json.loads(args.adopt_jobs.read_text()):
+        process = AdoptedProcess(row["pid"], row["start_time"])
+        if process.poll() is not None:
+            continue
+        proc = Path(f"/proc/{row['pid']}")
+        if proc.stat().st_uid != os.getuid() or os.getpgid(row["pid"]) != row["pid"]:
+            raise RuntimeError("Adoption record no longer refers to this campaign process")
+        if row["gpu"] not in args.gpu:
+            raise RuntimeError("Adoption GPU is outside the selected allocation")
+        spec = specs[(row["root"], row["model"])]
+        span = tuple(row["span"]) if row["span"] else None
+        candidate = (row["kind"], spec, row["epoch"], span)
+        running[(row["gpu"], row["kind"], row["slot_index"])] = candidate, process
+        record("adopted", pid=row["pid"], gpu_uuid=row["gpu"], kind=row["kind"],
+               model=row["model"], epoch=row["epoch"], experiment=row["root"])
+    return running
+
+
 def complete(path, **expected):
     try:
         data = json.loads(path.read_text())
@@ -118,7 +166,7 @@ def record_status(queue_path, state, **details):
 
 
 def run(args, lock):
-    running = {}
+    running = adopt_jobs(args)
     failures = {}
     record_status(args.queue, "running" if args.train_slots else "training_paused")
     try:
@@ -205,6 +253,8 @@ def run(args, lock):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--queue", type=Path, required=True)
+    parser.add_argument("--adopt-jobs", type=Path,
+                        help="Continue existing project process groups during GPU migration")
     parser.add_argument("--rmbench", type=Path, required=True)
     parser.add_argument("--gpu", nargs="+", required=True)
     parser.add_argument("--train-slots", type=int, default=1)

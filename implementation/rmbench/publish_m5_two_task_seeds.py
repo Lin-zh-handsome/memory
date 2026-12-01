@@ -18,7 +18,7 @@ def prepare():
       "每组250轮，五检查点各50原固定初态，五完整节点取最高，同分取早。"
       "仅改变训练种子，各任务RGB、阈值、目标和数据分别沿用其M5 seed0。"
       f"当前状态{status}，新增完整组{result['complete_new_groups']}/4、评测节点{result['complete_new_eval_nodes']}/20、回合{result['new_evaluation_episodes']}/1000。"
-      "无空卡时每小时检查并等待，最多两张空卡，每卡最多四槽。M6/M7保持暂停；未新指定停止截止时间。"
+      "按最新指令GPU7单卡，总计最多四个任务，按原断点继续，每小时常规记录。M6/M7保持暂停；未新指定停止截止时间。"
       "\n\n[本轮配置和结果](../m5_two_tasks_seeds12_20261201/REPORT.md)。\n")
     for folder in FOLDERS:
         for name in ["task_plan.md","findings.md","progress.md"]:
@@ -40,7 +40,7 @@ def prepare():
     files=["task_plan.md","findings.md","progress.md","queue.json","references.json","REPORT.md","RESULTS.json",
            "per_episode_results.jsonl","paired_results.csv","training_curves.json","training_losses.png",
            "runtime/run_campaign.py","runtime/launch.json","runtime/controller_launch.json",
-           "runtime/supervisor_status.json","runtime/startup_confirmation.json","runtime/publication_watcher.json",
+           "runtime/supervisor_status.json","runtime/startup_confirmation.json","runtime/adopt_gpu7.json","runtime/publication_watcher.json",
            "logs/campaign_status.json","logs/stop_schedule.json","logs/stop_result.json"]
     for task in ["press_button","observe_and_pickup"]:
         files.append(f"{task}/reset_seeds.json")
@@ -72,7 +72,7 @@ def prepare():
     handoff.write_text(text[:first]+"\n"+header+text[first:].lstrip())
     return result
 def commit():
-    paths=["implementation/rmbench/report_m5_two_task_seeds.py","implementation/rmbench/publish_m5_two_task_seeds.py",
+    paths=["implementation/rmbench/run_ablation.py","implementation/rmbench/report_m5_two_task_seeds.py","implementation/rmbench/publish_m5_two_task_seeds.py",
            "experiments/rmbench/m5_two_tasks_seeds12_20261201","experiments/rmbench/HANDOFF.md"]
     paths.extend(f"experiments/rmbench/{folder}/{name}" for folder in FOLDERS
                  for name in ["task_plan.md","findings.md","progress.md"])

@@ -117,7 +117,7 @@ def main():
         fig.tight_layout();fig.savefig(EXP/"training_losses.png",dpi=150);plt.close(fig)
     lines+=["## 执行与记录","",
       f"新增4组已完整完成{new_completed}/4，完整评测节点{complete_nodes}/20，已评回合{new_episodes}/1000。训练与评测完成分别统计；各训练种子五节点未全齐时不填写正式最佳，不计算三种子正式均值。","",
-      "服务器最多两张卡，每卡最多四槽；没有空卡时每小时检查一次并自动等待，不与已有作业争卡。空卡确认后启动；无须本地电脑保持在线。仅M5新种子作业，M6/M7不恢复。","",
+      "按最新指令仅使用H200 GPU7一张卡，总计最多四个训练/评测任务。已将四组M5收拢至单卡，训练从原断点续跑，固定50初态与五节点协议不变。每小时常规记录；无须本地电脑保持在线。M6/M7不恢复。","",
       "[执行计划](task_plan.md) · [发现](findings.md) · [进度](progress.md) · [配置队列](queue.json) · [结果汇总](RESULTS.json) · [逐回合记录](per_episode_results.jsonl) · [配对结果](paired_results.csv) · [训练曲线](training_curves.json)"]
     (EXP/"REPORT.md").write_text("\n".join(lines)+"\n")
     print(json.dumps({"complete":result["complete"],"complete_groups":new_completed,

@@ -1,30 +1,30 @@
 {
   "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/press_button/seed1": {
-    "epoch": 1,
-    "step": 1,
-    "total_loss": 1.135514259338379,
-    "ddpm_loss": 1.135514259338379,
-    "goal_loss": 0.9993726015090942
+    "epoch": 6,
+    "step": 2300,
+    "total_loss": 0.012082873843610287,
+    "ddpm_loss": 0.012059721164405346,
+    "goal_loss": 0.0020837527699768543
   },
   "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/press_button/seed2": {
-    "epoch": 1,
-    "step": 1,
-    "total_loss": 1.133224368095398,
-    "ddpm_loss": 1.133224368095398,
-    "goal_loss": 1.0065698623657227
+    "epoch": 7,
+    "step": 2600,
+    "total_loss": 0.016302626579999924,
+    "ddpm_loss": 0.016286110505461693,
+    "goal_loss": 0.0012387519236654043
   },
   "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/observe_and_pickup/seed1": {
-    "epoch": 1,
-    "step": 1,
-    "total_loss": 1.122995138168335,
-    "ddpm_loss": 1.122995138168335,
-    "goal_loss": 1.021027684211731
+    "epoch": 32,
+    "step": 4800,
+    "total_loss": 0.04064009711146355,
+    "ddpm_loss": 0.04064009711146355,
+    "goal_loss": 0.0
   },
   "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/observe_and_pickup/seed2": {
-    "epoch": 1,
-    "step": 1,
-    "total_loss": 1.139622688293457,
-    "ddpm_loss": 1.139622688293457,
-    "goal_loss": 1.0081772804260254
+    "epoch": 34,
+    "step": 5000,
+    "total_loss": 0.04149989038705826,
+    "ddpm_loss": 0.04069440811872482,
+    "goal_loss": 0.04027411341667175
   }
 }

@@ -13,36 +13,30 @@ def record(state,**fields):
  row={"time":datetime.now(ZoneInfo("Asia/Shanghai")).isoformat(),"status":state,**fields}
  (EXP/"runtime/supervisor_status.json").write_text(json.dumps(row,indent=2)+"\n")
  print(json.dumps(row),flush=True)
-first_check=datetime.fromisoformat("2026-12-01T17:49:41+08:00").timestamp()
-record("waiting_for_gpu",controller_pid=os.getpid(),next_check="2026-12-01T17:49:41+08:00",
-       scope="four M5 seed1/2 runs; no training started",max_gpus=2,deadline=None)
-while time.time()<first_check:
- time.sleep(min(60,first_check-time.time()))
-while True:
- busy=compute_processes()
- available=[c for c in cards() if not busy.get(c.uuid) and c.allocated_mib<=128]
- available.sort(key=lambda c:c.index,reverse=True)
- devices=available[:2]
- if devices:break
- record("waiting_for_gpu",controller_pid=os.getpid(),max_gpus=2,
-        next_check=datetime.fromtimestamp(time.time()+3600,ZoneInfo("Asia/Shanghai")).isoformat(),
-        scope="four M5 seed1/2 runs; no training started",deadline=None)
- time.sleep(3600)
+GPU="GPU-66d3f503-bf4f-56dd-bb79-74ca7cda66e5"
+adoption=EXP/"runtime/adopt_gpu7.json"
+adopted=json.loads(adoption.read_text())
+expected={row["pid"] for row in adopted}
+busy=compute_processes()
+if any(os.getpgid(pid) not in expected for pid in busy.get(GPU,())):
+ raise RuntimeError("Selected existing GPU has another user's job")
+devices=[next(c for c in cards() if c.uuid==GPU)]
 env=os.environ.copy()
 env.update(PYTHONNOUSERSITE="1",RMBENCH_ISOLATE_RENDER_GPU="1",OMP_NUM_THREADS="1",MKL_NUM_THREADS="1",
  OPENBLAS_NUM_THREADS="1",PYTHONPATH=os.pathsep.join([str(CODE),
  str(BASE.parent/"coffee_dp_official/source/diffusion_policy"),
  str(BASE.parent/"benchmark/RoboTwin/envs/curobo/src")]))
 command=[sys.executable,"-u",str(CODE/"run_ablation.py"),"--queue",str(EXP/"queue.json"),
- "--rmbench",str(BASE/"source/RMBench"),"--gpu",*[c.uuid for c in devices],
+ "--rmbench",str(BASE/"source/RMBench"),"--gpu",*[c.uuid for c in devices],"--adopt-jobs",str(adoption),
  "--train-slots","2","--eval-slots","2","--split-evaluations"]
 if len(devices)==1:command.append("--fill-idle-slots")
 with (EXP/"runtime/campaign.log").open("ab") as output:
  child=subprocess.Popen(command,cwd=CODE.parent.parent,env=env,stdin=subprocess.DEVNULL,
                         stdout=output,stderr=output,start_new_session=True)
 launch={"supervisor_pid":os.getpid(),"coordinator_pid":child.pid,"gpu_indices":[c.index for c in devices],
- "gpu_uuids":[c.uuid for c in devices],"max_gpus":2,"slots_per_gpu":4,"command":command,
+ "gpu_uuids":[c.uuid for c in devices],"max_gpus":1,"slots_per_gpu":4,"command":command,
  "scope":"M5 press_button and observe_and_pickup training seeds1/2 only","deadline":None,
+ "adopted_job_pids":sorted(expected),
  "source":str(CODE)}
 (EXP/"runtime/launch.json").write_text(json.dumps(launch,indent=2)+"\n")
 record("starting",**launch)

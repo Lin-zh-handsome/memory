@@ -1,25 +1,23 @@
 {
-  "time": "2026-12-01T18:54:43.336698+08:00",
+  "time": "2026-12-01T19:19:58.085043+08:00",
   "model": "M5",
   "new_training_seeds": [
     1,
     2
   ],
   "supervisor": {
-    "time": "2026-12-01T18:49:57.113655+08:00",
+    "time": "2026-12-01T19:18:28.935572+08:00",
     "status": "running",
     "startup_confirmed": 4,
-    "supervisor_pid": 3172647,
-    "coordinator_pid": 3415800,
+    "supervisor_pid": 3430310,
+    "coordinator_pid": 3430372,
     "gpu_indices": [
-      7,
-      6
+      7
     ],
     "gpu_uuids": [
-      "GPU-66d3f503-bf4f-56dd-bb79-74ca7cda66e5",
-      "GPU-8667433d-39d2-34a0-76d0-b1d2d1a30314"
+      "GPU-66d3f503-bf4f-56dd-bb79-74ca7cda66e5"
     ],
-    "max_gpus": 2,
+    "max_gpus": 1,
     "slots_per_gpu": 4,
     "command": [
       "/home/linzhenghong/miniconda3/envs/coffee-dp/bin/python",
@@ -31,15 +29,23 @@
       "/home/linzhenghong/project/rmbench_m0_m3/source/RMBench",
       "--gpu",
       "GPU-66d3f503-bf4f-56dd-bb79-74ca7cda66e5",
-      "GPU-8667433d-39d2-34a0-76d0-b1d2d1a30314",
+      "--adopt-jobs",
+      "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/runtime/adopt_gpu7.json",
       "--train-slots",
       "2",
       "--eval-slots",
       "2",
-      "--split-evaluations"
+      "--split-evaluations",
+      "--fill-idle-slots"
     ],
     "scope": "M5 press_button and observe_and_pickup training seeds1/2 only",
     "deadline": null,
+    "adopted_job_pids": [
+      3415861,
+      3415862,
+      3428420,
+      3428422
+    ],
     "source": "/home/linzhenghong/project/rmbench_m0_m3/source/m5-goal-spatial-r3m/implementation/rmbench"
   },
   "runs": [
@@ -47,7 +53,7 @@
       "task": "press_button",
       "seed": 1,
       "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/press_button/seed1",
-      "epochs_complete": 2,
+      "epochs_complete": 14,
       "training_complete": false,
       "complete_eval_nodes": 0,
       "complete": false,
@@ -89,7 +95,7 @@
       "task": "press_button",
       "seed": 2,
       "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/press_button/seed2",
-      "epochs_complete": 2,
+      "epochs_complete": 14,
       "training_complete": false,
       "complete_eval_nodes": 0,
       "complete": false,
@@ -131,7 +137,7 @@
       "task": "observe_and_pickup",
       "seed": 1,
       "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/observe_and_pickup/seed1",
-      "epochs_complete": 9,
+      "epochs_complete": 51,
       "training_complete": false,
       "complete_eval_nodes": 0,
       "complete": false,
@@ -173,7 +179,7 @@
       "task": "observe_and_pickup",
       "seed": 2,
       "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/observe_and_pickup/seed2",
-      "epochs_complete": 8,
+      "epochs_complete": 51,
       "training_complete": false,
       "complete_eval_nodes": 0,
       "complete": false,
@@ -265,7 +271,7 @@
           "task": "press_button",
           "seed": 1,
           "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/press_button/seed1",
-          "epochs_complete": 2,
+          "epochs_complete": 14,
           "training_complete": false,
           "complete_eval_nodes": 0,
           "complete": false,
@@ -307,7 +313,7 @@
           "task": "press_button",
           "seed": 2,
           "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/press_button/seed2",
-          "epochs_complete": 2,
+          "epochs_complete": 14,
           "training_complete": false,
           "complete_eval_nodes": 0,
           "complete": false,
@@ -401,7 +407,7 @@
           "task": "observe_and_pickup",
           "seed": 1,
           "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/observe_and_pickup/seed1",
-          "epochs_complete": 9,
+          "epochs_complete": 51,
           "training_complete": false,
           "complete_eval_nodes": 0,
           "complete": false,
@@ -443,7 +449,7 @@
           "task": "observe_and_pickup",
           "seed": 2,
           "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/observe_and_pickup/seed2",
-          "epochs_complete": 8,
+          "epochs_complete": 51,
           "training_complete": false,
           "complete_eval_nodes": 0,
           "complete": false,
