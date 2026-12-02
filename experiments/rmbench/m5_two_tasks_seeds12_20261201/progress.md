@@ -33,3 +33,15 @@
 用户决定回到M5，press_button与observe_and_pickup分别从头训练seed1/seed2，共4组；每组250轮，五检查点各50原固定初态，五完整节点取最高，同分取早。仅改变训练种子，各任务RGB、阈值、目标和数据分别沿用其M5 seed0。当前状态running，新增完整组0/4、评测节点0/20、回合28/1000。按最新指令GPU7单卡，总计最多四个任务，按原断点继续，每小时常规记录。M6/M7保持暂停；未新指定停止截止时间。
 
 [本轮配置和结果](REPORT.md)。
+
+## 2026-12-02T10:22:56.025902+08:00 用户暂停
+
+已停止本实验全部训练、评测和调度，断点及已完成回合保留；未动其他用户任务。恢复须等待用户新指令。
+
+[{"task": "press_button", "seed": "seed1", "checkpoint": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/press_button/seed1/checkpoints/M5/latest.pt", "last_resume_record": {"resume_saved": true, "next_epoch": 100, "batch": 141, "global_step": 42711, "checkpoint_seconds": 10.559113875031471}}, {"task": "press_button", "seed": "seed2", "checkpoint": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/press_button/seed2/checkpoints/M5/latest.pt", "last_resume_record": {"resume_saved": true, "next_epoch": 81, "batch": 179, "global_step": 34579, "checkpoint_seconds": 10.488486403599381}}, {"task": "observe_and_pickup", "seed": "seed1", "checkpoint": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/observe_and_pickup/seed1/checkpoints/M5/latest.pt", "last_resume_record": {"resume_saved": true, "next_epoch": 251, "batch": 0, "global_step": 37500, "checkpoint_seconds": 9.544031950645149}}, {"task": "observe_and_pickup", "seed": "seed2", "checkpoint": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/observe_and_pickup/seed2/checkpoints/M5/latest.pt", "last_resume_record": {"resume_saved": true, "next_epoch": 251, "batch": 0, "global_step": 37500, "checkpoint_seconds": 7.992571035400033}}]
+
+## 2026-12-02T10:23:58.244856+08:00 M5两弱任务训练种子1、2
+
+用户决定回到M5，press_button与observe_and_pickup分别从头训练seed1/seed2，共4组；每组250轮，五检查点各50原固定初态，五完整节点取最高，同分取早。仅改变训练种子，各任务RGB、阈值、目标和数据分别沿用其M5 seed0。当前状态stopped，新增完整组0/4、评测节点3/20、回合182/1000。按最新指令GPU7单卡，总计最多四个任务，按原断点继续，每小时常规记录。M6/M7保持暂停；未新指定停止截止时间。
+
+[本轮配置和结果](REPORT.md)。

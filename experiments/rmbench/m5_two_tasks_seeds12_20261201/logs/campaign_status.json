@@ -1,3 +1,56 @@
 {
-  "status": "running"
+  "status": "paused",
+  "reason": "user_requested_pause",
+  "time": "2026-12-02T10:22:56.025902+08:00",
+  "remaining": [],
+  "checkpoints": [
+    {
+      "task": "press_button",
+      "seed": "seed1",
+      "checkpoint": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/press_button/seed1/checkpoints/M5/latest.pt",
+      "last_resume_record": {
+        "resume_saved": true,
+        "next_epoch": 100,
+        "batch": 141,
+        "global_step": 42711,
+        "checkpoint_seconds": 10.559113875031471
+      }
+    },
+    {
+      "task": "press_button",
+      "seed": "seed2",
+      "checkpoint": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/press_button/seed2/checkpoints/M5/latest.pt",
+      "last_resume_record": {
+        "resume_saved": true,
+        "next_epoch": 81,
+        "batch": 179,
+        "global_step": 34579,
+        "checkpoint_seconds": 10.488486403599381
+      }
+    },
+    {
+      "task": "observe_and_pickup",
+      "seed": "seed1",
+      "checkpoint": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/observe_and_pickup/seed1/checkpoints/M5/latest.pt",
+      "last_resume_record": {
+        "resume_saved": true,
+        "next_epoch": 251,
+        "batch": 0,
+        "global_step": 37500,
+        "checkpoint_seconds": 9.544031950645149
+      }
+    },
+    {
+      "task": "observe_and_pickup",
+      "seed": "seed2",
+      "checkpoint": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201/observe_and_pickup/seed2/checkpoints/M5/latest.pt",
+      "last_resume_record": {
+        "resume_saved": true,
+        "next_epoch": 251,
+        "batch": 0,
+        "global_step": 37500,
+        "checkpoint_seconds": 7.992571035400033
+      }
+    }
+  ]
 }

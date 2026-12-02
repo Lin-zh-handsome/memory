@@ -1,0 +1,19 @@
+{
+  "model": "M5",
+  "epoch": 150,
+  "episodes": 2,
+  "complete": false,
+  "successes": 0,
+  "success_rate": null,
+  "steps": 500,
+  "replans": 64,
+  "observe_seconds": 10.449468549340963,
+  "predict_seconds": 73.37459548842162,
+  "render_pci": "db:00.0",
+  "camera_shader": "rt",
+  "render_pcis": [
+    "db:00.0"
+  ],
+  "training_parameters": 306605518,
+  "inference_parameters": 305355470
+}
