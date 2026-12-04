@@ -279,3 +279,15 @@ GitHub统一分支为codex/latest（最新进度），接手入口为仓库根�
 ## 2026-12-04T18:29:27.289174+08:00 GitHub默认分支
 
 已按用户指令把GitHub默认分支从3.2改为codex/latest。其他agent直接打开或克隆Lin-zh-handsome/memory即可进入最新交接分支。服务端确认该实验进程为空，训练、评测和自动调度继续保持暂停。
+
+## 2026-12-04T22:57:56.066870+08:00 训练与评测场景覆盖的只读核查
+
+当前demo_clean关闭背景、杂物、灯光、相机距离和桌高随机化，训练与评测仍在相同任务生成范围。不同随机种子不等于未见物体/布局组合，更不等于分布外泛化。
+
+具体核查方块重排：源码的初始空垫仅左右两种，物体行位置y在[-0.15,-0.08]随机。50条专家首事件标注统计为{"left": 28, "right": 22}；M5种子0第150轮完整50回合的初始目标侧统计为{"right": 27, "left": 23}。两类离散任务分支均被训练示范覆盖；这不等于完整连续位姿、按钮位置和像素相同。训练/评测几何近邻尚未统计。
+
+既有种子隔离审查支持没有复用相同训练seed，但不证明场景组合未覆盖。短窗DP低分也不能排除覆盖：相似当前图像可对应不同历史和动作，即便两种情形都在训练出现，缺历史仍可能失败。当前成绩应表述为既定任务分布内新初始化的闭环成功率。
+
+五检查点重复使用同50初态择优存在选择偏差；冻结权重后独立新初态可核查这部分，对未见组合/物体/背景的泛化需另行留出设计。此次只读取代码、标注和已有记录，没有运行仿真或改变实验协议。
+
+依据：env_cfg/task_config/demo_clean.yml；envs/rearrange_blocks.py；m5_ablation_seeds/rearrange_blocks/annotations/events.json；m5_seed0_rgb_corrected/rearrange_blocks/seed0/evaluation/M5/epoch_150/episodes.jsonl；chapter3_protocol_audit_20261128/training_audit.md。
