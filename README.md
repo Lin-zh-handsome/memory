@@ -1,5 +1,7 @@
 # 最新进度与交接 · codex/latest
 
+**GitHub默认分支：codex/latest（最新进度）。**
+
 **当前状态：用户暂停。** 最新记录统一在本分支，接手请先读 [AGENT_HANDOFF.md](AGENT_HANDOFF.md)。
 
 - [当前M5实验与结果](experiments/rmbench/m5_two_tasks_seeds12_20261201/REPORT.md)
