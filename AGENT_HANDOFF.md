@@ -69,3 +69,7 @@ M5近期模型和损失没有改动；调度增加已有进程接管，用于迁
 最后用各训练种子的五个完整节点择优，汇总种子0/1/2。随后通过本分支的publish_m5_two_task_seeds.py发布到codex/latest。12月1日7:30的旧定时已经结束；若新一轮需要限时，使用用户新指定的绝对北京时间。
 
 [网页版ChatGPT](https://chatgpt.com/)
+
+## RMBench公开环境配置对齐
+
+官方RMBench、NativeMEM、EventVLA、Chronos公开评测均使用demo_clean，本项目继续沿用。Mem4Act具体配置文件尚未公开，已单独标注证据范围。现有50回合五节点实验记录保持原协议；冻结权重、独立100初态的对外测试作为后续建议，训练仍暂停。详见[配置与来源对照](experiments/rmbench/chapter3_planning/RMBENCH_PROTOCOL_ALIGNMENT.md)。

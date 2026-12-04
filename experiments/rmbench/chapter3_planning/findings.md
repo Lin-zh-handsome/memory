@@ -291,3 +291,7 @@ GitHub统一分支为codex/latest（最新进度），接手入口为仓库根�
 五检查点重复使用同50初态择优存在选择偏差；冻结权重后独立新初态可核查这部分，对未见组合/物体/背景的泛化需另行留出设计。此次只读取代码、标注和已有记录，没有运行仿真或改变实验协议。
 
 依据：env_cfg/task_config/demo_clean.yml；envs/rearrange_blocks.py；m5_ablation_seeds/rearrange_blocks/annotations/events.json；m5_seed0_rgb_corrected/rearrange_blocks/seed0/evaluation/M5/epoch_150/episodes.jsonl；chapter3_protocol_audit_20261128/training_audit.md。
+
+## 2026-12-04T23:09:50.955302+08:00 与公开RMBench方法的环境配置对齐
+
+已直接核对官方README、NativeMEM、EventVLA与Chronos评测入口，均采用demo_clean。Mem4Act论文未写该配置名，仓库尚无训练/评测配置，不能把推断写成已确认。当前M5四组本来就是demo_clean，环境选择保持不变。现有50回合五节点协议保留；正式跨论文比较建议另作冻结权重、独立100初态测试。详情见[RMBENCH_PROTOCOL_ALIGNMENT.md](RMBENCH_PROTOCOL_ALIGNMENT.md)。训练继续暂停。

@@ -231,3 +231,10 @@ GitHub统一分支为codex/latest（最新进度），接手入口为仓库根�
 ## 2026-12-04T18:29:27.289174+08:00 GitHub默认分支
 
 已按用户指令把GitHub默认分支从3.2改为codex/latest。其他agent直接打开或克隆Lin-zh-handsome/memory即可进入最新交接分支。服务端确认该实验进程为空，训练、评测和自动调度继续保持暂停。
+
+## RMBench公开配置对齐
+
+- [x] 确认官方及NativeMEM、EventVLA、Chronos公开评测采用demo_clean，当前M5保持一致。
+- [x] 记录Mem4Act明确披露的50示范/100回合与未公开的具体环境配置文件。
+
+现有50回合五节点实验按原协议保留。独立100初态的对外测试为后续建议，尚未执行；保持用户暂停。来源与方法设置差异见RMBENCH_PROTOCOL_ALIGNMENT.md。
