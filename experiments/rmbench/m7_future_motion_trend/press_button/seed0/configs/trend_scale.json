@@ -1,0 +1,43 @@
+{
+  "horizon": 128,
+  "action_dimensions": 14,
+  "definition": "delta_q[t+i] = state[t+i+1] - state[t+i]",
+  "source": "expert state.npy only; no simulator state or event labels",
+  "normalization": "divide each delta dimension by population std across training demonstrations; no centering/clipping",
+  "training_delta_steps": 26252,
+  "raw_std": [
+    0.010003664154655619,
+    0.025193288065077243,
+    0.02016482526679074,
+    0.017385679452919033,
+    0.0003054012191760067,
+    0.012504778935241281,
+    0.01173969022991763,
+    0.004569765970510956,
+    0.01580776831208859,
+    0.01081678100191384,
+    0.009643167901003013,
+    4.255933286109342e-06,
+    0.009384936579649308,
+    0.011739690229917643
+  ],
+  "scale": [
+    0.010003664530813694,
+    0.025193288922309875,
+    0.02016482502222061,
+    0.017385680228471756,
+    0.00030540121952071786,
+    0.012504778802394867,
+    0.011739689856767654,
+    0.004569766111671925,
+    0.01580776832997799,
+    0.010816780850291252,
+    0.009643168188631535,
+    4.2559331632219255e-06,
+    0.009384936653077602,
+    0.011739689856767654
+  ],
+  "constant_dimensions": [],
+  "constant_dimension_handling": "std <= 1e-8 uses scale 1; zero targets remain zero",
+  "validity": "t+i+1 < demonstration state length"
+}

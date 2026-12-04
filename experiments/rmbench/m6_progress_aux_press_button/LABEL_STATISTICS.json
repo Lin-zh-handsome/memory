@@ -1,0 +1,26 @@
+{
+  "definition": "number of annotated events with end_frame <= current observation t",
+  "label_fields_used": [
+    "episode_id",
+    "end_frame"
+  ],
+  "num_classes": 11,
+  "max_valid_progress_label": 10,
+  "valid_action_anchors": 25952,
+  "episodes": 50,
+  "events": 448,
+  "class_histogram": [
+    3800,
+    2531,
+    2500,
+    2571,
+    2403,
+    2436,
+    2703,
+    2475,
+    2035,
+    1390,
+    1108
+  ],
+  "coverage": "all valid action anchors, independent of goal_valid_mask"
+}

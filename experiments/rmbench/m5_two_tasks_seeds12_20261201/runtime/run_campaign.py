@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 BASE=Path("/home/linzhenghong/project/rmbench_m0_m3")
 EXP=BASE/"experiments/rmbench/m5_two_tasks_seeds12_20261201"
 CODE=BASE/"source/m5-goal-spatial-r3m/implementation/rmbench"
-REPORT_CODE=BASE/"source/m5-two-task-seeds12/implementation/rmbench/report_m5_two_task_seeds.py"
+REPORT_CODE=BASE/"source/latest/implementation/rmbench/report_m5_two_task_seeds.py"
 sys.path.insert(0,str(CODE))
 from run_m4 import cards,compute_processes
 def record(state,**fields):

@@ -1,0 +1,45 @@
+{
+  "supervisor_pid": 1164433,
+  "coordinator_pid": 1164505,
+  "gpu_indices": [
+    7,
+    1
+  ],
+  "gpu_uuids": [
+    "GPU-66d3f503-bf4f-56dd-bb79-74ca7cda66e5",
+    "GPU-fbb77757-29c8-2e42-5ce7-daccc1d85b0a"
+  ],
+  "adopted_job_pids": [
+    1147732,
+    1147733,
+    1147734
+  ],
+  "max_gpus": 2,
+  "slots_per_gpu": 4,
+  "max_total_slots": 8,
+  "training_slots_per_gpu": 1,
+  "evaluation_slots_per_gpu": 3,
+  "command": [
+    "/home/linzhenghong/miniconda3/envs/coffee-dp/bin/python",
+    "-u",
+    "/home/linzhenghong/project/rmbench_m0_m3/source/m7-future-motion/implementation/rmbench/run_ablation.py",
+    "--queue",
+    "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m7_future_motion_trend/queue.json",
+    "--rmbench",
+    "/home/linzhenghong/project/rmbench_m0_m3/source/RMBench",
+    "--gpu",
+    "GPU-66d3f503-bf4f-56dd-bb79-74ca7cda66e5",
+    "GPU-fbb77757-29c8-2e42-5ce7-daccc1d85b0a",
+    "--adopt-jobs",
+    "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m7_future_motion_trend/runtime/adopt_gpu7.json",
+    "--train-slots",
+    "1",
+    "--eval-slots",
+    "3",
+    "--trend-probes",
+    "--split-evaluations"
+  ],
+  "scope": "M7 two-task seed0; existing M5 button baseline evaluation only",
+  "deadline": "2026-12-01T07:30:00+08:00",
+  "source": "/home/linzhenghong/project/rmbench_m0_m3/source/m7-future-motion/implementation/rmbench"
+}

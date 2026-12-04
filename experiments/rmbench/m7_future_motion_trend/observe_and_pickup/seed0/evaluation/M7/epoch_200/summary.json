@@ -1,0 +1,19 @@
+{
+  "model": "M7",
+  "epoch": 200,
+  "episodes": 20,
+  "complete": false,
+  "successes": 0,
+  "success_rate": null,
+  "steps": 5000,
+  "replans": 640,
+  "observe_seconds": 187.86750508192927,
+  "predict_seconds": 1415.1509557068348,
+  "render_pci": "2a:00.0",
+  "camera_shader": "rt",
+  "render_pcis": [
+    "db:00.0"
+  ],
+  "training_parameters": 307066062,
+  "inference_parameters": 305355470
+}

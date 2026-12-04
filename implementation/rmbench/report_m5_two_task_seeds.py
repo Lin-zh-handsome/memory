@@ -43,11 +43,14 @@ def main():
     q=read(EXP/"queue.json");references=read(EXP/"references.json")
     result={"time":datetime.now(ZoneInfo("Asia/Shanghai")).isoformat(),"model":"M5","new_training_seeds":[1,2],
             "supervisor":read(EXP/"runtime/supervisor_status.json",{}),"runs":[],"tasks":{}}
+    result["campaign_status"]=read(EXP/"logs/campaign_status.json",{})
+    result["pause_record"]=read(EXP/"runtime/user_pause_result.json",{})
+    result["current_status"]=result["campaign_status"].get("status",result["supervisor"].get("status","unknown"))
     compact=[];pairs=[];curves={}
     lines=["# M5两弱任务补充训练种子1、2","","更新时间："+result["time"],"",
       "只训练M5的press_button与observe_and_pickup种子1、2，共4组。每组50条示范、250轮，50/100/150/200/250轮EMA各评原固定50初态，共1000个新增回合。新种子不代表更换环境初态。","",
       "本轮只改变训练种子。按钮沿用其修正RGB identity，观察后抓取沿用其种子0的range；不在种子对照中变更预处理、阈值、数据、辅助损失、TBPTT或官方规则。","",
-      "当前状态："+result["supervisor"].get("status","unknown")+"。没有新指定的停止截止时间；上轮12月1日7:30定时不作用于本目录。",""]
+      "当前状态："+result["current_status"]+"。用户已于12月2日要求暂停，恢复须等用户明确指令。统一最新分支为codex/latest，完整交接见仓库根目录AGENT_HANDOFF.md。",""]
     new_completed=0;complete_nodes=0;new_episodes=0
     for task,reference in references.items():
         base_nodes=collect(Path(reference["root"]))

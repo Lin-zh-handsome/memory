@@ -1,0 +1,27 @@
+# 发现
+
+最新目标已切回H200单卡四槽，robot与d533未启动实验。按钮沿用修正RGB identity；观察后抓取沿用原M5的旧版RGB处理，不统一改版本。
+
+已确认H200空闲GPU5可用（GPU-45346f5d-173b-0c42-f281-3120b3fcbc3f）。M7独立工作树codex/m7-future-motion从原M5分支建立，不继承M6计数头或权重。单卡四槽只安排两项M7。
+
+趋势目标采用state[t+1]-state[t]，只用训练示范统计逐维标准差，近常量维度用尺度1；无均值去除、裁剪或新标签。M7共享原goal_head前两层的同一隐藏张量，新增Linear(256,1792)在所有M5模块初始化完成后创建，并保护随机流。正式部署构造M5模块树、去掉trend_head权重。
+
+press_button 固定128步窗口审查：{"training_episodes": 50, "valid_action_anchors": 25952, "updates_per_epoch": 430, "valid_trend_steps": 2952806, "action_equals_next_state_max_error": 0.0, "delta_cumsum_reconstruction_max_error": 6.021900844643824e-07, "anchors_crossing_description_change_within_128": 11041, "phase_crossing_fraction": 0.4254392725030826, "anchors_crossing_change_after_repeated_events": 9379, "same_initial_q_pairs": 1225, "example_pair": {"episode_a": 0, "episode_b": 21, "initial_q_max_difference": 0.0, "first_16_rms_difference": 0.010469864122569561, "future_16_to_128_rms_difference": 0.46345070004463196}, "normalization": {"horizon": 128, "action_dimensions": 14, "definition": "delta_q[t+i] = state[t+i+1] - state[t+i]", "source": "expert state.npy only; no simulator state or event labels", "normalization": "divide each delta dimension by population std across training demonstrations; no centering/clipping", "training_delta_steps": 26252, "raw_std": [0.010003664154655619, 0.025193288065077243, 0.02016482526679074, 0.017385679452919033, 0.0003054012191760067, 0.012504778935241281, 0.01173969022991763, 0.004569765970510956, 0.01580776831208859, 0.01081678100191384, 0.009643167901003013, 4.255933286109342e-06, 0.009384936579649308, 0.011739690229917643], "scale": [0.010003664530813694, 0.025193288922309875, 0.02016482502222061, 0.017385680228471756, 0.00030540121952071786, 0.012504778802394867, 0.011739689856767654, 0.004569766111671925, 0.01580776832997799, 0.010816780850291252, 0.009643168188631535, 4.2559331632219255e-06, 0.009384936653077602, 0.011739689856767654], "constant_dimensions": [], "constant_dimension_handling": "std <= 1e-8 uses scale 1; zero targets remain zero", "validity": "t+i+1 < demonstration state length"}, "event_descriptions_usage": "audit only; not used by trend labels, model inputs, loss or sampling", "paired_motion_scope": "same initial robot state, different demonstrations; visual goal difference requires inspecting the corresponding images"}
+
+observe_and_pickup 固定128步窗口审查：{"training_episodes": 50, "valid_action_anchors": 7118, "updates_per_epoch": 150, "valid_trend_steps": 542054, "action_equals_next_state_max_error": 0.0, "delta_cumsum_reconstruction_max_error": 2.384185791015625e-07, "anchors_crossing_description_change_within_128": 2250, "phase_crossing_fraction": 0.31610002809778026, "anchors_crossing_change_after_repeated_events": 0, "same_initial_q_pairs": 1225, "example_pair": {"episode_a": 21, "episode_b": 34, "initial_q_max_difference": 0.0, "first_16_rms_difference": 0.0, "future_16_to_128_rms_difference": 2.1960794925689697}, "normalization": {"horizon": 128, "action_dimensions": 14, "definition": "delta_q[t+i] = state[t+i+1] - state[t+i]", "source": "expert state.npy only; no simulator state or event labels", "normalization": "divide each delta dimension by population std across training demonstrations; no centering/clipping", "training_delta_steps": 7418, "raw_std": [0.005605076470430681, 0.021288624687287205, 0.015761816032306895, 0.017676927102420234, 0.00021491810311490467, 0.010920926744658747, 0.016584690191749626, 0.004586694730332151, 0.018121919556318998, 0.013739722903879667, 0.015270450654604445, 0.00019617294898769124, 0.0115690765570411, 0.01422071063932837], "scale": [0.005605076439678669, 0.02128862403333187, 0.01576181687414646, 0.017676927149295807, 0.00021491810912266374, 0.010920926928520203, 0.016584690660238266, 0.00458669476211071, 0.01812191866338253, 0.013739722780883312, 0.015270451083779335, 0.00019617294310592115, 0.011569076217710972, 0.014220710843801498], "constant_dimensions": [], "constant_dimension_handling": "std <= 1e-8 uses scale 1; zero targets remain zero", "validity": "t+i+1 < demonstration state length"}, "event_descriptions_usage": "audit only; not used by trend labels, model inputs, loss or sampling", "paired_motion_scope": "same initial robot state, different demonstrations; visual goal difference requires inspecting the corresponding images"}
+
+预审固定128步：按钮42.54%有效锚点跨已有描述阶段边界，9379个锚点覆盖重复事件后的阶段变化；观察31.61%跨阶段边界。两任务action[t]与state[t+1]最大误差均0，增量累加复原误差<6.1e-7。已查看初态配对图：按钮示范0/21的数字为2与7、1与5；观察示范21/34分别为黑色鼠标、铃铛样品。两组机械臂初态完全一致，128步后段的专家增量出现明显分歧；这是示范窗口覆盖证据，不是闭环有效性结论。
+
+最终使用GPU6，GPU5在启动前被其他用户占用；首次分配未启动训练。本轮只训练两项M7，另两个槽先补原M5按钮250轮缺失评测，随后用于M7五检查点评测与离线趋势曲线。
+
+## 2026-11-30T23:17:01.869882+08:00 双卡已启动
+
+监督1147598、调度1147669。GPU7运行M7按钮训练及原M5按钮250轮两段评测；GPU6运行M7观察后抓取训练。当前实际4项任务，每卡最多4槽，检查点就绪再补评测，不复制训练。迁移前保存：按钮第5轮第185批/1905步；观察第16轮第77批/2327步。训练设置、数据、权重与评分协议未改。独立定时守护1146865已armed，crond正常且已安装本用户备份：12月1日07:27开始保存，07:29:30清理本队列残留，07:29:45备份清理，07:30前释放算力。只操作本项目同账号精确匹配的任务，不关服务器、不动其他用户。
+
+## 2026-11-30T23:31:34.498890+08:00 GPU6迁移至GPU1
+
+用户要求让出GPU6，GPU1检查为空闲后接替。仅GPU6的M7观察后抓取保存断点并退出；GPU7的按钮训练与两路M5补评测保留原PID，由新调度接管，没有重启。新配置仅GPU1/7两卡，每卡最多四槽；原12月1日07:27保存、07:29:30清理、07:30前释放的时间不变，系统定时备份保留。
+
+## 2026-12-04T18:10:17.221023+08:00 最新统一分支
+
+GitHub统一分支为codex/latest（最新进度），接手入口为仓库根目录AGENT_HANDOFF.md。M5/M6/M7分支历史已纳入统一合并，当前执行主线仍是M5；M6/M7完整代码在implementation/variants下分目录保留。当前保持用户2026-12-02的暂停，现无本轮训练、评测、调度进程；本次仅发布记录，不恢复实验。独立暂停证据、精确断点和剩余评测节点已补齐。以后新进度从codex/latest发布。

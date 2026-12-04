@@ -1,0 +1,32 @@
+{
+  "label": "最新进度",
+  "branch": "codex/latest",
+  "updated_at": "2026-12-04T18:07:58.626231+08:00",
+  "handoff": "AGENT_HANDOFF.md",
+  "current_model": "M5",
+  "experiment_status": "paused_by_user",
+  "merged_sources": {
+    "M6": {
+      "branch": "codex/m6-progress-aux",
+      "commit": "64fb885e9af0bcb8ea796f1f04e8e50de73bf344",
+      "code_directory": "implementation/variants/m6_progress_aux",
+      "experiment_directory": "experiments/rmbench/m6_progress_aux_press_button",
+      "code_files": 39,
+      "record_files": 29
+    },
+    "M7": {
+      "branch": "codex/m7-future-motion",
+      "commit": "e89bbeddb057d4f1c7a6a1f0b52b03576628342d",
+      "code_directory": "implementation/variants/m7_future_motion_trend",
+      "experiment_directory": "experiments/rmbench/m7_future_motion_trend",
+      "code_files": 39,
+      "record_files": 80
+    },
+    "M5": {
+      "branch": "codex/m5-two-task-seeds12",
+      "commit": "56065a2f93abdc373ca661d1564f87db82bef912",
+      "code_directory": "implementation/rmbench",
+      "experiment_directory": "experiments/rmbench/m5_two_tasks_seeds12_20261201"
+    }
+  }
+}

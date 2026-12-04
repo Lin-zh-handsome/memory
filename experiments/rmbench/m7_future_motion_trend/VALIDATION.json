@@ -1,0 +1,60 @@
+{
+  "press_button": {
+    "passed": true,
+    "shared_parameter_tensors_identical": 240,
+    "shared_initialization_rng_identical": true,
+    "initial_M5_losses": [
+      1.123909592628479,
+      1.0014877319335938
+    ],
+    "initial_M7_losses": [
+      1.123909592628479,
+      1.0014877319335938,
+      0.5378349423408508
+    ],
+    "future_targets_do_not_change_policy_conditioning": true,
+    "terminal_padding_ignored_in_loss_and_gradient": true,
+    "shared_trend_gradients": {
+      "goal_head.0.weight": 27.552993774414062,
+      "goal_latent.0.weight": 78.11015319824219,
+      "history_mamba.in_proj.weight": 47.89784240722656
+    },
+    "trend_only_loss_has_no_unet_or_visual_output_gradients": true,
+    "tbptt_detach_preserved": true,
+    "deployment_module_tree_matches_original_M5": true,
+    "deployment_has_trend_head": false,
+    "formal_auxiliary_head_calls": 0,
+    "max_initialized_action_difference": 1.430511474609375e-06,
+    "training_parameters": 307066062,
+    "inference_parameters": 305355470
+  },
+  "observe_and_pickup": {
+    "passed": true,
+    "shared_parameter_tensors_identical": 240,
+    "shared_initialization_rng_identical": true,
+    "initial_M5_losses": [
+      1.1156911849975586,
+      0.9899850487709045
+    ],
+    "initial_M7_losses": [
+      1.1156911849975586,
+      0.9899850487709045,
+      2.356764316558838
+    ],
+    "future_targets_do_not_change_policy_conditioning": true,
+    "terminal_padding_ignored_in_loss_and_gradient": true,
+    "shared_trend_gradients": {
+      "goal_head.0.weight": 40.314056396484375,
+      "goal_latent.0.weight": 118.66336059570312,
+      "history_mamba.in_proj.weight": 68.94718933105469
+    },
+    "trend_only_loss_has_no_unet_or_visual_output_gradients": true,
+    "tbptt_detach_preserved": true,
+    "deployment_module_tree_matches_original_M5": true,
+    "deployment_has_trend_head": false,
+    "formal_auxiliary_head_calls": 0,
+    "max_initialized_action_difference": 6.556510925292969e-07,
+    "training_parameters": 307066062,
+    "inference_parameters": 305355470
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "time": "2026-12-02T10:22:43.788590+08:00",
+  "reason": "user_requested_pause",
+  "scope": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201",
+  "processes": [
+    {
+      "pid": 1070868,
+      "group": 1070868,
+      "kind": "eval"
+    },
+    {
+      "pid": 1070869,
+      "group": 1070868,
+      "kind": "eval"
+    },
+    {
+      "pid": 1384206,
+      "group": 1384206,
+      "kind": "eval"
+    },
+    {
+      "pid": 1384208,
+      "group": 1384206,
+      "kind": "eval"
+    },
+    {
+      "pid": 3415861,
+      "group": 3415861,
+      "kind": "train"
+    },
+    {
+      "pid": 3430372,
+      "group": 3430372,
+      "kind": "coordinator"
+    },
+    {
+      "pid": 4090544,
+      "group": 4090544,
+      "kind": "train"
+    }
+  ]
+}

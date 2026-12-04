@@ -1,8 +1,14 @@
+# 最新统一交接
+
+最新GitHub分支：codex/latest。完整接手入口：[AGENT_HANDOFF.md](../../AGENT_HANDOFF.md)。当前保持用户暂停。
+
 # 连续 Mamba 与情景记忆 · 研究交接
 
 ## 当前执行 · M5两弱任务训练种子1、2
 
-快照：2026-12-02T10:23:58.244856+08:00。当前状态：stopped。两任务各训练种子1、2，共4组，模型为原M5；固定50初态、250轮、五节点择优。
+统一最新分支：codex/latest。 [完整接手入口](../../AGENT_HANDOFF.md)。
+
+快照：2026-12-04T18:10:14.164246+08:00。当前状态：paused。两任务各训练种子1、2，共4组，模型为原M5；固定50初态、250轮、五节点择优。
 
 [本轮配置与结果](m5_two_tasks_seeds12_20261201/REPORT.md) · [第三章计划](chapter3_planning/task_plan.md) · [发现](chapter3_planning/findings.md) · [进度](chapter3_planning/progress.md) · [网页版ChatGPT](https://chatgpt.com/)
 

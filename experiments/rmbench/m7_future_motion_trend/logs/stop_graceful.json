@@ -1,0 +1,17 @@
+{
+  "stage": "graceful",
+  "time": "2026-12-01T07:27:06.371947+08:00",
+  "target_time": "2026-12-01T07:30:00+08:00",
+  "processes": [
+    {
+      "pid": 1147732,
+      "group": 1147732,
+      "kind": "train"
+    },
+    {
+      "pid": 1164505,
+      "group": 1164505,
+      "kind": "coordinator"
+    }
+  ]
+}

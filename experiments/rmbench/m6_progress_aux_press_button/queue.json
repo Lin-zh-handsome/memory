@@ -1,0 +1,12 @@
+{
+  "jobs": [
+    {
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m6_progress_aux_press_button/press_button/seed0",
+      "data": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/datasets/press_button/prepared",
+      "model": "M6",
+      "targets": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/press_button/annotations"
+    }
+  ],
+  "fully_prepared": true,
+  "preparation_finished": true
+}

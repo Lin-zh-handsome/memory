@@ -1,0 +1,69 @@
+# 最新交接 · codex/latest
+
+更新日期：2026-12-04T18:10:17.221023+08:00。所有时间均为北京时间。
+
+**当前状态：用户暂停，等待明确恢复指令。** 2026-12-02 10:22已保存断点并停止本轮训练、评测和调度；2026-12-04只合并分支和上传文档，没有启动实验。
+
+## 一、唯一最新入口
+
+本分支统一纳入M5两任务多种子、M6计数辅助、M7未来运动趋势辅助三个分支的历史、实验记录和源码。后续接手、提交和发布使用codex/latest。M5为当前主线；M6/M7实现按模型独立存放。
+
+- [第三章计划](experiments/rmbench/chapter3_planning/task_plan.md)、[发现](experiments/rmbench/chapter3_planning/findings.md)、[进度](experiments/rmbench/chapter3_planning/progress.md)。
+- [本轮M5计划](experiments/rmbench/m5_two_tasks_seeds12_20261201/task_plan.md)、[发现](experiments/rmbench/m5_two_tasks_seeds12_20261201/findings.md)、[进度](experiments/rmbench/m5_two_tasks_seeds12_20261201/progress.md)。
+- [M5逐节点结果](experiments/rmbench/m5_two_tasks_seeds12_20261201/REPORT.md)、[机器可读结果](experiments/rmbench/m5_two_tasks_seeds12_20261201/RESULTS.json)、[独立暂停记录](experiments/rmbench/m5_two_tasks_seeds12_20261201/runtime/user_pause_result.json)。
+- [M6计划及记录](experiments/rmbench/m6_progress_aux_press_button/task_plan.md)、[M6结果](experiments/rmbench/m6_progress_aux_press_button/REPORT.md)。
+- [M7计划及记录](experiments/rmbench/m7_future_motion_trend/task_plan.md)、[M7结果](experiments/rmbench/m7_future_motion_trend/REPORT.md)。
+
+## 二、当前研究与协议
+
+当前请求是回到原M5，在press_button（按按钮）和observe_and_pickup（观察后抓取）各补训练随机种子1、2，共四组。M5保留连续Mamba历史、8槽情景记忆、四头交叉注意力和训练期R3M空间关键帧辅助。
+
+每组使用本任务50条官方示范，从头训练250轮；第50、100、150、200、250轮使用EMA（指数移动平均）权重，在原固定50个专家有效环境初态上闭环评测。预测16步、执行8步，保留TBPTT（截断反向传播）的detach（计算图截断）。各训练种子五个完整节点取最高，同分取较早；全部三个训练种子评齐后再算最佳成绩的均值与样本标准差。这是本项目约定的五节点协议。
+
+本轮仅改变训练随机种子。按按钮沿用其M5种子0的修正RGB identity预处理；观察后抓取沿用其原版range预处理。固定初态、阈值、数据、关键帧标签和官方控制/成功判定均保持各任务原配置。
+
+## 三、暂停时的实际进度
+
+| 任务 | 训练种子 | 已完成训练 | 恢复位置 | 50轮 | 100轮 | 150轮 | 200轮 | 250轮 |
+|---|---|---|---|---|---|---|---|---|
+| press_button | 1 | 99/250轮 | 第100轮第141批，42711步 | 已评30/50，成功0 | 待评 | 待评 | 待评 | 待评 |
+| press_button | 2 | 80/250轮 | 第81轮第179批，34579步 | 待评 | 待评 | 待评 | 待评 | 待评 |
+| observe_and_pickup | 1 | 250/250轮 | 训练已完成 | 0/50（0%） | 2/50（4%） | 已评2/50，成功0 | 待评 | 待评 |
+| observe_and_pickup | 2 | 250/250轮 | 训练已完成 | 2/50（4%） | 待评 | 待评 | 待评 | 待评 |
+
+目前新增完整训练组2/4，完整评测节点3/20，已评182/1000回合。四组均未完成全部五节点，因此尚无完整新增多种子汇总。训练结束与评测结束分别记录。
+
+M6目前完成47轮，停在第48轮第25批、20235步，未产生50轮正式评测。M7按钮完成43轮、停在第44轮第313批；M7观察训练完成250轮，完整50/100轮为0/50与1/50，150/200/250轮各评44/50、成功1/1/3回合。用户随后决定回到M5，M6/M7保持暂停。
+
+## 四、服务器与文件位置
+
+服务器：linzhenghong@10.0.8.2。项目根目录：/home/linzhenghong/project/rmbench_m0_m3。Python环境：/home/linzhenghong/miniconda3/envs/coffee-dp/bin/python。
+
+- 最新Git工作树：/home/linzhenghong/project/rmbench_m0_m3/source/latest。
+- 当前M5实验：/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_two_tasks_seeds12_20261201。
+- 暂停前实际训练代码：/home/linzhenghong/project/rmbench_m0_m3/source/m5-goal-spatial-r3m/implementation/rmbench。
+- M5训练数据及R3M目标路径、种子0来源：本轮references.json和queue.json；每任务固定初态：任务目录reset_seeds.json；每组配置：任务/seedN/configs/protocol.json。
+- 每组断点：任务/seedN/checkpoints/M5/latest.pt。断点包含优化器、学习率、随机状态与连续历史，后续从保存位置继续。
+- RMBench环境：/home/linzhenghong/project/rmbench_m0_m3/source/RMBench。
+
+数据集、权重、原始视频和大型张量保留服务器；本分支保存代码、配置、训练日志、逐回合结果、图表和交接记录。
+
+## 五、代码改动与分支整合
+
+| 模型 | 本分支源码入口 | 已整合的来源分支 |
+|---|---|---|
+| 当前M5 | [implementation/rmbench](implementation/rmbench) | codex/m5-two-task-seeds12 |
+| M6独立实现 | [implementation/variants/m6_progress_aux](implementation/variants/m6_progress_aux) | codex/m6-progress-aux |
+| M7独立实现 | [implementation/variants/m7_future_motion_trend](implementation/variants/m7_future_motion_trend) | codex/m7-future-motion |
+
+M5近期模型和损失没有改动；调度增加已有进程接管，用于迁卡时保留未受影响的进程；记录与发布脚本统一指向最新分支。M6增加事件数量训练辅助；M7增加128步、14维未来关节/夹爪增量训练辅助。三个模型的实现各自保留，不把两类辅助头拼成一个新模型。来源提交与目录映射见LATEST.json。
+
+## 六、接手顺序
+
+先读本页、当前三份规划和暂停证据。用户明确恢复后，检查当时空闲GPU与真实进程；默认一张卡，总计最多两张，按最新要求调度，不能沿用旧卡号或PID。最近一次资源指令为单卡、最多四个任务。常规状态每小时检查一次。
+
+恢复工作为：按按钮两个种子从精确断点继续到250轮，补齐所有五检查点；观察两个种子只补未完成闭环评测，保留已完成回合。分段评测沿用0–26/26–50与批大小2，成功读取官方完整判定，不修改官方时序、控制或成功规则。
+
+最后用各训练种子的五个完整节点择优，汇总种子0/1/2。随后通过本分支的publish_m5_two_task_seeds.py发布到codex/latest。12月1日7:30的旧定时已经结束；若新一轮需要限时，使用用户新指定的绝对北京时间。
+
+[网页版ChatGPT](https://chatgpt.com/)

@@ -5,14 +5,14 @@ import json,os,shutil,subprocess,sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
 BASE=Path("/home/linzhenghong/project/rmbench_m0_m3")
-REPO=BASE/"source/m5-two-task-seeds12"
+REPO=BASE/"source/latest"
 CODE=REPO/"implementation/rmbench"
 EXP=BASE/"experiments/rmbench/m5_two_tasks_seeds12_20261201"
 FOLDERS=["chapter3_planning","m5_ablation_seeds","m5_seed0_rgb_corrected"]
 def prepare():
     subprocess.run([sys.executable,str(CODE/"report_m5_two_task_seeds.py")],check=True)
     result=json.loads((EXP/"RESULTS.json").read_text())
-    stamp=result["time"];status=result["supervisor"].get("status","unknown")
+    stamp=result["time"];status=result.get("current_status",result["supervisor"].get("status","unknown"))
     summary=(f"\n## {stamp} M5两弱任务训练种子1、2\n\n"
       "用户决定回到M5，press_button与observe_and_pickup分别从头训练seed1/seed2，共4组；"
       "每组250轮，五检查点各50原固定初态，五完整节点取最高，同分取早。"
@@ -41,6 +41,7 @@ def prepare():
            "per_episode_results.jsonl","paired_results.csv","training_curves.json","training_losses.png",
            "runtime/run_campaign.py","runtime/launch.json","runtime/controller_launch.json",
            "runtime/supervisor_status.json","runtime/startup_confirmation.json","runtime/adopt_gpu7.json","runtime/publication_watcher.json",
+           "runtime/pause_requested.json","runtime/user_pause_result.json",
            "logs/campaign_status.json","logs/stop_schedule.json","logs/stop_result.json"]
     for task in ["press_button","observe_and_pickup"]:
         files.append(f"{task}/reset_seeds.json")
@@ -64,7 +65,7 @@ def prepare():
         text=text[:first]+(text[end+1:] if end>=0 else "")
     elif "## 当前执行" in text:text=text.replace("## 当前执行","## 此前发布状态",1)
     first=text.find("\n")+1
-    header=(marker+"\n\n快照："+stamp+"。当前状态："+status+"。"
+    header=(marker+"\n\n统一最新分支：codex/latest。 [完整接手入口](../../AGENT_HANDOFF.md)。\n\n快照："+stamp+"。当前状态："+status+"。"
             "两任务各训练种子1、2，共4组，模型为原M5；固定50初态、250轮、五节点择优。\n\n"
             "[本轮配置与结果](m5_two_tasks_seeds12_20261201/REPORT.md) · "
             "[第三章计划](chapter3_planning/task_plan.md) · [发现](chapter3_planning/findings.md) · "
@@ -96,9 +97,9 @@ def publish(credential,push):
         failure=None
         for attempt in range(3):
             try:
-                subprocess.run([*command,"push","origin","HEAD:refs/heads/codex/m5-two-task-seeds12"],
+                subprocess.run([*command,"push","origin","HEAD:refs/heads/codex/latest"],
                                cwd=REPO,env=env,check=True,timeout=120)
-                remote=subprocess.check_output([*command,"ls-remote","origin","refs/heads/codex/m5-two-task-seeds12"],
+                remote=subprocess.check_output([*command,"ls-remote","origin","refs/heads/codex/latest"],
                                                 cwd=REPO,env=env,text=True,timeout=30).split()[0]
                 status.update(pushed=True,remote_commit=remote);failure=None;break
             except (subprocess.CalledProcessError,subprocess.TimeoutExpired) as error:failure=type(error).__name__

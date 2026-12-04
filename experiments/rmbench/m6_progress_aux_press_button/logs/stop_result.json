@@ -1,0 +1,21 @@
+{
+  "status": "paused",
+  "reason": "scheduled_0730_beijing",
+  "time": "2026-11-30T07:29:51.208373+08:00",
+  "target_time": "2026-11-30T07:30:00+08:00",
+  "forced": false,
+  "remaining": [],
+  "checkpoints": [
+    {
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m6_progress_aux_press_button/press_button/seed0",
+      "checkpoint": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m6_progress_aux_press_button/press_button/seed0/checkpoints/M6/latest.pt",
+      "last_resume_record": {
+        "resume_saved": true,
+        "next_epoch": 48,
+        "batch": 25,
+        "global_step": 20235,
+        "checkpoint_seconds": 7.44811175763607
+      }
+    }
+  ]
+}
