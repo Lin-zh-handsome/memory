@@ -28,5 +28,9 @@
       "code_directory": "implementation/rmbench",
       "experiment_directory": "experiments/rmbench/m5_two_tasks_seeds12_20261201"
     }
-  }
+  },
+  "publication_status": "published",
+  "merged_commit": "04bd83a09f75c90987d6488099b5f1640e66bd9c",
+  "confirmed_remote_at": "2026-12-04T18:11:59.236985+08:00",
+  "repository_url": "https://github.com/Lin-zh-handsome/memory/tree/codex/latest"
 }
