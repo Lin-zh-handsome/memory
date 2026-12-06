@@ -1,0 +1,6 @@
+{
+  "time": "2026-12-07T00:09:50.836938+08:00",
+  "status": "waiting_for_idle_gpu",
+  "deadline": "2026-12-07T07:30:00+08:00",
+  "gpu_count": 0
+}

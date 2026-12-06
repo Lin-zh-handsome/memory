@@ -1,0 +1,13 @@
+{
+  "model_name": "M5-R3M",
+  "internal_variant": "M5",
+  "reference_seed0": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/press_button/seed0",
+  "data": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/datasets/press_button/prepared",
+  "targets": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/press_button/annotations",
+  "teacher_checkpoint": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_goal_spatial_r3m/teacher/pytorch_model.bin",
+  "source": "/home/linzhenghong/project/rmbench_m0_m3/source/latest/implementation/variants/m5_r3m",
+  "baseline_source": "/home/linzhenghong/project/rmbench_m0_m3/source/latest/implementation/rmbench",
+  "only_algorithm_change": "R3M visual initialization; original train-only R3M goal targets reused",
+  "threshold_adaptation": "Original seeded M3 / 8 uniformly spaced training episodes / adjacent cosine q0.2",
+  "deadline": "2026-12-07T07:30:00+08:00"
+}

@@ -295,3 +295,9 @@ GitHub统一分支为codex/latest（最新进度），接手入口为仓库根�
 ## 2026-12-04T23:09:50.955302+08:00 与公开RMBench方法的环境配置对齐
 
 已直接核对官方README、NativeMEM、EventVLA与Chronos评测入口，均采用demo_clean。Mem4Act论文未写该配置名，仓库尚无训练/评测配置，不能把推断写成已确认。当前M5四组本来就是demo_clean，环境选择保持不变。现有50回合五节点协议保留；正式跨论文比较建议另作冻结权重、独立100初态测试。详情见[RMBENCH_PROTOCOL_ALIGNMENT.md](RMBENCH_PROTOCOL_ALIGNMENT.md)。训练继续暂停。
+
+## 2026-12-07 M5-R3M单卡实验
+
+新增授权仅press_button种子0：加载官方R3M-ResNet18卷积，保留原GN并端到端微调，其他M5模块、数据、RGB identity及五节点协议不变。必要检查已通过。当前后台等待一张空闲GPU，07:29请求保存，07:30前结束（等待也停止），原M5多种子/M6/M7继续暂停。
+
+[实验报告](../m5_r3m_press_button/REPORT.md)。

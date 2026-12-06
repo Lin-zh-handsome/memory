@@ -1,0 +1,39 @@
+{
+  "method": "Separate cosine quantiles on adjacent real observations; no evaluation data",
+  "model": "Seeded M3 with R3M visual initialization in evaluation mode before optimizer updates",
+  "visual_weights": "r3m",
+  "reference_m5_thresholds": {
+    "visual": 0.9988565444946289,
+    "history": 0.9984143733978271
+  },
+  "seed": 0,
+  "episode_ids": [
+    0,
+    7,
+    14,
+    21,
+    28,
+    35,
+    42,
+    49
+  ],
+  "quantile": 0.2,
+  "distributions": {
+    "visual": {
+      "count": 4063,
+      "minimum": 0.9999212026596069,
+      "median": 0.9999999403953552,
+      "maximum": 1.000000238418579
+    },
+    "history": {
+      "count": 4063,
+      "minimum": 0.9635584354400635,
+      "median": 0.9999989867210388,
+      "maximum": 1.0000001192092896
+    }
+  },
+  "event_thresholds": {
+    "visual": 0.9999979138374329,
+    "history": 0.9999755620956421
+  }
+}

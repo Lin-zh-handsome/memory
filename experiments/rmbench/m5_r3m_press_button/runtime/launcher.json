@@ -1,0 +1,7 @@
+{
+  "pid": 890193,
+  "launched_at": "2026-12-07T00:09:50.312781+08:00",
+  "max_gpus": 1,
+  "stop_at": "2026-12-07T07:30:00+08:00",
+  "source": "/home/linzhenghong/project/rmbench_m0_m3/source/latest/implementation/variants/m5_r3m"
+}
