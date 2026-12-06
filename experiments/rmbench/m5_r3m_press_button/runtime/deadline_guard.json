@@ -1,6 +1,6 @@
 {
-  "pid": 890196,
-  "start_token": "676648149",
+  "pid": 902095,
+  "start_token": "676697723",
   "schedule": {
     "timezone": "Asia/Shanghai",
     "stop_at": "2026-12-07T07:30:00+08:00",
@@ -8,5 +8,6 @@
     "max_gpus": 1,
     "routine_check_seconds": 3600
   },
-  "controller_pid": 890193
+  "controller_pid": 890193,
+  "compatibility_fix": "No pidfd dependency; separate server watchdog"
 }
