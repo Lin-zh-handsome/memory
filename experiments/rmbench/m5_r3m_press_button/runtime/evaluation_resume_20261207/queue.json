@@ -1,0 +1,14 @@
+{
+  "jobs": [
+    {
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_r3m_press_button",
+      "data": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/datasets/press_button/prepared",
+      "targets": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/press_button/annotations",
+      "model": "M5"
+    }
+  ],
+  "fully_prepared": true,
+  "preparation_finished": true,
+  "finish_model_first": "M5",
+  "scope": "M5-R3M press_button seed0 evaluation only"
+}

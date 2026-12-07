@@ -1,0 +1,8 @@
+{
+  "pid": 1726727,
+  "time": "2026-12-07T10:49:10.176499+08:00",
+  "mode": "evaluation_only",
+  "max_gpus": 1,
+  "workers": 4,
+  "deadline": null
+}

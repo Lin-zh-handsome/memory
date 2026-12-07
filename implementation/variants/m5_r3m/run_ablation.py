@@ -90,24 +90,21 @@ def jobs(specs, split):
     for spec in specs:
         if not complete(train_marker(spec), epoch=250):
             yield ("train", spec, 0, None)
-    # Fill the first range across checkpoints before launching their second ranges.
-    for span in RANGES if split else (None,):
-        for spec in specs:
-            for epoch in (50, 100, 150, 200, 250):
-                marker = eval_marker(spec, epoch)
-                if evaluation_done(spec, epoch, None):
+    # Keep both original deterministic ranges, finishing early checkpoints first.
+    for spec in specs:
+        for epoch in (50, 100, 150, 200, 250):
+            marker = eval_marker(spec, epoch)
+            if evaluation_done(spec, epoch, None):
+                continue
+            checkpoint = spec.root / f"checkpoints/{spec.model}/epoch_{epoch:03d}.pt"
+            if not checkpoint.is_file():
+                if complete(train_marker(spec), epoch=250):
+                    raise FileNotFoundError(f"Missing trained checkpoint: {checkpoint}")
+                continue
+            prefix = merge(marker.parent, spec, epoch) if split else 0
+            for span in RANGES if split else (None,):
+                if split and (prefix >= span[1] or evaluation_done(spec, epoch, span)):
                     continue
-                checkpoint = spec.root / f"checkpoints/{spec.model}/epoch_{epoch:03d}.pt"
-                if not checkpoint.is_file():
-                    if complete(train_marker(spec), epoch=250):
-                        raise FileNotFoundError(
-                            f"Training finished but pending evaluation checkpoint is missing: {checkpoint}"
-                        )
-                    continue
-                if split:
-                    prefix = merge(marker.parent, spec, epoch)
-                    if prefix >= span[1] or evaluation_done(spec, epoch, span):
-                        continue
                 yield ("eval", spec, epoch, span)
 
 
@@ -168,10 +165,12 @@ def record_status(queue_path, state, **details):
 def run(args, lock):
     from campaign_events import WAKE, watch_checkpoints, watch_child
     original_queue = json.loads(args.queue.read_text())
-    watch_checkpoints([Path(j["root"]) / "checkpoints" / j["model"] for j in original_queue["jobs"]])
+    if args.train_slots:
+        watch_checkpoints([Path(j["root"]) / "checkpoints" / j["model"] for j in original_queue["jobs"]])
     running = adopt_jobs(args)
     failures = {}
-    record_status(args.queue, "running" if args.train_slots else "training_paused")
+    dispatch_obstacles = {}
+    record_status(args.queue, "running" if args.train_slots else "evaluating")
     try:
         while True:
             queue = json.loads(args.queue.read_text())
@@ -208,7 +207,7 @@ def run(args, lock):
             available.sort(key=lambda job: job[0] == "eval" and
                            not eval_marker(job[1], job[2]).is_file())
             preparation_finished = queue.get("preparation_finished", False) or queue["fully_prepared"]
-            if (args.train_slots and preparation_finished and not running and not choose_job(available, "train")
+            if (preparation_finished and pending and not running and not choose_job(available, "train")
                     and not choose_job(available, "eval")):
                 exhausted = [{"kind": kind, "root": str(root), "model": model, "epoch": epoch,
                               "episode_range": span, "attempts": attempts} for (kind, root, model, epoch, span), attempts in failures.items()
@@ -220,7 +219,13 @@ def run(args, lock):
             for uuid in args.gpu:
                 card = devices[uuid]
                 if not card_is_available(card, running, busy.get(uuid, ())):
+                    reason = tuple(sorted(busy.get(uuid, ())))
+                    if dispatch_obstacles.get(uuid) != reason:
+                        record("gpu_dispatch_blocked", gpu_uuid=uuid, gpu_pids=list(reason),
+                               free_mib=card.free_mib)
+                        dispatch_obstacles[uuid] = reason
                     continue
+                dispatch_obstacles.pop(uuid, None)
                 slots = [("train", i) for i in range(args.train_slots)]
                 slots.extend(("eval", i) for i in range(args.eval_slots))
                 remaining_mib = card.free_mib

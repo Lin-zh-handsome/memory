@@ -53,6 +53,7 @@ def main():
             "preflight":read(EXP/"preflight.json",{}),"calibration":read(EXP/"configs/event_threshold_calibration.json"),
             "completed_training_epochs":int(curves["M5-R3M"][-1]["epoch"]) if curves["M5-R3M"] else 0}
     result["closed_run"]=read(EXP/"runtime/closure_verification.json",{})
+    result["evaluation_resume"]=read(EXP/"runtime/evaluation_resume_20261207/status.json",{})
     result["completed_eval_nodes"]=sum(n["complete"] for n in models["M5-R3M"])
     result["completed_evaluation_episodes"]=sum(n["episodes"] for n in models["M5-R3M"])
     (EXP/"RESULTS.json").write_text(json.dumps(result,indent=2)+"\n")
@@ -79,7 +80,7 @@ def main():
         return f"{n['successes']}/50（{n['successes']*2}%）" if n["complete"] else f"已评{n['episodes']}/50，成功{n['successes']}"
     lines=["# M5-R3M：按按钮预训练初始化实验","",f"更新时间：{result['time']}；状态：{status.get('status')}。","",
            "仅在线ResNet18卷积改为官方R3M初始化并端到端微调；原M5算法、RGB identity＋ImageNet标准化、96→84裁剪、学习率1e-4、50示范、250轮、TBPTT与EMA保持不变。冻结教师目标直接复用，学生教师独立。",
-           "","单卡，训练与可用评测合理并行；北京时间2026-12-07 07:29请求保存并停止，07:30强制结束本实验剩余进程，等待空卡同样到期结束。其他旧队列保持暂停。","",
+           "","当前用户授权：仅评测M5-R3M按按钮Seed0，最多一张空闲GPU、四个评测进程；完成五个原固定50回合节点后释放。本轮无时刻截止。其他旧队列保持暂停。","",
            f"已完成训练：{result['completed_training_epochs']}/250轮。五个完整节点择优；未完成不填正式最佳。","",
            "| 轮数 | 原M5 | M5-R3M | 首次确认次数正确 | 超按 / 少按 |",
            "|---|---|---|---|---|"]
@@ -92,15 +93,23 @@ def main():
             "[计划](task_plan.md) · [发现](findings.md) · [进度](progress.md) · [网页版ChatGPT](https://chatgpt.com/)"]
     closure=result["closed_run"]
     if closure:
-        lines+=["","## 本次截止收尾","",
-            "实际控制器停止："+closure["controller_stopped_at"]+"；截止守护结束："+closure["watchdog_finished_at"]+"。",
-            "已核对本实验注册进程和进程组无存活成员。原M5多种子、M6和M7仍暂停；本次未恢复任何训练或评测。",
-            f"训练250/250轮、107500次更新。正式评测已完成{result['completed_evaluation_episodes']}/250回合、{result['completed_eval_nodes']}/5完整节点，尚无M5-R3M正式最佳成绩。",
-            "第100轮seed100000成功1回合，同检查点同初态原M5失败；其余已评7回合均失败。仅为逐回合事实，不能据此判定预训练收益。",
-            "训练日志的DDPM损失从第1轮0.431872降至第250轮0.000318760，视觉辅助损失从1.006497降至0.00110677。",
-            "调度记录显示检查点50/100/150/200已分别于01:43/02:54/03:57/04:39生成，评测实际直到05:28才开始。已记录启动延迟；当前记录不能区分资源阻塞和通知/派发原因。恢复前需先核查调度，禁止为排查自动续跑。",
-            "五个EMA检查点及latest.pt断点保存在服务器。未完评测仍按原固定50初态从已完成回合后继续，须用户另行授权。",
-            "本次收尾任务延迟至10时触发；服务器实际停止时刻仍早于07:30。"]
+        lines+=["","## 上一轮07:30截止记录（历史）","",
+            "上一轮控制器停止："+closure["controller_stopped_at"]+"；守护结束："+closure["watchdog_finished_at"]+"。",
+            "该轮完成250轮训练，截止时仅评8回合，成功1回合；此记录作为历史保留。",
+            "旧训练中评测启动延迟已记录。当前使用独立纯评测队列，全部检查点已存在，调度不再依赖训练或新权重通知。"]
+    resume=result["evaluation_resume"]
+    if resume:
+        lines+=["","## 本轮继续评测","",
+            "状态："+resume.get("status","unknown")+"；用户已明确恢复仅评测，原07:30时刻不用于本轮。",
+            f"已评{result['completed_evaluation_episodes']}/250回合，完整节点{result['completed_eval_nodes']}/5。保留原8回合，训练权重不变。",
+            "每个节点仍是同一50初态，按0–26、26–50两个原分片，每批2回合；单卡最多4个评测进程，按检查点顺序填满可用评测槽。",
+            "仅在所有五节点完整后给正式最佳；完成或用户停止时结束本轮GPU进程，其他实验仍暂停。"]
+    if result["complete"]:
+        epoch=best["M5-R3M"]
+        node=next(n for n in models["M5-R3M"] if n["epoch"]==epoch)
+        lines+=["","## 五节点正式结果","",
+                f"M5-R3M最佳第{epoch}轮：{node['successes']}/50（{node['successes']*2}%）；五节点全部完成，同分选较早。",
+                "原M5最佳第200轮2/50（4%）。逐回合配对及首次确认计数见paired_results.csv、per_episode_results.jsonl。"]
     (EXP/"REPORT.md").write_text("\n".join(lines)+"\n")
     if curves["M5-R3M"]:
         import matplotlib

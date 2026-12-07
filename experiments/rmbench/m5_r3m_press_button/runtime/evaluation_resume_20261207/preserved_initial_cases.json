@@ -1,0 +1,50 @@
+[
+  {
+    "epoch": 50,
+    "episode_id": 0,
+    "seed": 100000,
+    "success": false
+  },
+  {
+    "epoch": 50,
+    "episode_id": 1,
+    "seed": 100001,
+    "success": false
+  },
+  {
+    "epoch": 100,
+    "episode_id": 0,
+    "seed": 100000,
+    "success": true
+  },
+  {
+    "epoch": 100,
+    "episode_id": 1,
+    "seed": 100001,
+    "success": false
+  },
+  {
+    "epoch": 150,
+    "episode_id": 0,
+    "seed": 100000,
+    "success": false
+  },
+  {
+    "epoch": 150,
+    "episode_id": 1,
+    "seed": 100001,
+    "success": false
+  },
+  {
+    "epoch": 200,
+    "episode_id": 0,
+    "seed": 100000,
+    "success": false
+  },
+  {
+    "epoch": 200,
+    "episode_id": 1,
+    "seed": 100001,
+    "success": false
+  }
+]

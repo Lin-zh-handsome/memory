@@ -1,7 +1,11 @@
 {
   "pushed": true,
-  "commit": "bb3b84401904991b6c300a8b8a918ea7c5806c41",
+  "commit": "97bc02d4316020566b5b3c7ecbb1881edb4831e2",
   "branch": "codex/latest",
-  "method": "connected GitHub tree/commit/ref tools",
+  "phase": "deadline_closure",
+  "training_complete": true,
+  "experiment_complete": false,
+  "evaluated_episodes": 8,
+  "complete_eval_nodes": 0,
   "report_url": "https://github.com/Lin-zh-handsome/memory/blob/codex/latest/experiments/rmbench/m5_r3m_press_button/REPORT.md"
 }

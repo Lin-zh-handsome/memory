@@ -1,0 +1,7 @@
+{
+  "automation_id": "356f305e-9f83-4227-8f28-e3fe03bd42a9",
+  "status": "ACTIVE",
+  "routine_interval_seconds": 3600,
+  "completion_condition": "all five complete 50-episode checkpoints; release GPU and publish",
+  "scope": "evaluation_only; one GPU; four workers; no clock deadline"
+}

@@ -1,9 +1,15 @@
 {
-  "time": "2026-12-07T10:29:42.911823+08:00",
+  "time": "2026-12-07T10:49:11.381568+08:00",
   "status": {
-    "time": "2026-12-07T07:29:50.354515+08:00",
-    "status": "deadline_stopped",
-    "deadline": "2026-12-07T07:30:00+08:00"
+    "time": "2026-12-07T10:49:10.733044+08:00",
+    "status": "evaluation_waiting_for_idle_gpu",
+    "phase": "evaluation_resume_20261207",
+    "max_gpus": 1,
+    "workers": 4,
+    "deadline": null,
+    "stop_condition": "all five original 50-episode checkpoints complete",
+    "completed_episodes": 8,
+    "remaining_episodes": 242
   },
   "complete": false,
   "protocol": "250 epochs; five checkpoints x original 50 resets; best only after all five complete",
@@ -340,6 +346,17 @@
     "resume_checkpoint_exists": true,
     "stop_snapshot_remaining_pid_note": "Original remaining coordinator PID was exiting; no active matching process or session remains now",
     "resumed_during_closure": false
+  },
+  "evaluation_resume": {
+    "time": "2026-12-07T10:49:10.733044+08:00",
+    "status": "evaluation_waiting_for_idle_gpu",
+    "phase": "evaluation_resume_20261207",
+    "max_gpus": 1,
+    "workers": 4,
+    "deadline": null,
+    "stop_condition": "all five original 50-episode checkpoints complete",
+    "completed_episodes": 8,
+    "remaining_episodes": 242
   },
   "completed_eval_nodes": 0,
   "completed_evaluation_episodes": 8

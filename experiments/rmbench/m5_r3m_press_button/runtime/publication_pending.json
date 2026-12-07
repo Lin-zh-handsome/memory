@@ -1,9 +1,5 @@
 {
-  "status": "closure_ready_to_publish",
-  "experiment_complete": false,
-  "training_complete": true,
-  "complete_eval_nodes": 0,
-  "completed_episodes": 8,
-  "all_processes_stopped": true,
+  "status": "published",
+  "commit": "97bc02d4316020566b5b3c7ecbb1881edb4831e2",
   "resumed": false
 }

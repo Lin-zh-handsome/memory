@@ -2,5 +2,6 @@
   "automation_id": "ce20425a-a4f7-4b8b-94ec-2755e99cd0de",
   "at": "2026-12-07T07:35:00+08:00",
   "scope": "verify server deadline stop, collect existing results and publish; never resume",
-  "status": "ACTIVE"
+  "status": "DELETED",
+  "note": "Prior deadline closure completed; this task does not apply to evaluation resumption"
 }

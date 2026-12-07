@@ -16,6 +16,8 @@ def payload():
     files+=[p for p in EXP.glob("*") if p.is_file() and p.suffix in [".md",".json",".csv"]]
     files+=sorted((EXP/"configs").glob("*.json"))
     files+=sorted((EXP/"runtime").glob("*.json"))
+    files+=sorted((EXP/"runtime/evaluation_resume_20261207").glob("**/*.json"))
+    files+=[p for p in (EXP/"runtime/evaluation_resume_20261207").glob("**/*.log") if p.is_file()]
     files+=sorted((EXP/"logs").glob("*.csv"))
     files+=sorted((EXP/"logs").glob("*complete.json"))
     files+=sorted((EXP/"logs").glob("training_summary.jsonl"))

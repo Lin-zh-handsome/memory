@@ -1,0 +1,15 @@
+{
+  "time": "2026-12-07T10:45:01.503966+08:00",
+  "model": "M5-R3M",
+  "task": "press_button",
+  "seed": 0,
+  "mode": "evaluation_only",
+  "max_gpus": 1,
+  "workers": 4,
+  "batch_size": 2,
+  "deadline": null,
+  "stop_condition": "all five checkpoints each complete 50 original fixed episodes",
+  "initial_completed_episodes": 8,
+  "remaining_episodes": 242,
+  "other_campaigns": "paused"
+}
