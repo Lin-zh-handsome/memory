@@ -1,0 +1,9 @@
+epoch,seed,m5_success,r3m_success,m5_first_confirm_correct,r3m_first_confirm_correct,m5_over_press,r3m_over_press,m5_under_press,r3m_under_press
+50,100000,False,False,False,False,False,True,True,True
+50,100001,False,False,False,False,True,True,True,True
+100,100000,False,True,False,True,False,False,True,False
+100,100001,False,False,False,False,True,True,True,True
+150,100000,False,False,False,False,True,True,False,False
+150,100001,False,False,False,False,True,True,True,True
+200,100000,False,False,False,False,True,True,False,False
+200,100001,False,False,False,False,True,True,True,True

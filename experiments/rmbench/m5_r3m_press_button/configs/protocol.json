@@ -125,5 +125,9 @@
   "reference_m5_thresholds": {
     "visual": 0.9988565444946289,
     "history": 0.9984143733978271
+  },
+  "event_thresholds": {
+    "visual": 0.9999979138374329,
+    "history": 0.9999755859375
   }
 }

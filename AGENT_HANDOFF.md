@@ -1,10 +1,22 @@
 # 最新交接 · codex/latest
 
-## 当前新增：M5-R3M（2026-12-07）
+## 当前新增：M5-R3M（2026-12-07截止收尾）
 
-仅按按钮Seed0，R3M视觉初始化并端到端微调。检查通过，00:09服务器后台开始等待空闲卡；仅1张GPU，同卡最多1训练＋3评测，无工作时不填充无关进程。北京时间12月7日07:29请求保存、07:30前全部结束，等待空卡同样截止。原M5多种子及M6/M7保持暂停。
+**已按截止停止，所有实验保持暂停；禁止自动续跑。** 本轮按按钮Seed0于01:10开始，05:28完成250轮/107500次更新；仅使用GPU1一张卡。控制器07:29:50停止、独立守护07:29:52结束，当前无本实验存活进程或进程组。
 
-[报告](experiments/rmbench/m5_r3m_press_button/REPORT.md) · [计划](experiments/rmbench/m5_r3m_press_button/task_plan.md) · [独立代码](implementation/variants/m5_r3m) · [网页版ChatGPT](https://chatgpt.com/)
+| 检查点 | 已评 / 50 | 成功回合 |
+|---|---|---|
+| 50 | 2 / 50 | 0 |
+| 100 | 2 / 50 | 1 |
+| 150 | 2 / 50 | 0 |
+| 200 | 2 / 50 | 0 |
+| 250 | 0 / 50 | 0 |
+
+累计8/250回合，0/5完整节点；没有M5-R3M正式最佳成功率。第100轮seed100000成功、配对原M5失败，仅为单回合观察。模型只改变R3M视觉初始化，原方法训练数据阈值重标定已记录，全部其他模块及五节点协议保持不变。
+
+五个EMA检查点和latest.pt保留在服务器experiments/rmbench/m5_r3m_press_button/checkpoints/M5。若用户以后授权，只补未完成评测；不得自动重新训练或追加任务/种子。评测记录05:28才开始，早期节点已产生，恢复前先核查调度延迟原因。M5多种子、M6/M7继续暂停。
+
+[报告](experiments/rmbench/m5_r3m_press_button/REPORT.md) · [结果](experiments/rmbench/m5_r3m_press_button/RESULTS.json) · [计划](experiments/rmbench/m5_r3m_press_button/task_plan.md) · [独立代码](implementation/variants/m5_r3m) · [网页版ChatGPT](https://chatgpt.com/)
 
 以下为12月4日旧队列交接快照。
 

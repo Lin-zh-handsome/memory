@@ -1,0 +1,20 @@
+{"time": "2026-12-07T01:10:02.878463+08:00", "event": "started", "job": "M5_train", "pid": 959446, "gpu_index": 1, "log": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_r3m_press_button/logs/M5_train.log"}
+{"time": "2026-12-07T05:28:27.630310+08:00", "event": "started", "job": "M5_eval_050_00_26", "pid": 1288194, "gpu_index": 1, "log": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_r3m_press_button/logs/M5_eval_050_00_26.log"}
+{"time": "2026-12-07T05:28:27.636758+08:00", "event": "started", "job": "M5_eval_100_00_26", "pid": 1288197, "gpu_index": 1, "log": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_r3m_press_button/logs/M5_eval_100_00_26.log"}
+{"time": "2026-12-07T05:28:27.642584+08:00", "event": "started", "job": "M5_eval_150_00_26", "pid": 1288200, "gpu_index": 1, "log": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_r3m_press_button/logs/M5_eval_150_00_26.log"}
+{"time": "2026-12-07T05:28:35.437215+08:00", "event": "job_exit", "kind": "train", "experiment": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_r3m_press_button", "model": "M5", "epoch": 0, "episode_range": null, "code": 0, "complete": true, "attempts": 0}
+{"time": "2026-12-07T05:28:35.447222+08:00", "event": "started", "job": "M5_eval_200_00_26", "pid": 1288790, "gpu_index": 1, "log": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_r3m_press_button/logs/M5_eval_200_00_26.log"}
+Traceback (most recent call last):
+  File "/home/linzhenghong/project/rmbench_m0_m3/source/latest/implementation/variants/m5_r3m/run_ablation.py", line 286, in <module>
+    main()
+  File "/home/linzhenghong/project/rmbench_m0_m3/source/latest/implementation/variants/m5_r3m/run_ablation.py", line 282, in main
+    run(args, lock)
+  File "/home/linzhenghong/project/rmbench_m0_m3/source/latest/implementation/variants/m5_r3m/run_ablation.py", line 248, in run
+    WAKE.wait(timeout=3600)
+  File "/home/linzhenghong/miniconda3/envs/coffee-dp/lib/python3.10/threading.py", line 607, in wait
+    signaled = self._cond.wait(timeout)
+  File "/home/linzhenghong/miniconda3/envs/coffee-dp/lib/python3.10/threading.py", line 324, in wait
+    gotit = waiter.acquire(True, timeout)
+  File "/home/linzhenghong/project/rmbench_m0_m3/source/latest/implementation/variants/m5_r3m/run_ablation.py", line 277, in terminate
+    raise KeyboardInterrupt
+KeyboardInterrupt

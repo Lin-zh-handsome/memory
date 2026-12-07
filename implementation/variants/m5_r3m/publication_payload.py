@@ -18,6 +18,10 @@ def payload():
     files+=sorted((EXP/"runtime").glob("*.json"))
     files+=sorted((EXP/"logs").glob("*.csv"))
     files+=sorted((EXP/"logs").glob("*complete.json"))
+    files+=sorted((EXP/"logs").glob("training_summary.jsonl"))
+    files+=[p for p in [EXP/"logs/campaign.log",EXP/"runtime/supervisor.log"] if p.exists()]
+    files+=sorted((EXP/"evaluation").glob("M5/epoch_*/shards/*/summary.json"))
+    files+=sorted((EXP/"evaluation").glob("M5/epoch_*/shards/*/evaluation_protocol.json"))
     files+=sorted((EXP/"evaluation").glob("M5/epoch_*/summary.json"))
     files+=sorted((EXP/"evaluation").glob("M5/epoch_*/evaluation_protocol.json"))
     elements=[]

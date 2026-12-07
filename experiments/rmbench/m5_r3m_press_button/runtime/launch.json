@@ -1,0 +1,17 @@
+{
+  "gpu_index": 1,
+  "gpu_uuid": "GPU-fbb77757-29c8-2e42-5ce7-daccc1d85b0a",
+  "render_pci": "00000000:2A:00.0",
+  "max_gpus": 1,
+  "max_processes": 4,
+  "model": "M5-R3M",
+  "task": "press_button",
+  "seed": 0,
+  "deadline": {
+    "timezone": "Asia/Shanghai",
+    "stop_at": "2026-12-07T07:30:00+08:00",
+    "save_and_stop_at": "2026-12-07T07:29:00+08:00",
+    "max_gpus": 1,
+    "routine_check_seconds": 3600
+  }
+}

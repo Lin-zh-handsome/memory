@@ -1,0 +1,26 @@
+{
+  "verified_at": "2026-12-07T10:28:49.034924+08:00",
+  "status": "deadline_stopped",
+  "controller_stopped_at": "2026-12-07T07:29:50.353530+08:00",
+  "watchdog_finished_at": "2026-12-07T07:29:52.103846+08:00",
+  "deadline": "2026-12-07T07:30:00+08:00",
+  "registered_live_processes": [],
+  "live_process_group_members": [],
+  "deadline_met": true,
+  "hard_killed_registered_jobs": [],
+  "training_complete": {
+    "epoch": 250,
+    "updates": 107500
+  },
+  "saved_checkpoints": [
+    "epoch_050.pt",
+    "epoch_100.pt",
+    "epoch_150.pt",
+    "epoch_200.pt",
+    "epoch_250.pt",
+    "latest.pt"
+  ],
+  "resume_checkpoint_exists": true,
+  "stop_snapshot_remaining_pid_note": "Original remaining coordinator PID was exiting; no active matching process or session remains now",
+  "resumed_during_closure": false
+}

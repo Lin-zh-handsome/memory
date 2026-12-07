@@ -1,1 +1,37 @@
-[]
+[
+  {
+    "pid": 959091,
+    "start_token": "677008345",
+    "kind": "calibrate.py"
+  },
+  {
+    "pid": 959360,
+    "start_token": "677009349",
+    "kind": "run_ablation.py"
+  },
+  {
+    "pid": 959446,
+    "start_token": "677009400",
+    "kind": "M5_train"
+  },
+  {
+    "pid": 1288194,
+    "start_token": "678559875",
+    "kind": "M5_eval_050_00_26"
+  },
+  {
+    "pid": 1288197,
+    "start_token": "678559875",
+    "kind": "M5_eval_100_00_26"
+  },
+  {
+    "pid": 1288200,
+    "start_token": "678559876",
+    "kind": "M5_eval_150_00_26"
+  },
+  {
+    "pid": 1288790,
+    "start_token": "678560656",
+    "kind": "M5_eval_200_00_26"
+  }
+]

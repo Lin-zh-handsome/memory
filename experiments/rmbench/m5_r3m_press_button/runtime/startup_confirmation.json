@@ -1,0 +1,10 @@
+{
+  "epoch": 1,
+  "step": 1,
+  "total_loss": 1.1561684608459473,
+  "ddpm_loss": 1.1561684608459473,
+  "goal_loss": 1.0091582536697388,
+  "effective_goal_weight": 0.0,
+  "valid_goal_samples": 38,
+  "lr": 2.0000000000000002e-07
+}

@@ -1,10 +1,9 @@
 {
-  "time": "2026-12-07T00:09:51.451748+08:00",
+  "time": "2026-12-07T10:29:42.911823+08:00",
   "status": {
-    "time": "2026-12-07T00:09:50.836938+08:00",
-    "status": "waiting_for_idle_gpu",
-    "deadline": "2026-12-07T07:30:00+08:00",
-    "gpu_count": 0
+    "time": "2026-12-07T07:29:50.354515+08:00",
+    "status": "deadline_stopped",
+    "deadline": "2026-12-07T07:30:00+08:00"
   },
   "complete": false,
   "protocol": "250 epochs; five checkpoints x original 50 resets; best only after all five complete",
@@ -68,43 +67,43 @@
     "M5-R3M": [
       {
         "epoch": 50,
-        "episodes": 0,
+        "episodes": 2,
         "successes": 0,
         "complete": false,
-        "first_confirm_observed": 0,
+        "first_confirm_observed": 2,
         "first_confirm_correct": 0,
-        "over_press": 0,
-        "under_press": 0
+        "over_press": 2,
+        "under_press": 2
       },
       {
         "epoch": 100,
-        "episodes": 0,
-        "successes": 0,
+        "episodes": 2,
+        "successes": 1,
         "complete": false,
-        "first_confirm_observed": 0,
-        "first_confirm_correct": 0,
-        "over_press": 0,
-        "under_press": 0
+        "first_confirm_observed": 2,
+        "first_confirm_correct": 1,
+        "over_press": 1,
+        "under_press": 1
       },
       {
         "epoch": 150,
-        "episodes": 0,
+        "episodes": 2,
         "successes": 0,
         "complete": false,
-        "first_confirm_observed": 0,
+        "first_confirm_observed": 2,
         "first_confirm_correct": 0,
-        "over_press": 0,
-        "under_press": 0
+        "over_press": 2,
+        "under_press": 1
       },
       {
         "epoch": 200,
-        "episodes": 0,
+        "episodes": 2,
         "successes": 0,
         "complete": false,
-        "first_confirm_observed": 0,
+        "first_confirm_observed": 2,
         "first_confirm_correct": 0,
-        "over_press": 0,
-        "under_press": 0
+        "over_press": 2,
+        "under_press": 1
       },
       {
         "epoch": 250,
@@ -276,6 +275,72 @@
     ],
     "pass": true
   },
-  "calibration": null,
-  "completed_training_epochs": 0
+  "calibration": {
+    "method": "Separate cosine quantiles on adjacent real observations; no evaluation data",
+    "model": "Seeded M3 with R3M visual initialization in evaluation mode before optimizer updates",
+    "visual_weights": "r3m",
+    "reference_m5_thresholds": {
+      "visual": 0.9988565444946289,
+      "history": 0.9984143733978271
+    },
+    "seed": 0,
+    "episode_ids": [
+      0,
+      7,
+      14,
+      21,
+      28,
+      35,
+      42,
+      49
+    ],
+    "quantile": 0.2,
+    "distributions": {
+      "visual": {
+        "count": 4063,
+        "minimum": 0.9999212026596069,
+        "median": 0.9999999403953552,
+        "maximum": 1.000000238418579
+      },
+      "history": {
+        "count": 4063,
+        "minimum": 0.9635584354400635,
+        "median": 0.9999989867210388,
+        "maximum": 1.0000001192092896
+      }
+    },
+    "event_thresholds": {
+      "visual": 0.9999979138374329,
+      "history": 0.9999755859375
+    }
+  },
+  "completed_training_epochs": 250,
+  "closed_run": {
+    "verified_at": "2026-12-07T10:28:49.034924+08:00",
+    "status": "deadline_stopped",
+    "controller_stopped_at": "2026-12-07T07:29:50.353530+08:00",
+    "watchdog_finished_at": "2026-12-07T07:29:52.103846+08:00",
+    "deadline": "2026-12-07T07:30:00+08:00",
+    "registered_live_processes": [],
+    "live_process_group_members": [],
+    "deadline_met": true,
+    "hard_killed_registered_jobs": [],
+    "training_complete": {
+      "epoch": 250,
+      "updates": 107500
+    },
+    "saved_checkpoints": [
+      "epoch_050.pt",
+      "epoch_100.pt",
+      "epoch_150.pt",
+      "epoch_200.pt",
+      "epoch_250.pt",
+      "latest.pt"
+    ],
+    "resume_checkpoint_exists": true,
+    "stop_snapshot_remaining_pid_note": "Original remaining coordinator PID was exiting; no active matching process or session remains now",
+    "resumed_during_closure": false
+  },
+  "completed_eval_nodes": 0,
+  "completed_evaluation_episodes": 8
 }
