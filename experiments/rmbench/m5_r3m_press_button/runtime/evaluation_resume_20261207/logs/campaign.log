@@ -1,0 +1,4 @@
+{"time": "2026-12-07T11:49:13.582040+08:00", "event": "started", "job": "M5_eval_050_00_26", "pid": 1835237, "gpu_index": 1, "log": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_r3m_press_button/logs/M5_eval_050_00_26.log"}
+{"time": "2026-12-07T11:49:13.587026+08:00", "event": "started", "job": "M5_eval_050_26_50", "pid": 1835240, "gpu_index": 1, "log": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_r3m_press_button/logs/M5_eval_050_26_50.log"}
+{"time": "2026-12-07T11:49:13.589380+08:00", "event": "started", "job": "M5_eval_100_00_26", "pid": 1835243, "gpu_index": 1, "log": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_r3m_press_button/logs/M5_eval_100_00_26.log"}
+{"time": "2026-12-07T11:49:13.593635+08:00", "event": "started", "job": "M5_eval_100_26_50", "pid": 1835246, "gpu_index": 1, "log": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_r3m_press_button/logs/M5_eval_100_26_50.log"}

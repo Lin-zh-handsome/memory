@@ -1,0 +1,46 @@
+{
+  "checked_at": "2026-12-07T11:53:51.284514+08:00",
+  "startup_notified": true,
+  "status": "evaluation_running",
+  "gpu_index": 1,
+  "complete_nodes": [],
+  "completed_episodes": 8,
+  "live_workers": [
+    {
+      "pid": 1835237,
+      "job": "M5_eval_050_00_26",
+      "latest_logged_step": [
+        "72",
+        "1500"
+      ],
+      "log_modified": "2026-12-07T11:53:41.459134+08:00"
+    },
+    {
+      "pid": 1835240,
+      "job": "M5_eval_050_26_50",
+      "latest_logged_step": [
+        "74",
+        "1500"
+      ],
+      "log_modified": "2026-12-07T11:53:51.033947+08:00"
+    },
+    {
+      "pid": 1835243,
+      "job": "M5_eval_100_00_26",
+      "latest_logged_step": [
+        "96",
+        "1500"
+      ],
+      "log_modified": "2026-12-07T11:53:40.675149+08:00"
+    },
+    {
+      "pid": 1835246,
+      "job": "M5_eval_100_26_50",
+      "latest_logged_step": [
+        "80",
+        "1500"
+      ],
+      "log_modified": "2026-12-07T11:53:49.937969+08:00"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "commit": "af92713afeae0dbc87b4d75196490b90a31871d7",
+  "branch": "codex/latest",
+  "pushed": true,
+  "phase": "evaluation_resume_20261207",
+  "mode": "evaluation_only",
+  "max_gpus": 1,
+  "workers": 4,
+  "deadline": null
+}

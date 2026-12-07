@@ -1,11 +1,33 @@
 {
-  "time": "2026-12-07T10:49:10.733044+08:00",
-  "status": "evaluation_waiting_for_idle_gpu",
+  "time": "2026-12-07T11:50:03.114027+08:00",
+  "status": "evaluation_running",
   "phase": "evaluation_resume_20261207",
   "max_gpus": 1,
   "workers": 4,
   "deadline": null,
   "stop_condition": "all five original 50-episode checkpoints complete",
-  "completed_episodes": 8,
-  "remaining_episodes": 242
+  "startup_confirmed_workers": 4,
+  "gpu_index": 1,
+  "gpu_uuid": "GPU-fbb77757-29c8-2e42-5ce7-daccc1d85b0a",
+  "render_pci": "00000000:2A:00.0",
+  "evaluation_workers": 4,
+  "training_workers": 0,
+  "batch_size": 2,
+  "command": [
+    "/home/linzhenghong/miniconda3/envs/coffee-dp/bin/python",
+    "-u",
+    "/home/linzhenghong/project/rmbench_m0_m3/source/latest/implementation/variants/m5_r3m/run_ablation.py",
+    "--queue",
+    "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_r3m_press_button/runtime/evaluation_resume_20261207/queue.json",
+    "--rmbench",
+    "/home/linzhenghong/project/rmbench_m0_m3/source/RMBench",
+    "--gpu",
+    "GPU-fbb77757-29c8-2e42-5ce7-daccc1d85b0a",
+    "--train-slots",
+    "0",
+    "--eval-slots",
+    "4",
+    "--split-evaluations"
+  ],
+  "initial_completed_episodes": 8
 }
