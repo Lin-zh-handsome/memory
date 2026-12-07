@@ -1,0 +1,426 @@
+{
+  "time": "2026-12-07T20:55:14.143615+08:00",
+  "source": "server actual episode records; historical reports remain dated snapshots",
+  "m5_seed0_nine_tasks": [
+    {
+      "task": "put_back_block",
+      "rgb_normalization": "range",
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/put_back_block/seed0",
+      "completed_epoch": 250,
+      "checkpoints": [
+        {
+          "epoch": 50,
+          "episodes": 50,
+          "successes": 50,
+          "complete": true
+        },
+        {
+          "epoch": 100,
+          "episodes": 50,
+          "successes": 50,
+          "complete": true
+        },
+        {
+          "epoch": 150,
+          "episodes": 50,
+          "successes": 50,
+          "complete": true
+        },
+        {
+          "epoch": 200,
+          "episodes": 50,
+          "successes": 50,
+          "complete": true
+        },
+        {
+          "epoch": 250,
+          "episodes": 50,
+          "successes": 50,
+          "complete": true
+        }
+      ]
+    },
+    {
+      "task": "swap_blocks",
+      "rgb_normalization": "identity",
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_blocks/seed0",
+      "completed_epoch": 250,
+      "checkpoints": [
+        {
+          "epoch": 50,
+          "episodes": 50,
+          "successes": 48,
+          "complete": true
+        },
+        {
+          "epoch": 100,
+          "episodes": 50,
+          "successes": 48,
+          "complete": true
+        },
+        {
+          "epoch": 150,
+          "episodes": 50,
+          "successes": 50,
+          "complete": true
+        },
+        {
+          "epoch": 200,
+          "episodes": 50,
+          "successes": 50,
+          "complete": true
+        },
+        {
+          "epoch": 250,
+          "episodes": 50,
+          "successes": 50,
+          "complete": true
+        }
+      ]
+    },
+    {
+      "task": "battery_try",
+      "rgb_normalization": "identity",
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/battery_try/seed0",
+      "completed_epoch": 250,
+      "checkpoints": [
+        {
+          "epoch": 50,
+          "episodes": 50,
+          "successes": 17,
+          "complete": true
+        },
+        {
+          "epoch": 100,
+          "episodes": 50,
+          "successes": 42,
+          "complete": true
+        },
+        {
+          "epoch": 150,
+          "episodes": 50,
+          "successes": 46,
+          "complete": true
+        },
+        {
+          "epoch": 200,
+          "episodes": 50,
+          "successes": 47,
+          "complete": true
+        },
+        {
+          "epoch": 250,
+          "episodes": 50,
+          "successes": 47,
+          "complete": true
+        }
+      ]
+    },
+    {
+      "task": "cover_blocks",
+      "rgb_normalization": "range",
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_goal_spatial_r3m",
+      "completed_epoch": 250,
+      "checkpoints": [
+        {
+          "epoch": 50,
+          "episodes": 50,
+          "successes": 7,
+          "complete": true
+        },
+        {
+          "epoch": 100,
+          "episodes": 50,
+          "successes": 10,
+          "complete": true
+        },
+        {
+          "epoch": 150,
+          "episodes": 50,
+          "successes": 40,
+          "complete": true
+        },
+        {
+          "epoch": 200,
+          "episodes": 50,
+          "successes": 38,
+          "complete": true
+        },
+        {
+          "epoch": 250,
+          "episodes": 50,
+          "successes": 39,
+          "complete": true
+        }
+      ]
+    },
+    {
+      "task": "observe_and_pickup",
+      "rgb_normalization": "range",
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/observe_and_pickup/seed0",
+      "completed_epoch": 250,
+      "checkpoints": [
+        {
+          "epoch": 50,
+          "episodes": 50,
+          "successes": 1,
+          "complete": true
+        },
+        {
+          "epoch": 100,
+          "episodes": 50,
+          "successes": 0,
+          "complete": true
+        },
+        {
+          "epoch": 150,
+          "episodes": 50,
+          "successes": 0,
+          "complete": true
+        },
+        {
+          "epoch": 200,
+          "episodes": 50,
+          "successes": 0,
+          "complete": true
+        },
+        {
+          "epoch": 250,
+          "episodes": 50,
+          "successes": 3,
+          "complete": true
+        }
+      ]
+    },
+    {
+      "task": "rearrange_blocks",
+      "rgb_normalization": "identity",
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/rearrange_blocks/seed0",
+      "completed_epoch": 250,
+      "checkpoints": [
+        {
+          "epoch": 50,
+          "episodes": 50,
+          "successes": 16,
+          "complete": true
+        },
+        {
+          "epoch": 100,
+          "episodes": 50,
+          "successes": 28,
+          "complete": true
+        },
+        {
+          "epoch": 150,
+          "episodes": 50,
+          "successes": 50,
+          "complete": true
+        },
+        {
+          "epoch": 200,
+          "episodes": 50,
+          "successes": 50,
+          "complete": true
+        },
+        {
+          "epoch": 250,
+          "episodes": 50,
+          "successes": 50,
+          "complete": true
+        }
+      ]
+    },
+    {
+      "task": "swap_T",
+      "rgb_normalization": "identity",
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/swap_T/seed0",
+      "completed_epoch": 250,
+      "checkpoints": [
+        {
+          "epoch": 50,
+          "episodes": 50,
+          "successes": 2,
+          "complete": true
+        },
+        {
+          "epoch": 100,
+          "episodes": 50,
+          "successes": 11,
+          "complete": true
+        },
+        {
+          "epoch": 150,
+          "episodes": 50,
+          "successes": 23,
+          "complete": true
+        },
+        {
+          "epoch": 200,
+          "episodes": 50,
+          "successes": 38,
+          "complete": true
+        },
+        {
+          "epoch": 250,
+          "episodes": 50,
+          "successes": 45,
+          "complete": true
+        }
+      ]
+    },
+    {
+      "task": "blocks_ranking_try",
+      "rgb_normalization": "identity",
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/blocks_ranking_try/seed0",
+      "completed_epoch": 110,
+      "checkpoints": [
+        {
+          "epoch": 50,
+          "episodes": 50,
+          "successes": 43,
+          "complete": true
+        },
+        {
+          "epoch": 100,
+          "episodes": 40,
+          "successes": 40,
+          "complete": false
+        },
+        {
+          "epoch": 150,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false
+        },
+        {
+          "epoch": 200,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false
+        },
+        {
+          "epoch": 250,
+          "episodes": 0,
+          "successes": 0,
+          "complete": false
+        }
+      ]
+    },
+    {
+      "task": "press_button",
+      "rgb_normalization": "identity",
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_seed0_rgb_corrected/press_button/seed0",
+      "completed_epoch": 250,
+      "checkpoints": [
+        {
+          "epoch": 50,
+          "episodes": 50,
+          "successes": 0,
+          "complete": true
+        },
+        {
+          "epoch": 100,
+          "episodes": 50,
+          "successes": 1,
+          "complete": true
+        },
+        {
+          "epoch": 150,
+          "episodes": 50,
+          "successes": 1,
+          "complete": true
+        },
+        {
+          "epoch": 200,
+          "episodes": 50,
+          "successes": 2,
+          "complete": true
+        },
+        {
+          "epoch": 250,
+          "episodes": 50,
+          "successes": 1,
+          "complete": true
+        }
+      ]
+    }
+  ],
+  "m5_r3m": [
+    {
+      "epoch": 50,
+      "episodes": 26,
+      "successes": 0,
+      "complete": false,
+      "first_confirm_observed": 26,
+      "first_confirm_correct": 0,
+      "over_press": 23,
+      "under_press": 18
+    },
+    {
+      "epoch": 100,
+      "episodes": 30,
+      "successes": 1,
+      "complete": false,
+      "first_confirm_observed": 30,
+      "first_confirm_correct": 1,
+      "over_press": 23,
+      "under_press": 23
+    },
+    {
+      "epoch": 150,
+      "episodes": 2,
+      "successes": 0,
+      "complete": false,
+      "first_confirm_observed": 2,
+      "first_confirm_correct": 0,
+      "over_press": 2,
+      "under_press": 1
+    },
+    {
+      "epoch": 200,
+      "episodes": 2,
+      "successes": 0,
+      "complete": false,
+      "first_confirm_observed": 2,
+      "first_confirm_correct": 0,
+      "over_press": 2,
+      "under_press": 1
+    },
+    {
+      "epoch": 250,
+      "episodes": 0,
+      "successes": 0,
+      "complete": false,
+      "first_confirm_observed": 0,
+      "first_confirm_correct": 0,
+      "over_press": 0,
+      "under_press": 0
+    }
+  ],
+  "exposure_diagnostic": {
+    "expected": 50,
+    "paired": 12,
+    "complete": false,
+    "first_correct": {
+      "1": 1,
+      "44": 0,
+      "delta_pp": -8.33,
+      "improved": 0,
+      "worsened": 1
+    },
+    "success": {
+      "1": 0,
+      "44": 0,
+      "delta_pp": 0.0,
+      "improved": 0,
+      "worsened": 0
+    },
+    "early_move": {
+      "1": 0,
+      "44": 0,
+      "delta_pp": 0.0,
+      "improved": 0,
+      "worsened": 0
+    }
+  }
+}

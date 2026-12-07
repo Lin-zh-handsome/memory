@@ -1,7 +1,12 @@
 {
   "automation_id": "356f305e-9f83-4227-8f28-e3fe03bd42a9",
-  "status": "ACTIVE",
+  "status": "DELETED",
   "routine_interval_seconds": 3600,
   "completion_condition": "all five complete 50-episode checkpoints; release GPU and publish",
-  "scope": "evaluation_only; one GPU; four workers; no clock deadline"
+  "scope": "evaluation_only; one GPU; four workers; no clock deadline",
+  "minimum_recheck_seconds": 3000,
+  "duplicate_trigger_policy": "Skip routine repeated triggers inside 50 minutes; bypass for finish/error/user stop signals",
+  "deleted_by_user_at": "2026-12-07T19:39:33.661492+08:00",
+  "evaluation_processes_stopped": false,
+  "note": "User cancelled scheduled monitoring; server evaluation continues until complete"
 }

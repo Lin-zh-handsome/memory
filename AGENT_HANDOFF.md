@@ -1,5 +1,11 @@
 # 最新交接 · codex/latest
 
+## 第三章完整研究背景与实验交接（2026-12-07）
+
+优先阅读[完整研究交接](experiments/rmbench/chapter3_handoff_20261207/CHAPTER3_RESEARCH_HANDOFF.md)和[原始记录快照](experiments/rmbench/chapter3_handoff_20261207/evidence_snapshot.json)。本次按逐回合核对：M5种子0完整8/9任务、41/45节点，电池250轮47/50已经完成；仅排序未完整。较早报告的7/9及电池未完成是历史快照。
+
+M5-R3M训练250轮完成，20:55快照已评60/250、0/5完整节点。单卡最多四进程继续评测；用户取消的是聊天定时监测，未停止服务器评测。其他旧队列保持暂停。
+
 ## 当前执行：M5-R3M单卡四进程继续评测（2026-12-07）
 
 用户已明确恢复**仅评测**：后台等待一张完全空闲GPU，单卡最多四个评测进程，五个检查点各50个原固定初态全部评完后释放。本轮没有时刻截止，上一轮07:30及其截止文件仅作历史；不得据此停止或恢复其他队列。
@@ -10,7 +16,7 @@ M5-R3M按按钮Seed0训练已完成250轮/107500次更新。初始已评8回合�
 - 控制器PID1726727；已于11:49在GPU1启动四个评测进程，11:50确认四路真实仿真推进。状态以该目录status.json和根RESULTS.json最新时间为准。
 - 独立入口implementation/variants/m5_r3m/resume_evaluation.py，训练槽0、评测槽4，固定每批2回合。
 - 复用0–26、26–50两个原分片，同一检查点两分片优先，最多四槽；原图像处理、模型、阈值、官方控制与成功规则均不变。
-- 其他原M5多种子、M6/M7继续暂停。新收尾监测356f305e每小时读取进展，完成后发布并删除。
+- 其他原M5多种子、M6/M7继续暂停。聊天收尾监测356f305e已按用户要求于12月7日19:39删除；服务器评测继续，不自动重建聊天定时任务。
 - 上轮截止已于07:29:50执行，权重与断点均保留；本轮已获新的继续评测授权。
 
 [报告](experiments/rmbench/m5_r3m_press_button/REPORT.md) · [结果](experiments/rmbench/m5_r3m_press_button/RESULTS.json) · [计划](experiments/rmbench/m5_r3m_press_button/task_plan.md) · [独立代码](implementation/variants/m5_r3m) · [网页版ChatGPT](https://chatgpt.com/)
