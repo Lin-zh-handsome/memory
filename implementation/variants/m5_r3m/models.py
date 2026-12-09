@@ -41,11 +41,27 @@ def build_policy(variant, shape_meta, cfg):
         pretrained_info = initialize_r3m(backbone, vision["pretrained_checkpoint"])
     elif vision.get("weights") is not None:
         raise ValueError("This experiment supports only original random init or official R3M")
+    frozen_bn = vision.get("norm_type") == "frozen_batchnorm"
+    if frozen_bn:
+        if __package__:
+            from .r3m_init import freeze_batchnorm_stats
+        else:
+            from r3m_init import freeze_batchnorm_stats
+        freeze_batchnorm_stats(backbone)
+        if pretrained_info is not None:
+            pretrained_info.update(
+                normalization="frozen_batchnorm",
+                batchnorm_affine_discarded_by_official_gn_conversion=[],
+                batchnorm_running_buffers_discarded=[],
+                groupnorm_initialization=None,
+                batchnorm_statistics="pretrained buffers retained and fixed in train/eval",
+                batchnorm_affine_trainable=True,
+            )
     encoder = MultiImageObsEncoder(
         shape_meta, backbone,
         crop_shape=None if crop is None else tuple(crop),
         random_crop=vision.get("random_crop", True),
-        use_group_norm=vision.get("group_norm", True),
+        use_group_norm=False if frozen_bn else vision.get("group_norm", True),
         share_rgb_model=vision.get("share_rgb_model", False),
         imagenet_norm=vision.get("imagenet_norm", True),
     )

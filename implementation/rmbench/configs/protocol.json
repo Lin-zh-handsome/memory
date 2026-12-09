@@ -112,5 +112,13 @@
     "train_episodes": 8,
     "adjacent_cosine_quantile": 0.2
   },
-  "resume_every_epochs": 10
+  "resume_every_epochs": 10,
+  "event_thresholds": null,
+  "memory_calibration": {
+    "enabled": true,
+    "train_episodes": 8,
+    "quantile": 0.2,
+    "refresh_every_epochs": 1,
+    "max_refinements": 8
+  }
 }

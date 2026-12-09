@@ -16,6 +16,7 @@ import torch
 
 from data import EpisodeDataset, observation_meta
 from models import EVENT_VARIANTS, PAST_ACTION_VARIANTS, POLICY_VARIANTS, build_policy
+from memory_calibration import calibrate_policy, apply_checkpoint_memory, validate_fresh_protocol, append_calibration_log
 
 
 def atomic_save(payload, path):
@@ -77,7 +78,10 @@ def main():
     if uses_goal != (args.goal_targets is not None):
         parser.error("--goal-targets is required only for M5")
     cfg = json.loads((root / "configs/protocol.json").read_text())
-    if variant in EVENT_VARIANTS and "event_thresholds" not in cfg:
+    validate_fresh_protocol(cfg, variant, resuming=(root / "checkpoints" / variant / "latest.pt").exists())
+    dynamic_memory = variant in EVENT_VARIANTS and cfg.get("memory_calibration", {}).get("enabled", False)
+    memory_calibration_state = None
+    if variant in EVENT_VARIANTS and not dynamic_memory and "event_thresholds" not in cfg:
         raise RuntimeError("Set the event thresholds calibrated on training demonstrations first")
     seed = cfg["seed"]
     random.seed(seed)
@@ -108,7 +112,7 @@ def main():
     optimizer = torch.optim.AdamW(policy.parameters(), **optimizer_opts)
     scheduler = get_scheduler(cfg["lr_scheduler"]["name"], optimizer,
                               num_warmup_steps=cfg["lr_scheduler"]["warmup_steps"],
-                              num_training_steps=steps_per_epoch * cfg["epochs"])
+                              num_training_steps=steps_per_epoch * cfg.get("lr_schedule_epochs", cfg["epochs"]))
 
     ckdir = root / "checkpoints" / variant
     ckdir.mkdir(parents=True, exist_ok=True)
@@ -138,6 +142,9 @@ def main():
             raise RuntimeError("Cannot resume with a different protocol or model")
         policy.load_state_dict(saved["model"])
         ema_policy.load_state_dict(saved["ema"])
+        apply_checkpoint_memory(policy, saved)
+        apply_checkpoint_memory(ema_policy, saved, "ema_event_thresholds")
+        memory_calibration_state = saved.get("memory_calibration_state")
         policy.normalizer.cuda()
         ema_policy.normalizer.cuda()
         optimizer.load_state_dict(saved["optimizer"])
@@ -171,6 +178,9 @@ def main():
             **header, "next_epoch": epoch, "consumed_batches": batch_index,
             "global_step": global_step, "totals": epoch_totals, "count": n_samples,
             "carry": None if carry is None else carry.to("cpu"),
+            "runtime_event_thresholds": getattr(policy, "event_thresholds", None),
+            "ema_event_thresholds": getattr(ema_policy, "event_thresholds", None),
+            "memory_calibration_state": memory_calibration_state,
             "model": policy.state_dict(), "ema": ema_policy.state_dict(),
             "optimizer": optimizer.state_dict(), "scheduler": scheduler.state_dict(),
             "python_rng": random.getstate(), "numpy_rng": np.random.get_state(),
@@ -179,6 +189,29 @@ def main():
         print(json.dumps({"resume_saved": True, "next_epoch": epoch, "batch": batch_index,
                           "global_step": global_step, "checkpoint_seconds": time.monotonic() - save_start}),
               flush=True)
+
+    def refresh_memory(epoch):
+        nonlocal memory_calibration_state
+        if not dynamic_memory:
+            return
+        interval = cfg["memory_calibration"].get("refresh_every_epochs", 1)
+        if interval < 1:
+            raise ValueError("Memory calibration interval must be positive")
+        if epoch and epoch % interval and epoch not in cfg["eval_epochs"]:
+            return
+        results = {}
+        for role, model in (("training_policy", policy), ("ema", ema_policy)):
+            result = calibrate_policy(model, dataset, cfg, model_variant=variant,
+                                      epoch=epoch, weight_role=role)
+            model.event_thresholds = result["event_thresholds"].copy()
+            results[role] = result
+        memory_calibration_state = results
+        append_calibration_log(root / "logs/memory_calibration.jsonl", results)
+
+    if dynamic_memory and memory_calibration_state is None:
+        if carry is not None:
+            raise RuntimeError("Cannot recalibrate an unidentified mid-episode resume")
+        refresh_memory(first_epoch - 1)
 
     print(json.dumps({"model": variant, "seed": seed, "updates_per_epoch": steps_per_epoch,
                       "samples_per_epoch": samples_per_epoch,
@@ -251,6 +284,7 @@ def main():
             auxiliary_metrics = {"past_loss": totals[2] / count}
         else:
             auxiliary_metrics = {}
+        refresh_memory(epoch)
         row = {"epoch": epoch, "global_step": global_step, "samples": count,
                ("total_loss" if uses_goal else "loss"): totals[0] / count,
                "ddpm_loss": totals[1] / count, **auxiliary_metrics,
@@ -267,7 +301,9 @@ def main():
             writer.writerows([*rows, row])
         os.replace(tmp, log_path)
         if epoch in cfg["eval_epochs"]:
-            atomic_save({**header, "epoch": epoch, "ema": ema_policy.state_dict()},
+            atomic_save({**header, "epoch": epoch, "ema": ema_policy.state_dict(),
+                         "runtime_event_thresholds": getattr(ema_policy, "event_thresholds", None),
+                         "memory_calibration_state": memory_calibration_state},
                         ckdir / f"epoch_{epoch:03d}.pt")
         totals, count, consumed_batches = np.zeros_like(totals), 0, 0
         checkpointed = (stop or epoch == 1 or epoch in cfg["eval_epochs"]

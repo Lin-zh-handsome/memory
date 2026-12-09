@@ -82,7 +82,7 @@ def prepare(base, output):
             write(new_resets, seeds)
             config["shared_reset_seeds"] = str(new_resets)
             write(protocol_path, config)
-        if "event_thresholds" not in config:
+        if "event_thresholds" not in config and not config.get("memory_calibration", {}).get("enabled", False):
             log = root / "logs/calibration.log"
             with log.open("ab") as handle:
                 subprocess.run([sys.executable, "-u", str(Path(__file__).with_name("calibrate.py")),

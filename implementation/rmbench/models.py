@@ -29,6 +29,8 @@ POLICY_VARIANTS = ("M0", *PAST_ACTION_VARIANTS, "M5", "mamba_only", "memory_only
 
 def build_policy(variant, shape_meta, cfg):
     vision = cfg.get("vision", {})
+    if vision.get("weights") is not None:
+        raise ValueError("Pretrained visual initialization requires the explicit R3M variant")
     crop = vision.get("crop", (76, 76))
     encoder = MultiImageObsEncoder(
         shape_meta, get_resnet("resnet18", weights=None),

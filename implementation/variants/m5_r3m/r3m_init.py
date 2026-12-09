@@ -29,3 +29,30 @@ def initialize_r3m(backbone, filename):
              for suffix in ("running_mean", "running_var", "num_batches_tracked")],
         "groupnorm_initialization": "Original DP replacement: weight=1, bias=0; BN affine is not copied",
     }
+
+
+class FrozenStatsBatchNorm2d(nn.BatchNorm2d):
+    """Keep pretrained running statistics in both train/eval; affine stays trainable."""
+    def train(self, mode=True):
+        return super().train(False)
+
+
+def freeze_batchnorm_stats(module):
+    for name, child in list(module.named_children()):
+        if isinstance(child, nn.BatchNorm2d):
+            if not child.track_running_stats:
+                raise ValueError("Cannot freeze BatchNorm without running statistics")
+            frozen = FrozenStatsBatchNorm2d(child.num_features, eps=child.eps,
+                momentum=child.momentum, affine=child.affine,
+                track_running_stats=child.track_running_stats)
+            frozen.load_state_dict(child.state_dict())
+            reference = child.weight if child.affine else child.running_mean
+            frozen.to(device=reference.device, dtype=reference.dtype)
+            if child.affine:
+                frozen.weight.requires_grad_(child.weight.requires_grad)
+                frozen.bias.requires_grad_(child.bias.requires_grad)
+            frozen.eval()
+            setattr(module, name, frozen)
+        else:
+            freeze_batchnorm_stats(child)
+    return module

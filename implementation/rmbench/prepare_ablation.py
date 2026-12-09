@@ -85,7 +85,7 @@ def plan_task(base, root, task, limits, template, queue, weights, rmbench):
         else:
             cfg.pop("event_thresholds")
         write(seed0_config, cfg)
-    if "event_thresholds" not in cfg:
+    if "event_thresholds" not in cfg and not cfg.get("memory_calibration", {}).get("enabled", False):
         command("calibrate.py", "--root", seed0_config.parents[1], "--data", data, "--device", "cpu")
         cfg = json.loads(seed0_config.read_text())
 

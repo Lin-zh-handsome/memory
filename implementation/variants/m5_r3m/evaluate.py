@@ -404,6 +404,8 @@ def get_policy(args, protocol):
             raise ValueError(f"Checkpoint protocol mismatch: {checkpoint}")
         policy = build_policy(args.model, payload["shape_meta"], payload["config"])
         policy.load_state_dict(payload["ema"])
+        calibration = importlib.import_module(f"{IMPLEMENTATION.name}.memory_calibration")
+        calibration.apply_checkpoint_memory(policy, payload)
     return policy.cuda().eval()
 
 
