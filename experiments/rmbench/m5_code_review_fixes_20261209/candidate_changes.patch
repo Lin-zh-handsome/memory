@@ -1,0 +1,874 @@
+--- a/implementation/rmbench/calibrate.py
++++ b/implementation/rmbench/calibrate.py
+@@ -1,94 +1,53 @@
+-"""Fix separate M3 novelty thresholds using only official training demonstrations."""
+-
++"""Produce a sidecar calibration from actual M5/variant weights; never rewrite old protocols."""
+ import argparse
+ import json
+ from pathlib import Path
++import torch
++from data import EpisodeDataset, observation_meta
++from models import build_policy, EVENT_VARIANTS
++from memory_calibration import calibrate_policy
+ 
+-import numpy as np
+-import torch
+-from torch.nn import functional as F
+-
+-from data import EpisodeDataset
+-from models import build_policy
+-from train import configure_precision, cuda_observations, observation_meta
+-
+-
+-def write_json(path, data):
+-    temporary = path.with_suffix(".tmp")
+-    temporary.write_text(json.dumps(data, indent=2) + "\n")
+-    temporary.replace(path)
+-
+-
+-@torch.inference_mode()
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument("--root", required=True, type=Path)
+-    parser.add_argument("--data", required=True, type=Path)
+-    parser.add_argument("--device", default="cuda")
++    parser.add_argument("--root", type=Path, required=True)
++    parser.add_argument("--data", type=Path, required=True)
++    parser.add_argument("--model", choices=EVENT_VARIANTS, default="M5")
++    parser.add_argument("--checkpoint", type=Path)
++    parser.add_argument("--bootstrap", action="store_true",
++        help="Explicit initialized-model diagnostic only; not a trained-feature calibration")
++    parser.add_argument("--device", default="cpu")
++    parser.add_argument("--output", type=Path, required=True)
+     args = parser.parse_args()
+-    protocol = args.root / "configs/protocol.json"
+-    cfg = json.loads(protocol.read_text())
+-    if "event_thresholds" in cfg:
+-        print(json.dumps({"event_thresholds": cfg["event_thresholds"], "already_fixed": True}))
+-        return
+-
+-    calibration = cfg["event_threshold_calibration"]
++    if bool(args.checkpoint) == bool(args.bootstrap):
++        parser.error("Choose exactly one trained --checkpoint or explicit --bootstrap")
++    if args.output.exists():
++        parser.error("Choose a new output path; existing records are preserved")
++    cfg = json.loads((args.root / "configs/protocol.json").read_text())
+     dataset = EpisodeDataset(args.data)
+-    torch.manual_seed(cfg["seed"])
+-    torch.cuda.manual_seed(cfg["seed"])
+-    torch.set_num_threads(3)
+-    configure_precision()
+-    policy = build_policy("M3", observation_meta(cfg), cfg)
+-    policy.set_normalizer(dataset.normalizer(cfg["vision"]))
+-    policy.to(args.device).eval()
+-    count = min(calibration["train_episodes"], len(dataset.episodes))
+-    indices = np.linspace(0, len(dataset.episodes) - 1, count, dtype=int)
+-    episode_ids = [dataset.episodes[index]["id"] for index in indices]
+-    scores = {"visual": [], "history": []}
+-
+-    for episode_id in episode_ids:
+-        raw = dataset.episode_observations(episode_id)
+-        observations = (cuda_observations(raw) if args.device == "cuda" else {
+-            key: value.float().div_(255) if value.dtype == torch.uint8 else value
+-            for key, value in raw.items()
+-        })
+-        keys = tuple(observations)
+-        chunks = zip(*(observations[key].split(cfg["batch_size"]) for key in keys))
+-        features = torch.cat([policy.encode_observations(dict(zip(keys, chunk))) for chunk in chunks])
+-        history, _ = policy.history_sequence(features.unsqueeze(0))
+-        vision, history = policy.event_features(features, history[0])
+-        for key, values in (("visual", vision), ("history", history)):
+-            similarity = F.cosine_similarity(values[:-1].float(), values[1:].float(), dim=-1)
+-            scores[key].append(similarity.cpu().numpy())
+-        print(json.dumps({"calibration_episode": episode_id, "frames": len(features)}), flush=True)
+-
+-    quantile = calibration["adjacent_cosine_quantile"]
+-    thresholds, distributions = {}, {}
+-    for key, arrays in scores.items():
+-        values = np.concatenate(arrays)
+-        if not len(values) or not np.isfinite(values).all():
+-            raise RuntimeError(f"Invalid {key} calibration cosine distribution")
+-        thresholds[key] = float(np.quantile(values, quantile))
+-        distributions[key] = {
+-            "count": len(values),
+-            "minimum": float(values.min()),
+-            "median": float(np.median(values)),
+-            "maximum": float(values.max()),
+-        }
+-    calibration_result = {
+-        "method": "Separate cosine quantiles on adjacent real observations; no evaluation data",
+-        "model": "Seeded from-scratch M3 in evaluation mode before optimizer updates",
+-        "seed": cfg["seed"],
+-        "episode_ids": episode_ids,
+-        "quantile": quantile,
+-        "distributions": distributions,
+-        "event_thresholds": thresholds,
+-    }
+-    write_json(args.root / "configs/event_threshold_calibration.json", calibration_result)
+-    cfg["event_thresholds"] = thresholds
+-    write_json(protocol, cfg)
+-    print(json.dumps(calibration_result), flush=True)
+-
++    if args.checkpoint:
++        saved = torch.load(args.checkpoint, map_location="cpu", weights_only=False)
++        if saved["model_variant"] != args.model:
++            raise ValueError("Checkpoint model differs from requested calibration model")
++        cfg = saved["config"]
++        policy = build_policy(args.model, saved["shape_meta"], cfg)
++        policy.load_state_dict(saved["ema"])
++        epoch = saved.get("epoch", saved.get("next_epoch", 1) - 1)
++        role = "checkpoint_ema"
++    else:
++        torch.manual_seed(cfg["seed"])
++        policy = build_policy(args.model, observation_meta(cfg), cfg)
++        policy.set_normalizer(dataset.normalizer(cfg["vision"]))
++        epoch, role = 0, "initialized_bootstrap_only"
++    if cfg["task"] != dataset.manifest["task"]:
++        raise ValueError("Training demonstration task differs")
++    policy.to(args.device)
++    result = calibrate_policy(policy, dataset, cfg, model_variant=args.model,
++                              epoch=epoch, weight_role=role)
++    result["checkpoint"] = str(args.checkpoint) if args.checkpoint else None
++    result["protocol_modified"] = False
++    args.output.parent.mkdir(parents=True, exist_ok=True)
++    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
++    print(json.dumps(result, ensure_ascii=False), flush=True)
+ 
+ if __name__ == "__main__":
+     main()
+--- a/implementation/rmbench/configs/protocol.json
++++ b/implementation/rmbench/configs/protocol.json
+@@ -112,5 +112,13 @@
+     "train_episodes": 8,
+     "adjacent_cosine_quantile": 0.2
+   },
+-  "resume_every_epochs": 10
++  "resume_every_epochs": 10,
++  "event_thresholds": null,
++  "memory_calibration": {
++    "enabled": true,
++    "train_episodes": 8,
++    "quantile": 0.2,
++    "refresh_every_epochs": 1,
++    "max_refinements": 8
++  }
+ }
+--- a/implementation/rmbench/evaluate.py
++++ b/implementation/rmbench/evaluate.py
+@@ -404,6 +404,8 @@
+             raise ValueError(f"Checkpoint protocol mismatch: {checkpoint}")
+         policy = build_policy(args.model, payload["shape_meta"], payload["config"])
+         policy.load_state_dict(payload["ema"])
++        calibration = importlib.import_module(f"{IMPLEMENTATION.name}.memory_calibration")
++        calibration.apply_checkpoint_memory(policy, payload)
+     return policy.cuda().eval()
+ 
+ 
+--- a/implementation/rmbench/memory_calibration.py
++++ b/implementation/rmbench/memory_calibration.py
+@@ -0,0 +1,126 @@
++"""Training-only calibration from the same model and actual last-admitted-event gate."""
++import copy
++import numpy as np
++import torch
++from torch.nn import functional as F
++
++def validate_fresh_protocol(cfg, variant, *, resuming=False):
++    """Keep legacy resumes unchanged; require explicit new experiment contracts."""
++    if resuming:
++        return
++    vision = cfg.get("vision", {})
++    if vision.get("rgb_normalization") != "identity":
++        raise ValueError("Fresh training requires explicit rgb_normalization=identity; legacy checkpoints keep their saved normalizer.")
++    if vision.get("weights") == "r3m" and vision.get("norm_type") != "frozen_batchnorm":
++        raise ValueError("New R3M training requires reviewed norm_type=frozen_batchnorm; legacy GroupNorm checkpoints remain loadable.")
++    if variant in ("M3", "M4", "M5", "memory_only") and not cfg.get("memory_calibration", {}).get("enabled"):
++        raise ValueError("Fresh event-memory training requires current-model replay calibration, not fixed untrained-M3 thresholds.")
++
++def apply_checkpoint_memory(policy, payload, key="runtime_event_thresholds"):
++    value = payload.get(key)
++    if value is not None:
++        if set(value) != {"visual", "history"} or not all(np.isfinite(float(v)) for v in value.values()):
++            raise ValueError("Invalid checkpoint memory thresholds")
++        policy.event_thresholds = {k: float(v) for k, v in value.items()}
++
++def replay_embeddings(episodes, thresholds, *, include_indices=False):
++    # Call the production event gate/eviction rather than implement another gate.
++    from models import OrderedEvents, Event
++    scores = {"visual": [], "history": []}
++    rows = []
++    for episode_id, visual, history in episodes:
++        memory = OrderedEvents((thresholds["visual"], thresholds["history"]))
++        comparisons = []
++        written = []
++        replaced = 0
++        for t, (v, h) in enumerate(zip(visual, history)):
++            previous = memory.records[-1].time if memory.records else None
++            event = Event(torch.from_numpy(v), torch.from_numpy(h), v, h, t, t == 0)
++            accepted, removed, similarity = memory.write(event)
++            if similarity is not None:
++                scores["visual"].append(similarity[0])
++                scores["history"].append(similarity[1])
++            if accepted:
++                written.append(t)
++            replaced += removed is not None
++            if include_indices:
++                comparisons.append(previous)
++        row = {"episode_id": int(episode_id), "observations": len(visual),
++               "writes": len(written), "write_rate": len(written) / len(visual),
++               "replacements": replaced,
++               "initial_retained": bool(memory.records and memory.records[0].protected)}
++        if include_indices:
++            row.update(written_indices=written, compared_to_indices=comparisons)
++        rows.append(row)
++    return scores, rows
++
++def fit_replay_thresholds(episodes, quantile=.2, max_refinements=8):
++    if not 0 < quantile < 1 or max_refinements < 1:
++        raise ValueError("Invalid calibration settings")
++    # Adjacent pairs are an initial guess only; final statistics replay the real gate.
++    initial = {name: np.concatenate([np.einsum("ij,ij->i", value[:-1], value[1:])
++               for _, v, h in episodes for value in [(v if name == "visual" else h)]
++               if len(value) > 1]) for name in ("visual", "history")}
++    thresholds = {k: float(np.quantile(v, quantile)) for k, v in initial.items()}
++    trace = []
++    converged = False
++    for _ in range(max_refinements):
++        scores, _ = replay_embeddings(episodes, thresholds)
++        proposal = {k: float(np.quantile(v, quantile)) for k, v in scores.items()}
++        trace.append(proposal.copy())
++        converged = max(abs(proposal[k] - thresholds[k]) for k in thresholds) <= 1e-7
++        thresholds = proposal
++        if converged:
++            break
++    scores, rows = replay_embeddings(episodes, thresholds)
++    if not all(np.isfinite(v) for v in thresholds.values()):
++        raise ValueError("Nonfinite threshold")
++    rates = [r["write_rate"] for r in rows]
++    result = {"method": "current_model_latest_admitted_replay_v1",
++              "event_thresholds": thresholds, "quantile": quantile,
++              "refinements": len(trace), "converged": converged,
++              "threshold_trace": trace, "episodes": rows,
++              "write_rate_median": float(np.median(rates)),
++              "write_rate_min": float(min(rates)), "write_rate_max": float(max(rates)),
++              "score_pairs": len(scores["visual"]),
++              "warnings": (["All observed frames were admitted; selectivity is not established."]
++                           if min(rates) == 1 else [])}
++    return result
++
++@torch.inference_mode()
++def calibrate_policy(policy, dataset, cfg, *, model_variant, epoch, weight_role):
++    options = cfg.get("memory_calibration", cfg.get("event_threshold_calibration", {}))
++    n = min(options.get("train_episodes", 8), len(dataset.episodes))
++    indices = np.linspace(0, len(dataset.episodes) - 1, n, dtype=int)
++    device = next(policy.parameters()).device
++    modes = {m: m.training for m in policy.modules()}
++    episodes = []
++    try:
++        policy.eval()
++        for i in indices:
++            ident = dataset.episodes[i]["id"]
++            observations = {k: (v.to(device, dtype=torch.float32).div(255)
++                if v.dtype == torch.uint8 else v.to(device))
++                for k, v in dataset.episode_observations(ident).items()}
++            features = policy.encode_observations(observations)
++            history, _ = policy.history_sequence(features[None])
++            visual, historical = policy.event_features(features, history[0])
++            episodes.append((ident,
++                F.normalize(visual.float(), dim=-1).cpu().numpy(),
++                F.normalize(historical.float(), dim=-1).cpu().numpy()))
++        result = fit_replay_thresholds(episodes,
++            quantile=options.get("quantile", options.get("adjacent_cosine_quantile", .2)),
++            max_refinements=options.get("max_refinements", 8))
++    finally:
++        for module, training in modes.items():
++            module.training = training
++    result.update(model_variant=model_variant, trained_epoch=int(epoch),
++                  weight_role=weight_role, train_episode_ids=[int(x[0]) for x in episodes],
++                  evaluation_data_used=False)
++    return result
++
++
++def append_calibration_log(path, results):
++    import json
++    with path.open("a") as handle:
++        handle.write(json.dumps(results) + "\n")
+--- a/implementation/rmbench/models.py
++++ b/implementation/rmbench/models.py
+@@ -29,6 +29,8 @@
+ 
+ def build_policy(variant, shape_meta, cfg):
+     vision = cfg.get("vision", {})
++    if vision.get("weights") is not None:
++        raise ValueError("Pretrained visual initialization requires the explicit R3M variant")
+     crop = vision.get("crop", (76, 76))
+     encoder = MultiImageObsEncoder(
+         shape_meta, get_resnet("resnet18", weights=None),
+--- a/implementation/rmbench/prepare_ablation.py
++++ b/implementation/rmbench/prepare_ablation.py
+@@ -85,7 +85,7 @@
+         else:
+             cfg.pop("event_thresholds")
+         write(seed0_config, cfg)
+-    if "event_thresholds" not in cfg:
++    if "event_thresholds" not in cfg and not cfg.get("memory_calibration", {}).get("enabled", False):
+         command("calibrate.py", "--root", seed0_config.parents[1], "--data", data, "--device", "cpu")
+         cfg = json.loads(seed0_config.read_text())
+ 
+--- a/implementation/rmbench/prepare_m5_rgb_corrected.py
++++ b/implementation/rmbench/prepare_m5_rgb_corrected.py
+@@ -82,7 +82,7 @@
+             write(new_resets, seeds)
+             config["shared_reset_seeds"] = str(new_resets)
+             write(protocol_path, config)
+-        if "event_thresholds" not in config:
++        if "event_thresholds" not in config and not config.get("memory_calibration", {}).get("enabled", False):
+             log = root / "logs/calibration.log"
+             with log.open("ab") as handle:
+                 subprocess.run([sys.executable, "-u", str(Path(__file__).with_name("calibrate.py")),
+--- a/implementation/rmbench/train.py
++++ b/implementation/rmbench/train.py
+@@ -16,6 +16,7 @@
+ 
+ from data import EpisodeDataset, observation_meta
+ from models import EVENT_VARIANTS, PAST_ACTION_VARIANTS, POLICY_VARIANTS, build_policy
++from memory_calibration import calibrate_policy, apply_checkpoint_memory, validate_fresh_protocol, append_calibration_log
+ 
+ 
+ def atomic_save(payload, path):
+@@ -77,7 +78,10 @@
+     if uses_goal != (args.goal_targets is not None):
+         parser.error("--goal-targets is required only for M5")
+     cfg = json.loads((root / "configs/protocol.json").read_text())
+-    if variant in EVENT_VARIANTS and "event_thresholds" not in cfg:
++    validate_fresh_protocol(cfg, variant, resuming=(root / "checkpoints" / variant / "latest.pt").exists())
++    dynamic_memory = variant in EVENT_VARIANTS and cfg.get("memory_calibration", {}).get("enabled", False)
++    memory_calibration_state = None
++    if variant in EVENT_VARIANTS and not dynamic_memory and "event_thresholds" not in cfg:
+         raise RuntimeError("Set the event thresholds calibrated on training demonstrations first")
+     seed = cfg["seed"]
+     random.seed(seed)
+@@ -108,7 +112,7 @@
+     optimizer = torch.optim.AdamW(policy.parameters(), **optimizer_opts)
+     scheduler = get_scheduler(cfg["lr_scheduler"]["name"], optimizer,
+                               num_warmup_steps=cfg["lr_scheduler"]["warmup_steps"],
+-                              num_training_steps=steps_per_epoch * cfg["epochs"])
++                              num_training_steps=steps_per_epoch * cfg.get("lr_schedule_epochs", cfg["epochs"]))
+ 
+     ckdir = root / "checkpoints" / variant
+     ckdir.mkdir(parents=True, exist_ok=True)
+@@ -138,6 +142,9 @@
+             raise RuntimeError("Cannot resume with a different protocol or model")
+         policy.load_state_dict(saved["model"])
+         ema_policy.load_state_dict(saved["ema"])
++        apply_checkpoint_memory(policy, saved)
++        apply_checkpoint_memory(ema_policy, saved, "ema_event_thresholds")
++        memory_calibration_state = saved.get("memory_calibration_state")
+         policy.normalizer.cuda()
+         ema_policy.normalizer.cuda()
+         optimizer.load_state_dict(saved["optimizer"])
+@@ -171,6 +178,9 @@
+             **header, "next_epoch": epoch, "consumed_batches": batch_index,
+             "global_step": global_step, "totals": epoch_totals, "count": n_samples,
+             "carry": None if carry is None else carry.to("cpu"),
++            "runtime_event_thresholds": getattr(policy, "event_thresholds", None),
++            "ema_event_thresholds": getattr(ema_policy, "event_thresholds", None),
++            "memory_calibration_state": memory_calibration_state,
+             "model": policy.state_dict(), "ema": ema_policy.state_dict(),
+             "optimizer": optimizer.state_dict(), "scheduler": scheduler.state_dict(),
+             "python_rng": random.getstate(), "numpy_rng": np.random.get_state(),
+@@ -179,6 +189,29 @@
+         print(json.dumps({"resume_saved": True, "next_epoch": epoch, "batch": batch_index,
+                           "global_step": global_step, "checkpoint_seconds": time.monotonic() - save_start}),
+               flush=True)
++
++    def refresh_memory(epoch):
++        nonlocal memory_calibration_state
++        if not dynamic_memory:
++            return
++        interval = cfg["memory_calibration"].get("refresh_every_epochs", 1)
++        if interval < 1:
++            raise ValueError("Memory calibration interval must be positive")
++        if epoch and epoch % interval and epoch not in cfg["eval_epochs"]:
++            return
++        results = {}
++        for role, model in (("training_policy", policy), ("ema", ema_policy)):
++            result = calibrate_policy(model, dataset, cfg, model_variant=variant,
++                                      epoch=epoch, weight_role=role)
++            model.event_thresholds = result["event_thresholds"].copy()
++            results[role] = result
++        memory_calibration_state = results
++        append_calibration_log(root / "logs/memory_calibration.jsonl", results)
++
++    if dynamic_memory and memory_calibration_state is None:
++        if carry is not None:
++            raise RuntimeError("Cannot recalibrate an unidentified mid-episode resume")
++        refresh_memory(first_epoch - 1)
+ 
+     print(json.dumps({"model": variant, "seed": seed, "updates_per_epoch": steps_per_epoch,
+                       "samples_per_epoch": samples_per_epoch,
+@@ -251,6 +284,7 @@
+             auxiliary_metrics = {"past_loss": totals[2] / count}
+         else:
+             auxiliary_metrics = {}
++        refresh_memory(epoch)
+         row = {"epoch": epoch, "global_step": global_step, "samples": count,
+                ("total_loss" if uses_goal else "loss"): totals[0] / count,
+                "ddpm_loss": totals[1] / count, **auxiliary_metrics,
+@@ -267,7 +301,9 @@
+             writer.writerows([*rows, row])
+         os.replace(tmp, log_path)
+         if epoch in cfg["eval_epochs"]:
+-            atomic_save({**header, "epoch": epoch, "ema": ema_policy.state_dict()},
++            atomic_save({**header, "epoch": epoch, "ema": ema_policy.state_dict(),
++                         "runtime_event_thresholds": getattr(ema_policy, "event_thresholds", None),
++                         "memory_calibration_state": memory_calibration_state},
+                         ckdir / f"epoch_{epoch:03d}.pt")
+         totals, count, consumed_batches = np.zeros_like(totals), 0, 0
+         checkpointed = (stop or epoch == 1 or epoch in cfg["eval_epochs"]
+--- a/implementation/variants/m5_r3m/calibrate.py
++++ b/implementation/variants/m5_r3m/calibrate.py
+@@ -1,96 +1,53 @@
+-"""Fix separate M3 novelty thresholds using only official training demonstrations."""
+-
++"""Produce a sidecar calibration from actual M5/variant weights; never rewrite old protocols."""
+ import argparse
+ import json
+ from pathlib import Path
++import torch
++from data import EpisodeDataset, observation_meta
++from models import build_policy, EVENT_VARIANTS
++from memory_calibration import calibrate_policy
+ 
+-import numpy as np
+-import torch
+-from torch.nn import functional as F
+-
+-from data import EpisodeDataset
+-from models import build_policy
+-from train import configure_precision, cuda_observations, observation_meta
+-
+-
+-def write_json(path, data):
+-    temporary = path.with_suffix(".tmp")
+-    temporary.write_text(json.dumps(data, indent=2) + "\n")
+-    temporary.replace(path)
+-
+-
+-@torch.inference_mode()
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument("--root", required=True, type=Path)
+-    parser.add_argument("--data", required=True, type=Path)
+-    parser.add_argument("--device", default="cuda")
++    parser.add_argument("--root", type=Path, required=True)
++    parser.add_argument("--data", type=Path, required=True)
++    parser.add_argument("--model", choices=EVENT_VARIANTS, default="M5")
++    parser.add_argument("--checkpoint", type=Path)
++    parser.add_argument("--bootstrap", action="store_true",
++        help="Explicit initialized-model diagnostic only; not a trained-feature calibration")
++    parser.add_argument("--device", default="cpu")
++    parser.add_argument("--output", type=Path, required=True)
+     args = parser.parse_args()
+-    protocol = args.root / "configs/protocol.json"
+-    cfg = json.loads(protocol.read_text())
+-    if "event_thresholds" in cfg:
+-        print(json.dumps({"event_thresholds": cfg["event_thresholds"], "already_fixed": True}))
+-        return
+-
+-    calibration = cfg["event_threshold_calibration"]
++    if bool(args.checkpoint) == bool(args.bootstrap):
++        parser.error("Choose exactly one trained --checkpoint or explicit --bootstrap")
++    if args.output.exists():
++        parser.error("Choose a new output path; existing records are preserved")
++    cfg = json.loads((args.root / "configs/protocol.json").read_text())
+     dataset = EpisodeDataset(args.data)
+-    torch.manual_seed(cfg["seed"])
+-    torch.cuda.manual_seed(cfg["seed"])
+-    torch.set_num_threads(3)
+-    configure_precision()
+-    policy = build_policy("M3", observation_meta(cfg), cfg)
+-    policy.set_normalizer(dataset.normalizer(cfg["vision"]))
+-    policy.to(args.device).eval()
+-    count = min(calibration["train_episodes"], len(dataset.episodes))
+-    indices = np.linspace(0, len(dataset.episodes) - 1, count, dtype=int)
+-    episode_ids = [dataset.episodes[index]["id"] for index in indices]
+-    scores = {"visual": [], "history": []}
+-
+-    for episode_id in episode_ids:
+-        raw = dataset.episode_observations(episode_id)
+-        observations = (cuda_observations(raw) if args.device == "cuda" else {
+-            key: value.float().div_(255) if value.dtype == torch.uint8 else value
+-            for key, value in raw.items()
+-        })
+-        keys = tuple(observations)
+-        chunks = zip(*(observations[key].split(cfg["batch_size"]) for key in keys))
+-        features = torch.cat([policy.encode_observations(dict(zip(keys, chunk))) for chunk in chunks])
+-        history, _ = policy.history_sequence(features.unsqueeze(0))
+-        vision, history = policy.event_features(features, history[0])
+-        for key, values in (("visual", vision), ("history", history)):
+-            similarity = F.cosine_similarity(values[:-1].float(), values[1:].float(), dim=-1)
+-            scores[key].append(similarity.cpu().numpy())
+-        print(json.dumps({"calibration_episode": episode_id, "frames": len(features)}), flush=True)
+-
+-    quantile = calibration["adjacent_cosine_quantile"]
+-    thresholds, distributions = {}, {}
+-    for key, arrays in scores.items():
+-        values = np.concatenate(arrays)
+-        if not len(values) or not np.isfinite(values).all():
+-            raise RuntimeError(f"Invalid {key} calibration cosine distribution")
+-        thresholds[key] = float(np.quantile(values, quantile))
+-        distributions[key] = {
+-            "count": len(values),
+-            "minimum": float(values.min()),
+-            "median": float(np.median(values)),
+-            "maximum": float(values.max()),
+-        }
+-    calibration_result = {
+-        "method": "Separate cosine quantiles on adjacent real observations; no evaluation data",
+-        "model": "Seeded M3 with R3M visual initialization in evaluation mode before optimizer updates",
+-        "visual_weights": cfg["vision"]["weights"],
+-        "reference_m5_thresholds": cfg["reference_m5_thresholds"],
+-        "seed": cfg["seed"],
+-        "episode_ids": episode_ids,
+-        "quantile": quantile,
+-        "distributions": distributions,
+-        "event_thresholds": thresholds,
+-    }
+-    write_json(args.root / "configs/event_threshold_calibration.json", calibration_result)
+-    cfg["event_thresholds"] = thresholds
+-    write_json(protocol, cfg)
+-    print(json.dumps(calibration_result), flush=True)
+-
++    if args.checkpoint:
++        saved = torch.load(args.checkpoint, map_location="cpu", weights_only=False)
++        if saved["model_variant"] != args.model:
++            raise ValueError("Checkpoint model differs from requested calibration model")
++        cfg = saved["config"]
++        policy = build_policy(args.model, saved["shape_meta"], cfg)
++        policy.load_state_dict(saved["ema"])
++        epoch = saved.get("epoch", saved.get("next_epoch", 1) - 1)
++        role = "checkpoint_ema"
++    else:
++        torch.manual_seed(cfg["seed"])
++        policy = build_policy(args.model, observation_meta(cfg), cfg)
++        policy.set_normalizer(dataset.normalizer(cfg["vision"]))
++        epoch, role = 0, "initialized_bootstrap_only"
++    if cfg["task"] != dataset.manifest["task"]:
++        raise ValueError("Training demonstration task differs")
++    policy.to(args.device)
++    result = calibrate_policy(policy, dataset, cfg, model_variant=args.model,
++                              epoch=epoch, weight_role=role)
++    result["checkpoint"] = str(args.checkpoint) if args.checkpoint else None
++    result["protocol_modified"] = False
++    args.output.parent.mkdir(parents=True, exist_ok=True)
++    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
++    print(json.dumps(result, ensure_ascii=False), flush=True)
+ 
+ if __name__ == "__main__":
+     main()
+--- a/implementation/variants/m5_r3m/evaluate.py
++++ b/implementation/variants/m5_r3m/evaluate.py
+@@ -404,6 +404,8 @@
+             raise ValueError(f"Checkpoint protocol mismatch: {checkpoint}")
+         policy = build_policy(args.model, payload["shape_meta"], payload["config"])
+         policy.load_state_dict(payload["ema"])
++        calibration = importlib.import_module(f"{IMPLEMENTATION.name}.memory_calibration")
++        calibration.apply_checkpoint_memory(policy, payload)
+     return policy.cuda().eval()
+ 
+ 
+--- a/implementation/variants/m5_r3m/memory_calibration.py
++++ b/implementation/variants/m5_r3m/memory_calibration.py
+@@ -0,0 +1,126 @@
++"""Training-only calibration from the same model and actual last-admitted-event gate."""
++import copy
++import numpy as np
++import torch
++from torch.nn import functional as F
++
++def validate_fresh_protocol(cfg, variant, *, resuming=False):
++    """Keep legacy resumes unchanged; require explicit new experiment contracts."""
++    if resuming:
++        return
++    vision = cfg.get("vision", {})
++    if vision.get("rgb_normalization") != "identity":
++        raise ValueError("Fresh training requires explicit rgb_normalization=identity; legacy checkpoints keep their saved normalizer.")
++    if vision.get("weights") == "r3m" and vision.get("norm_type") != "frozen_batchnorm":
++        raise ValueError("New R3M training requires reviewed norm_type=frozen_batchnorm; legacy GroupNorm checkpoints remain loadable.")
++    if variant in ("M3", "M4", "M5", "memory_only") and not cfg.get("memory_calibration", {}).get("enabled"):
++        raise ValueError("Fresh event-memory training requires current-model replay calibration, not fixed untrained-M3 thresholds.")
++
++def apply_checkpoint_memory(policy, payload, key="runtime_event_thresholds"):
++    value = payload.get(key)
++    if value is not None:
++        if set(value) != {"visual", "history"} or not all(np.isfinite(float(v)) for v in value.values()):
++            raise ValueError("Invalid checkpoint memory thresholds")
++        policy.event_thresholds = {k: float(v) for k, v in value.items()}
++
++def replay_embeddings(episodes, thresholds, *, include_indices=False):
++    # Call the production event gate/eviction rather than implement another gate.
++    from models import OrderedEvents, Event
++    scores = {"visual": [], "history": []}
++    rows = []
++    for episode_id, visual, history in episodes:
++        memory = OrderedEvents((thresholds["visual"], thresholds["history"]))
++        comparisons = []
++        written = []
++        replaced = 0
++        for t, (v, h) in enumerate(zip(visual, history)):
++            previous = memory.records[-1].time if memory.records else None
++            event = Event(torch.from_numpy(v), torch.from_numpy(h), v, h, t, t == 0)
++            accepted, removed, similarity = memory.write(event)
++            if similarity is not None:
++                scores["visual"].append(similarity[0])
++                scores["history"].append(similarity[1])
++            if accepted:
++                written.append(t)
++            replaced += removed is not None
++            if include_indices:
++                comparisons.append(previous)
++        row = {"episode_id": int(episode_id), "observations": len(visual),
++               "writes": len(written), "write_rate": len(written) / len(visual),
++               "replacements": replaced,
++               "initial_retained": bool(memory.records and memory.records[0].protected)}
++        if include_indices:
++            row.update(written_indices=written, compared_to_indices=comparisons)
++        rows.append(row)
++    return scores, rows
++
++def fit_replay_thresholds(episodes, quantile=.2, max_refinements=8):
++    if not 0 < quantile < 1 or max_refinements < 1:
++        raise ValueError("Invalid calibration settings")
++    # Adjacent pairs are an initial guess only; final statistics replay the real gate.
++    initial = {name: np.concatenate([np.einsum("ij,ij->i", value[:-1], value[1:])
++               for _, v, h in episodes for value in [(v if name == "visual" else h)]
++               if len(value) > 1]) for name in ("visual", "history")}
++    thresholds = {k: float(np.quantile(v, quantile)) for k, v in initial.items()}
++    trace = []
++    converged = False
++    for _ in range(max_refinements):
++        scores, _ = replay_embeddings(episodes, thresholds)
++        proposal = {k: float(np.quantile(v, quantile)) for k, v in scores.items()}
++        trace.append(proposal.copy())
++        converged = max(abs(proposal[k] - thresholds[k]) for k in thresholds) <= 1e-7
++        thresholds = proposal
++        if converged:
++            break
++    scores, rows = replay_embeddings(episodes, thresholds)
++    if not all(np.isfinite(v) for v in thresholds.values()):
++        raise ValueError("Nonfinite threshold")
++    rates = [r["write_rate"] for r in rows]
++    result = {"method": "current_model_latest_admitted_replay_v1",
++              "event_thresholds": thresholds, "quantile": quantile,
++              "refinements": len(trace), "converged": converged,
++              "threshold_trace": trace, "episodes": rows,
++              "write_rate_median": float(np.median(rates)),
++              "write_rate_min": float(min(rates)), "write_rate_max": float(max(rates)),
++              "score_pairs": len(scores["visual"]),
++              "warnings": (["All observed frames were admitted; selectivity is not established."]
++                           if min(rates) == 1 else [])}
++    return result
++
++@torch.inference_mode()
++def calibrate_policy(policy, dataset, cfg, *, model_variant, epoch, weight_role):
++    options = cfg.get("memory_calibration", cfg.get("event_threshold_calibration", {}))
++    n = min(options.get("train_episodes", 8), len(dataset.episodes))
++    indices = np.linspace(0, len(dataset.episodes) - 1, n, dtype=int)
++    device = next(policy.parameters()).device
++    modes = {m: m.training for m in policy.modules()}
++    episodes = []
++    try:
++        policy.eval()
++        for i in indices:
++            ident = dataset.episodes[i]["id"]
++            observations = {k: (v.to(device, dtype=torch.float32).div(255)
++                if v.dtype == torch.uint8 else v.to(device))
++                for k, v in dataset.episode_observations(ident).items()}
++            features = policy.encode_observations(observations)
++            history, _ = policy.history_sequence(features[None])
++            visual, historical = policy.event_features(features, history[0])
++            episodes.append((ident,
++                F.normalize(visual.float(), dim=-1).cpu().numpy(),
++                F.normalize(historical.float(), dim=-1).cpu().numpy()))
++        result = fit_replay_thresholds(episodes,
++            quantile=options.get("quantile", options.get("adjacent_cosine_quantile", .2)),
++            max_refinements=options.get("max_refinements", 8))
++    finally:
++        for module, training in modes.items():
++            module.training = training
++    result.update(model_variant=model_variant, trained_epoch=int(epoch),
++                  weight_role=weight_role, train_episode_ids=[int(x[0]) for x in episodes],
++                  evaluation_data_used=False)
++    return result
++
++
++def append_calibration_log(path, results):
++    import json
++    with path.open("a") as handle:
++        handle.write(json.dumps(results) + "\n")
+--- a/implementation/variants/m5_r3m/models.py
++++ b/implementation/variants/m5_r3m/models.py
+@@ -41,11 +41,27 @@
+         pretrained_info = initialize_r3m(backbone, vision["pretrained_checkpoint"])
+     elif vision.get("weights") is not None:
+         raise ValueError("This experiment supports only original random init or official R3M")
++    frozen_bn = vision.get("norm_type") == "frozen_batchnorm"
++    if frozen_bn:
++        if __package__:
++            from .r3m_init import freeze_batchnorm_stats
++        else:
++            from r3m_init import freeze_batchnorm_stats
++        freeze_batchnorm_stats(backbone)
++        if pretrained_info is not None:
++            pretrained_info.update(
++                normalization="frozen_batchnorm",
++                batchnorm_affine_discarded_by_official_gn_conversion=[],
++                batchnorm_running_buffers_discarded=[],
++                groupnorm_initialization=None,
++                batchnorm_statistics="pretrained buffers retained and fixed in train/eval",
++                batchnorm_affine_trainable=True,
++            )
+     encoder = MultiImageObsEncoder(
+         shape_meta, backbone,
+         crop_shape=None if crop is None else tuple(crop),
+         random_crop=vision.get("random_crop", True),
+-        use_group_norm=vision.get("group_norm", True),
++        use_group_norm=False if frozen_bn else vision.get("group_norm", True),
+         share_rgb_model=vision.get("share_rgb_model", False),
+         imagenet_norm=vision.get("imagenet_norm", True),
+     )
+--- a/implementation/variants/m5_r3m/r3m_init.py
++++ b/implementation/variants/m5_r3m/r3m_init.py
+@@ -29,3 +29,30 @@
+              for suffix in ("running_mean", "running_var", "num_batches_tracked")],
+         "groupnorm_initialization": "Original DP replacement: weight=1, bias=0; BN affine is not copied",
+     }
++
++
++class FrozenStatsBatchNorm2d(nn.BatchNorm2d):
++    """Keep pretrained running statistics in both train/eval; affine stays trainable."""
++    def train(self, mode=True):
++        return super().train(False)
++
++
++def freeze_batchnorm_stats(module):
++    for name, child in list(module.named_children()):
++        if isinstance(child, nn.BatchNorm2d):
++            if not child.track_running_stats:
++                raise ValueError("Cannot freeze BatchNorm without running statistics")
++            frozen = FrozenStatsBatchNorm2d(child.num_features, eps=child.eps,
++                momentum=child.momentum, affine=child.affine,
++                track_running_stats=child.track_running_stats)
++            frozen.load_state_dict(child.state_dict())
++            reference = child.weight if child.affine else child.running_mean
++            frozen.to(device=reference.device, dtype=reference.dtype)
++            if child.affine:
++                frozen.weight.requires_grad_(child.weight.requires_grad)
++                frozen.bias.requires_grad_(child.bias.requires_grad)
++            frozen.eval()
++            setattr(module, name, frozen)
++        else:
++            freeze_batchnorm_stats(child)
++    return module
+--- a/implementation/variants/m5_r3m/train.py
++++ b/implementation/variants/m5_r3m/train.py
+@@ -16,6 +16,7 @@
+ 
+ from data import EpisodeDataset, observation_meta
+ from models import EVENT_VARIANTS, PAST_ACTION_VARIANTS, POLICY_VARIANTS, build_policy
++from memory_calibration import calibrate_policy, apply_checkpoint_memory, validate_fresh_protocol, append_calibration_log
+ 
+ 
+ def atomic_save(payload, path):
+@@ -77,7 +78,10 @@
+     if uses_goal != (args.goal_targets is not None):
+         parser.error("--goal-targets is required only for M5")
+     cfg = json.loads((root / "configs/protocol.json").read_text())
+-    if variant in EVENT_VARIANTS and "event_thresholds" not in cfg:
++    validate_fresh_protocol(cfg, variant, resuming=(root / "checkpoints" / variant / "latest.pt").exists())
++    dynamic_memory = variant in EVENT_VARIANTS and cfg.get("memory_calibration", {}).get("enabled", False)
++    memory_calibration_state = None
++    if variant in EVENT_VARIANTS and not dynamic_memory and "event_thresholds" not in cfg:
+         raise RuntimeError("Set the event thresholds calibrated on training demonstrations first")
+     seed = cfg["seed"]
+     random.seed(seed)
+@@ -108,7 +112,7 @@
+     optimizer = torch.optim.AdamW(policy.parameters(), **optimizer_opts)
+     scheduler = get_scheduler(cfg["lr_scheduler"]["name"], optimizer,
+                               num_warmup_steps=cfg["lr_scheduler"]["warmup_steps"],
+-                              num_training_steps=steps_per_epoch * cfg["epochs"])
++                              num_training_steps=steps_per_epoch * cfg.get("lr_schedule_epochs", cfg["epochs"]))
+ 
+     ckdir = root / "checkpoints" / variant
+     ckdir.mkdir(parents=True, exist_ok=True)
+@@ -138,6 +142,9 @@
+             raise RuntimeError("Cannot resume with a different protocol or model")
+         policy.load_state_dict(saved["model"])
+         ema_policy.load_state_dict(saved["ema"])
++        apply_checkpoint_memory(policy, saved)
++        apply_checkpoint_memory(ema_policy, saved, "ema_event_thresholds")
++        memory_calibration_state = saved.get("memory_calibration_state")
+         policy.normalizer.cuda()
+         ema_policy.normalizer.cuda()
+         optimizer.load_state_dict(saved["optimizer"])
+@@ -171,6 +178,9 @@
+             **header, "next_epoch": epoch, "consumed_batches": batch_index,
+             "global_step": global_step, "totals": epoch_totals, "count": n_samples,
+             "carry": None if carry is None else carry.to("cpu"),
++            "runtime_event_thresholds": getattr(policy, "event_thresholds", None),
++            "ema_event_thresholds": getattr(ema_policy, "event_thresholds", None),
++            "memory_calibration_state": memory_calibration_state,
+             "model": policy.state_dict(), "ema": ema_policy.state_dict(),
+             "optimizer": optimizer.state_dict(), "scheduler": scheduler.state_dict(),
+             "python_rng": random.getstate(), "numpy_rng": np.random.get_state(),
+@@ -179,6 +189,29 @@
+         print(json.dumps({"resume_saved": True, "next_epoch": epoch, "batch": batch_index,
+                           "global_step": global_step, "checkpoint_seconds": time.monotonic() - save_start}),
+               flush=True)
++
++    def refresh_memory(epoch):
++        nonlocal memory_calibration_state
++        if not dynamic_memory:
++            return
++        interval = cfg["memory_calibration"].get("refresh_every_epochs", 1)
++        if interval < 1:
++            raise ValueError("Memory calibration interval must be positive")
++        if epoch and epoch % interval and epoch not in cfg["eval_epochs"]:
++            return
++        results = {}
++        for role, model in (("training_policy", policy), ("ema", ema_policy)):
++            result = calibrate_policy(model, dataset, cfg, model_variant=variant,
++                                      epoch=epoch, weight_role=role)
++            model.event_thresholds = result["event_thresholds"].copy()
++            results[role] = result
++        memory_calibration_state = results
++        append_calibration_log(root / "logs/memory_calibration.jsonl", results)
++
++    if dynamic_memory and memory_calibration_state is None:
++        if carry is not None:
++            raise RuntimeError("Cannot recalibrate an unidentified mid-episode resume")
++        refresh_memory(first_epoch - 1)
+ 
+     print(json.dumps({"model": variant, "seed": seed, "updates_per_epoch": steps_per_epoch,
+                       "samples_per_epoch": samples_per_epoch,
+@@ -251,6 +284,7 @@
+             auxiliary_metrics = {"past_loss": totals[2] / count}
+         else:
+             auxiliary_metrics = {}
++        refresh_memory(epoch)
+         row = {"epoch": epoch, "global_step": global_step, "samples": count,
+                ("total_loss" if uses_goal else "loss"): totals[0] / count,
+                "ddpm_loss": totals[1] / count, **auxiliary_metrics,
+@@ -267,7 +301,9 @@
+             writer.writerows([*rows, row])
+         os.replace(tmp, log_path)
+         if epoch in cfg["eval_epochs"]:
+-            atomic_save({**header, "epoch": epoch, "ema": ema_policy.state_dict()},
++            atomic_save({**header, "epoch": epoch, "ema": ema_policy.state_dict(),
++                         "runtime_event_thresholds": getattr(ema_policy, "event_thresholds", None),
++                         "memory_calibration_state": memory_calibration_state},
+                         ckdir / f"epoch_{epoch:03d}.pt")
+         totals, count, consumed_batches = np.zeros_like(totals), 0, 0
+         checkpointed = (stop or epoch == 1 or epoch in cfg["eval_epochs"]

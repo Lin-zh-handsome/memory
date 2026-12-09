@@ -1,0 +1,10 @@
+{
+  "time": "2026-12-09T18:24:44.334260+08:00",
+  "model": "M5-R3M",
+  "task": "observe_and_pickup",
+  "epoch": 50,
+  "episodes": 46,
+  "successes": 1,
+  "complete": false,
+  "success_rate": null
+}

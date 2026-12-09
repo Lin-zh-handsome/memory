@@ -1,0 +1,72 @@
+[
+  {
+    "path": "implementation/rmbench/calibrate.py",
+    "added_lines": 42,
+    "removed_lines": 83
+  },
+  {
+    "path": "implementation/rmbench/configs/protocol.json",
+    "added_lines": 9,
+    "removed_lines": 1
+  },
+  {
+    "path": "implementation/rmbench/evaluate.py",
+    "added_lines": 2,
+    "removed_lines": 0
+  },
+  {
+    "path": "implementation/rmbench/memory_calibration.py",
+    "added_lines": 126,
+    "removed_lines": 0
+  },
+  {
+    "path": "implementation/rmbench/models.py",
+    "added_lines": 2,
+    "removed_lines": 0
+  },
+  {
+    "path": "implementation/rmbench/prepare_ablation.py",
+    "added_lines": 1,
+    "removed_lines": 1
+  },
+  {
+    "path": "implementation/rmbench/prepare_m5_rgb_corrected.py",
+    "added_lines": 1,
+    "removed_lines": 1
+  },
+  {
+    "path": "implementation/rmbench/train.py",
+    "added_lines": 39,
+    "removed_lines": 3
+  },
+  {
+    "path": "implementation/variants/m5_r3m/calibrate.py",
+    "added_lines": 42,
+    "removed_lines": 85
+  },
+  {
+    "path": "implementation/variants/m5_r3m/evaluate.py",
+    "added_lines": 2,
+    "removed_lines": 0
+  },
+  {
+    "path": "implementation/variants/m5_r3m/memory_calibration.py",
+    "added_lines": 126,
+    "removed_lines": 0
+  },
+  {
+    "path": "implementation/variants/m5_r3m/models.py",
+    "added_lines": 17,
+    "removed_lines": 1
+  },
+  {
+    "path": "implementation/variants/m5_r3m/r3m_init.py",
+    "added_lines": 27,
+    "removed_lines": 0
+  },
+  {
+    "path": "implementation/variants/m5_r3m/train.py",
+    "added_lines": 39,
+    "removed_lines": 3
+  }
+]

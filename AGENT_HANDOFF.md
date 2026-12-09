@@ -1,3 +1,13 @@
+# 最新状态：所有实验停止；候选代码待用户review
+
+2026-12-09T18:50:37.139812+08:00。观察M5-R3M训练50轮完成，评测46/50、成功1，`complete=false`；用户18:24:43要求停止，已释放登记进程。按钮与其他旧队列同样暂停，没有自动恢复授权。不要沿用下方历史运行指令启动。
+
+[代码问题与候选修订](experiments/rmbench/m5_code_review_fixes_20261209/REPORT.md) · [观察停止结果](experiments/rmbench/m5_r3m_observe_and_pickup_50ep/RESULTS.json) · [第三章最新计划](experiments/rmbench/chapter3_planning/task_plan.md) · [网页版ChatGPT](https://chatgpt.com/)
+
+候选涉及RGB输入约定、按当前模型/真实门控校准并保存节点阈值，以及独立R3M冻结BN方案，CPU必要检查6/6通过。冻结BN和随训练校准是机制变化，未经过闭环验证。运行源码不应用、官方环境不改，先供用户review。
+
+---
+
 # 最新交接 · codex/latest
 
 ## 最新运行：观察后抓取M5-R3M 50轮（2026-12-09）

@@ -1,0 +1,56 @@
+{
+  "time": "2026-12-09T18:50:37.139812+08:00",
+  "status": "stopped_candidate_not_applied",
+  "runtime_code_modified": false,
+  "official_environment_modified": false,
+  "observed_write_rates": [
+    {
+      "model": "M5",
+      "task": "cover_blocks",
+      "epoch": 150,
+      "episodes": 50,
+      "successes": 40,
+      "median": 0.9236401673640168
+    },
+    {
+      "model": "M5",
+      "task": "observe_and_pickup",
+      "epoch": 250,
+      "episodes": 50,
+      "successes": 3,
+      "median": 0.6294820717131474
+    },
+    {
+      "model": "M5-R3M",
+      "task": "press_button",
+      "epoch": 100,
+      "episodes": 50,
+      "successes": 1,
+      "median": 1.0,
+      "minimum": 1.0,
+      "maximum": 1.0
+    },
+    {
+      "model": "M5-R3M",
+      "task": "observe_and_pickup",
+      "epoch": 50,
+      "episodes": 46,
+      "successes": 1,
+      "complete": false,
+      "median": 0.8665338645418327
+    }
+  ],
+  "rgb_legacy_range_tasks": [
+    "put_back_block",
+    "cover_blocks",
+    "observe_and_pickup"
+  ],
+  "source_locations": {
+    "rgb": "implementation/rmbench/data.py:240-248",
+    "legacy_calibration": "implementation/rmbench/calibrate.py:41-71",
+    "online_write": "implementation/rmbench/models.py:156-176"
+  },
+  "causal_performance_attribution_verified": false,
+  "new_training_authorized": false,
+  "new_evaluation_authorized": false
+}

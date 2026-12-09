@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-09T18:24:43.248793+08:00",
+  "reason": "User requested stop and code review",
+  "training_authorized": false,
+  "evaluation_authorized": false,
+  "automatic_resume": false,
+  "preserve_all_artifacts": true,
+  "next_step": "read-only code review; present changes before future launch",
+  "stopped_pids": [
+    1800351,
+    1849651,
+    1849652
+  ],
+  "forced_pids": [],
+  "remaining_pids": []
+}
