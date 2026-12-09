@@ -1,3 +1,9 @@
+## 2026-12-09 · M5-Merge
+
+20:06 将方块覆盖实验提交到服务器单卡队列，已完成代码和 CPU 检查。
+
+[本轮记录](../m5_merge_cover_blocks_20261209/README.md)
+
 ## 当前状态 2026-12-09T18:50:37.139812+08:00：全部停止，代码候选待review
 
 观察M5-R3M已训练50/50轮；评测46/50，成功1，未完成节点，不给正式成功率。18:24:43已按用户要求停掉调度和登记子进程；按钮和旧M5/M6/M7队列继续暂停。候选修订仅放独立review目录，原实现和官方规则未改；RGB新约定、当前模型/真实门控校准与检查点阈值、R3M冻结BN候选及6项CPU证据见[审查报告](../m5_code_review_fixes_20261209/REPORT.md)。用户要求今后先review改动，当前不合并、不恢复实验。下方运行描述均为带日期的历史。
@@ -33,7 +39,7 @@
 
 ## 网页版研判入口
 
-先读本目录的 task_plan.md 和 findings.md，再读对应报告。RMBench 已发布的报告目录见 [实验分支](https://github.com/Lin-zh-handsome/memory/tree/codex/rmbench-memory-validation/experiments/rmbench)。原 M4 实验 B 正式结果在 mn_validation/m4_cover_blocks/，M3 单回合重放在 mn_validation/diagnostics/seed_100000/。首次揭盖时间线与历史替换使用后续独立诊断报告，可配合逐回合记录复核。
+先读本目录的 task_plan.md 和 findings.md，再读对应报告。RMBench 已发布的报告目录见 [实验分支](https://github.com/Lin-zh-handsome/memory/tree/66202a4afe83894acefe71830e91777cbeabbc93/experiments/rmbench)。原 M4 实验 B 正式结果在 mn_validation/m4_cover_blocks/，M3 单回合重放在 mn_validation/diagnostics/seed_100000/。首次揭盖时间线与历史替换使用后续独立诊断报告，可配合逐回合记录复核。
 
 第三章与各实验的三份规划文档沿原路径保存。旧实验规划归档见 [history](history/)。Coffee 实验文件在历史分支 3.2。
 

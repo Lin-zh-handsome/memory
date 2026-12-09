@@ -262,7 +262,7 @@ def parameter_counts(policy, variant):
     # The normalizer stores data statistics as Parameters for checkpoint loading.
     sizes = {name: p.numel() for name, p in policy.named_parameters()
              if not name.startswith("normalizer.")}
-    prefix = "goal_head." if variant == "M5" else "past_head."
+    prefix = "goal_head." if getattr(policy, "use_goal_aux", False) else "past_head."
     return {"training_parameters": sum(sizes.values()),
             "inference_parameters": sum(n for name, n in sizes.items() if not name.startswith(prefix))}
 

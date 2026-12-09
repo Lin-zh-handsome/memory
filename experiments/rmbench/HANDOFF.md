@@ -50,7 +50,7 @@ RMBench 训练使用每任务 50 条官方 `demo_clean` 示范，从头训练 25
 
 方块交换第 250 轮的同轮成绩为 M0 10%（5/50）、M3 100%（50/50），方块归位第 250 轮为 26%、30%、100%。方块覆盖 M3 第 250 轮仅成功 1/8，排除于最佳值选择。电池试插第 250 轮配对结果是双方都成功 42、仅 M0 成功 1、仅 M3 成功 5、双方都失败 2，M3 净多 4 回合。第 100 轮分别为 48% 和 86%，固定样本上的差距为 38 个百分点。 [方块归位与交换各检查点](checkpoint_results.csv) · [方块覆盖与电池试插各检查点](mn_validation/checkpoint_results.csv) · [配对回合统计](mn_validation/paired_checkpoint_results.csv)
 
-历史 **MimicGen CoffeePreparation_D0（咖啡准备）** 实验已停止。2/6 次训练完成，17/30 个检查点评测完成，共 850/1500 回合。训练种子 0 的 M0/M2 最佳为 88%/90%。种子 1 只完成 M0 四个、M2 三个检查点评测，已测最高为 84%/78%；种子 2 没有正式成绩。该版 M2 每次重算最近 16 帧，属于旧窗口方案，不能与 RMBench 连续 M2 合并统计。历史 GSC-DP（几何关联方法）方向已放弃，记录用于追溯旧结果。 [Coffee 原分支结果](https://github.com/Lin-zh-handsome/memory/blob/3.2/experiments/coffee_preparation_d0/README_results.md) · [历史几何方法审查](https://github.com/Lin-zh-handsome/depth/blob/main/docs/audit_55951414/REPORT.md)
+历史 **MimicGen CoffeePreparation_D0（咖啡准备）** 实验已停止。2/6 次训练完成，17/30 个检查点评测完成，共 850/1500 回合。训练种子 0 的 M0/M2 最佳为 88%/90%。种子 1 只完成 M0 四个、M2 三个检查点评测，已测最高为 84%/78%；种子 2 没有正式成绩。该版 M2 每次重算最近 16 帧，属于旧窗口方案，不能与 RMBench 连续 M2 合并统计。历史 GSC-DP（几何关联方法）方向已放弃，记录用于追溯旧结果。 [Coffee 原分支结果](https://github.com/Lin-zh-handsome/memory/blob/d4e1749b004f04196e19b1f0c8b5812d1bd3fee3/experiments/coffee_preparation_d0/README_results.md) · [历史几何方法审查](https://github.com/Lin-zh-handsome/depth/blob/main/docs/audit_55951414/REPORT.md)
 
 ## 3. 已观测到的问题及证据
 

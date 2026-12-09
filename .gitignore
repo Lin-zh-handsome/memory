@@ -5,3 +5,10 @@ checkpoints/
 *.hdf5
 *.pt
 *.pkl
+prepared/
+*.h5
+*.npy
+*.npz
+*.pth
+*.ckpt
+*.safetensors

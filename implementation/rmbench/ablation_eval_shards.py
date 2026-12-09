@@ -30,7 +30,7 @@ def save(path, data):
     temp.replace(path)
 
 
-def merge(root, spec, epoch):
+def merge(root, spec, epoch, ranges=RANGES):
     config = read(root / "evaluation_protocol.json")
     original = rows(root)
     previous = read(root / "summary.json", {})
@@ -42,7 +42,7 @@ def merge(root, spec, epoch):
     seeds = manifest["seeds"]
     pieces = {}
     summary = previous
-    for span in RANGES:
+    for span in ranges:
         path = shard_dir(root, span)
         if not (part := rows(path)):
             continue

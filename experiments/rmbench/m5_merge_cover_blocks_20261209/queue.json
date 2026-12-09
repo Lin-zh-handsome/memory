@@ -1,0 +1,30 @@
+{
+  "jobs": [
+    {
+      "root": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_merge_cover_blocks_20261209/seed0",
+      "model": "M5-Merge",
+      "data": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench_mn_validation/cover_blocks/prepared",
+      "targets": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_goal_spatial_r3m/annotations"
+    }
+  ],
+  "eval_ranges": [
+    [
+      0,
+      12
+    ],
+    [
+      12,
+      24
+    ],
+    [
+      24,
+      36
+    ],
+    [
+      36,
+      50
+    ]
+  ],
+  "fully_prepared": true,
+  "preparation_finished": true
+}

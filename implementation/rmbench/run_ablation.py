@@ -86,12 +86,12 @@ def evaluation_done(spec, epoch, span):
                     model=spec.model, epoch=epoch)
 
 
-def jobs(specs, split):
+def jobs(specs, split, ranges=RANGES):
     for spec in specs:
         if not complete(train_marker(spec), epoch=250):
             yield ("train", spec, 0, None)
     # Fill the first range across checkpoints before launching their second ranges.
-    for span in RANGES if split else (None,):
+    for span in ranges if split else (None,):
         for spec in specs:
             for epoch in (50, 100, 150, 200, 250):
                 marker = eval_marker(spec, epoch)
@@ -105,7 +105,7 @@ def jobs(specs, split):
                         )
                     continue
                 if split:
-                    prefix = merge(marker.parent, spec, epoch)
+                    prefix = merge(marker.parent, spec, epoch, ranges)
                     if prefix >= span[1] or evaluation_done(spec, epoch, span):
                         continue
                 yield ("eval", spec, epoch, span)
@@ -138,7 +138,7 @@ def launch(candidate, card, lock, rmbench):
     logs.mkdir(exist_ok=True)
     if kind == "train":
         args = ["--root", spec.root, "--data", spec.data, "--model", spec.model]
-        if spec.model == "M5":
+        if spec.model in ("M5", "M5-Merge"):
             args.extend(("--goal-targets", spec.targets))
         return run_job("train.py", args, logs / f"{spec.model}_train.log", card, lock)
     args = ("--experiment", spec.root, "--rmbench", rmbench, "--data", spec.data,
@@ -189,11 +189,12 @@ def run(args, lock):
                     failures[key] = failures.get(key, 0) + 1
                 record("job_exit", kind=kind, experiment=str(spec.root), model=spec.model,
                        epoch=epoch, episode_range=span, code=status, complete=finished, attempts=failures.get(key, 0))
+            ranges = tuple(map(tuple, queue.get("eval_ranges", RANGES)))
             first_model = queue.get("finish_model_first")
             first_specs = [spec for spec in specs if spec.model == first_model]
-            pending = list(jobs(first_specs, args.split_evaluations))
+            pending = list(jobs(first_specs, args.split_evaluations, ranges))
             if not pending and not any(spec.model == first_model for (_, spec, _, _), _ in running.values()):
-                pending = list(jobs(specs, args.split_evaluations))
+                pending = list(jobs(specs, args.split_evaluations, ranges))
             if not pending and not running and queue["fully_prepared"]:
                 record_status(args.queue, "completed")
                 record("campaign_complete")

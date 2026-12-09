@@ -15,7 +15,7 @@ import numpy as np
 import torch
 
 from data import EpisodeDataset, observation_meta
-from models import EVENT_VARIANTS, PAST_ACTION_VARIANTS, POLICY_VARIANTS, build_policy
+from models import EVENT_VARIANTS, GOAL_VARIANTS, PAST_ACTION_VARIANTS, POLICY_VARIANTS, build_policy
 
 
 def atomic_save(payload, path):
@@ -50,7 +50,7 @@ def move_batch(batch, variant, goal_weight=None):
         }
         return {"obs": obs, "action": action}
     result = {"obs": obs, "action": action, "anchors": batch["anchors"].to("cuda")}
-    if variant == "M5":
+    if variant in GOAL_VARIANTS:
         result.update(goal_feature=batch["goal_feature"].to("cuda"),
                       goal_valid_mask=batch["goal_valid_mask"].to("cuda"), goal_weight=goal_weight)
     elif variant in PAST_ACTION_VARIANTS:
@@ -72,10 +72,10 @@ def main():
     args = parser.parse_args()
     root, variant = args.root, args.model
     uses_memory = variant != "M0"
-    uses_goal = variant == "M5"
+    uses_goal = variant in GOAL_VARIANTS
     uses_past = variant in PAST_ACTION_VARIANTS
     if uses_goal != (args.goal_targets is not None):
-        parser.error("--goal-targets is required only for M5")
+        parser.error("--goal-targets is required only for policies with spatial goal supervision")
     cfg = json.loads((root / "configs/protocol.json").read_text())
     if variant in EVENT_VARIANTS and "event_thresholds" not in cfg:
         raise RuntimeError("Set the event thresholds calibrated on training demonstrations first")

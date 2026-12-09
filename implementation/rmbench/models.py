@@ -24,7 +24,9 @@ HISTORY_DIM = 256
 PAST_STEPS = 8
 PAST_ACTION_VARIANTS = ("M2", "M3", "M4")
 EVENT_VARIANTS = ("M3", "M4", "M5", "memory_only")
-POLICY_VARIANTS = ("M0", *PAST_ACTION_VARIANTS, "M5", "mamba_only", "memory_only")
+MERGE_VARIANT = "M5-Merge"
+GOAL_VARIANTS = ("M5", MERGE_VARIANT)
+POLICY_VARIANTS = ("M0", *PAST_ACTION_VARIANTS, *GOAL_VARIANTS, "mamba_only", "memory_only")
 
 
 def build_policy(variant, shape_meta, cfg):
@@ -53,6 +55,10 @@ def build_policy(variant, shape_meta, cfg):
     )
     if variant == "M0":
         return DiffusionUnetImagePolicy(**common, **unet)
+    if variant == MERGE_VARIANT:
+        from variants.m5_merge.models import MergeMemoryPolicy
+
+        return MergeMemoryPolicy(cfg, unet, **common)
     if variant in POLICY_VARIANTS:
         return ContinuousMemoryPolicy(
             cfg, unet, use_events=variant in EVENT_VARIANTS,
@@ -236,6 +242,10 @@ class EventAttention(nn.Module):
         self.value_projection = nn.Linear(event_dim, HISTORY_DIM, bias=False)
         self.output_projection = nn.Linear(HISTORY_DIM, HISTORY_DIM, bias=False)
 
+    def attention_weights(self, scores, valid):
+        scores = scores.masked_fill(~valid, torch.finfo(scores.dtype).min)
+        return scores.softmax(dim=-1).masked_fill(~valid, 0)
+
     def forward(self, query, memory_rows):
         events = memory_rows.reshape(-1, MEMORY_CAPACITY, 2 * HISTORY_DIM + 2)
         valid = events[..., -1].bool().unsqueeze(1)
@@ -243,14 +253,15 @@ class EventAttention(nn.Module):
         keys = self.key_projection(events).unflatten(-1, (self.num_heads, self.head_dim)).transpose(1, 2)
         values = self.value_projection(events).unflatten(-1, (self.num_heads, self.head_dim)).transpose(1, 2)
         scores = torch.einsum("bhd,bhsd->bhs", query, keys) * self.head_dim ** -0.5
-        scores = scores.masked_fill(~valid, torch.finfo(scores.dtype).min)
         # The first observation has no past events. Its weights and output must be zero.
-        weights = scores.softmax(dim=-1).masked_fill(~valid, 0)
+        weights = self.attention_weights(scores, valid)
         retrieved = torch.einsum("bhs,bhsd->bhd", weights, values).flatten(1)
         return self.output_projection(retrieved)
 
 
 class ContinuousMemoryPolicy(DiffusionUnetImagePolicy):
+    attention_class = EventAttention
+
     def __init__(self, cfg, unet, use_events, use_event_attention=False,
                  use_goal_aux=False, use_shared_fusion=None, use_past_aux=None, **common):
         super().__init__(**common, **unet)
@@ -278,7 +289,7 @@ class ContinuousMemoryPolicy(DiffusionUnetImagePolicy):
             self.visual_dim = self.obs_feature_dim - proprio_dim
             self.event_visual_projection = nn.Linear(self.visual_dim, HISTORY_DIM)
             if self.use_event_attention:
-                self.event_attention = EventAttention(self.obs_feature_dim + HISTORY_DIM)
+                self.event_attention = self.attention_class(self.obs_feature_dim + HISTORY_DIM)
             else:
                 self.memory_projection = nn.Linear(
                     MEMORY_CAPACITY * (2 * HISTORY_DIM + 2), HISTORY_DIM, bias=False,

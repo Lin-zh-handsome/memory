@@ -1,3 +1,18 @@
+# 当前交接 · M5-Merge
+
+2026-12-09，第三章最终模型定为 M5-Merge。方块覆盖使用相同的 50 条示范和 50 个固定初态，
+种子 0 训练 250 轮，每 50 轮评测一次。该实现的六项 CPU 检查通过，
+20:06 提交到服务器的单卡队列。
+
+- [模型实现](implementation/variants/m5_merge)
+- [方块覆盖配置、计划和进度](experiments/rmbench/m5_merge_cover_blocks_20261209/README.md)
+- [第三章总计划](experiments/rmbench/chapter3_planning/task_plan.md)
+- [早期 M5 修订的候选补丁](experiments/rmbench/m5_code_review_fixes_20261209/candidate_changes.patch)
+
+以下按原日期保留其他实验与代码审查的交接记录。
+
+---
+
 # 最新状态：所有实验停止；候选代码待用户review
 
 2026-12-09T18:50:37.139812+08:00。观察M5-R3M训练50轮完成，评测46/50、成功1，`complete=false`；用户18:24:43要求停止，已释放登记进程。按钮与其他旧队列同样暂停，没有自动恢复授权。不要沿用下方历史运行指令启动。

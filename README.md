@@ -1,15 +1,14 @@
-# 最新进度与交接 · codex/latest
+# 机器人操作实验代码与记录
 
-**GitHub默认分支：codex/latest（最新进度）。**
+`codex/latest` 是唯一主分支。当前第三章模型为 **M5-Merge（加权合并情景记忆）**。
 
-**当前状态：用户暂停。** 最新记录统一在本分支，接手请先读 [AGENT_HANDOFF.md](AGENT_HANDOFF.md)。
+- [当前交接](AGENT_HANDOFF.md) · [第三章计划](experiments/rmbench/chapter3_planning/task_plan.md)
+- [M5-Merge 源码](implementation/variants/m5_merge) · [方块覆盖协议与进度](experiments/rmbench/m5_merge_cover_blocks_20261209/README.md)
+- [历史 M5 方块覆盖结果](experiments/rmbench/m5_goal_spatial_r3m/REPORT.md) · [原 M5 多种子记录](experiments/rmbench/m5_two_tasks_seeds12_20261201/REPORT.md)
+- [模型与实验目录索引](LATEST.json) · [M5 代码审查与候选补丁](experiments/rmbench/m5_code_review_fixes_20261209/REPORT.md)
 
-- [当前M5实验与结果](experiments/rmbench/m5_two_tasks_seeds12_20261201/REPORT.md)
-- [本轮三份规划](experiments/rmbench/m5_two_tasks_seeds12_20261201/task_plan.md)
-- [第三章总规划](experiments/rmbench/chapter3_planning/task_plan.md)
-- [M5/M6/M7来源与目录映射](LATEST.json)
-
-本分支已经整合M5、M6、M7的分支历史、代码和实验记录。M5是当前主线，M6/M7完整实现按模型分目录保留。后续进度统一提交到codex/latest。
+复现所需的实验源码、配置、过程文档和结果记录位于本分支。
+处理后的数据集与模型检查点存放在实验服务器。
 
 ---
 

@@ -1,10 +1,10 @@
 {
   "label": "最新进度",
   "branch": "codex/latest",
-  "updated_at": "2026-12-04T18:07:58.626231+08:00",
+  "updated_at": "2026-12-09T20:26:00.774801+08:00",
   "handoff": "AGENT_HANDOFF.md",
-  "current_model": "M5",
-  "experiment_status": "paused_by_user",
+  "current_model": "M5-Merge",
+  "experiment_status": "waiting_for_idle_gpu",
   "merged_sources": {
     "M6": {
       "branch": "codex/m6-progress-aux",
@@ -27,6 +27,11 @@
       "commit": "56065a2f93abdc373ca661d1564f87db82bef912",
       "code_directory": "implementation/rmbench",
       "experiment_directory": "experiments/rmbench/m5_two_tasks_seeds12_20261201"
+    },
+    "M5-Merge": {
+      "branch": "codex/latest",
+      "code_directory": "implementation/variants/m5_merge",
+      "experiment_directory": "experiments/rmbench/m5_merge_cover_blocks_20261209"
     }
   },
   "publication_status": "published",
@@ -34,5 +39,6 @@
   "confirmed_remote_at": "2026-12-04T18:11:59.236985+08:00",
   "repository_url": "https://github.com/Lin-zh-handsome/memory/tree/codex/latest",
   "default_branch": "codex/latest",
-  "default_branch_set_at": "2026-12-04T18:29:27.289174+08:00"
+  "default_branch_set_at": "2026-12-04T18:29:27.289174+08:00",
+  "experiment_status_as_of": "2026-12-09T20:06:44+08:00"
 }
