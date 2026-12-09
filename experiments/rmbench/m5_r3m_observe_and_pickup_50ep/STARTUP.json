@@ -1,0 +1,18 @@
+{
+  "time": "2026-12-09T16:43:09.802812+08:00",
+  "status": "training",
+  "model": "M5-R3M",
+  "task": "observe_and_pickup",
+  "seed": 0,
+  "training_budget_epochs": 50,
+  "completed_training_epochs": 9,
+  "evaluated_episodes": 0,
+  "eval_episodes": 50,
+  "gpu_index": 4,
+  "training_processes": 1,
+  "evaluation_processes_after_training": 4,
+  "event_thresholds": {
+    "visual": 0.9999991059303284,
+    "history": 0.9999679327011108
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "time": "2026-12-09T16:40:31.141048+08:00",
+  "phase": "training",
+  "model": "M5-R3M",
+  "task": "observe_and_pickup",
+  "seed": 0,
+  "gpu_index": 4,
+  "gpu_uuid": "GPU-d80a5ad0-87dc-4bdf-4090-a6271693ec20",
+  "max_gpus": 1,
+  "training_processes": 1,
+  "evaluation_processes": 0
+}

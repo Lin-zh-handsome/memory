@@ -1,0 +1,10 @@
+{
+  "reference_m5": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/observe_and_pickup/seed0",
+  "reference_rgb_normalization": "range",
+  "data": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/datasets/observe_and_pickup/prepared",
+  "goal_targets": "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/observe_and_pickup/annotations",
+  "new_rgb_normalization": "identity",
+  "training_budget_epochs": 50,
+  "scheduler_budget_epochs": 50,
+  "old_button_run": "user_stopped; do not resume"
+}

@@ -1,0 +1,8 @@
+{
+  "time": "2026-12-09T16:40:20.653966+08:00",
+  "pid": 1800351,
+  "gpu": 4,
+  "epochs": 50,
+  "seed": 0,
+  "evaluation_processes": 4
+}

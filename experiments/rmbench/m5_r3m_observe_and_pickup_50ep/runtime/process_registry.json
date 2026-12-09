@@ -1,0 +1,19 @@
+[
+  {
+    "pid": 1800985,
+    "start_token": "699872226",
+    "command": [
+      "/home/linzhenghong/miniconda3/envs/coffee-dp/bin/python",
+      "-u",
+      "/home/linzhenghong/project/rmbench_m0_m3/source/latest/implementation/variants/m5_r3m/train.py",
+      "--root",
+      "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_r3m_observe_and_pickup_50ep",
+      "--data",
+      "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/datasets/observe_and_pickup/prepared",
+      "--model",
+      "M5",
+      "--goal-targets",
+      "/home/linzhenghong/project/rmbench_m0_m3/experiments/rmbench/m5_ablation_seeds/observe_and_pickup/annotations"
+    ]
+  }
+]
