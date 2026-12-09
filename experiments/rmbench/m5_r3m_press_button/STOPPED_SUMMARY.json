@@ -1,0 +1,129 @@
+{
+  "time": "2026-12-09T15:48:38.947774+08:00",
+  "status": {
+    "time": "2026-12-09T15:48:37.281871+08:00",
+    "status": "evaluation_user_stopped",
+    "phase": "evaluation_resume_20261207",
+    "max_gpus": 1,
+    "workers": 4,
+    "deadline": null,
+    "stop_condition": "all five original 50-episode checkpoints complete",
+    "error": null
+  },
+  "complete": false,
+  "protocol": "250 epochs; five checkpoints x original 50 resets; best only after all five complete",
+  "best_epoch": {
+    "M5": 200,
+    "M5-R3M": null
+  },
+  "completed_training_epochs": 250,
+  "completed_eval_nodes": 2,
+  "completed_evaluation_episodes": 194,
+  "models": {
+    "M5": [
+      {
+        "epoch": 50,
+        "episodes": 50,
+        "successes": 0,
+        "complete": true,
+        "first_confirm_observed": 49,
+        "first_confirm_correct": 0,
+        "over_press": 27,
+        "under_press": 39
+      },
+      {
+        "epoch": 100,
+        "episodes": 50,
+        "successes": 1,
+        "complete": true,
+        "first_confirm_observed": 50,
+        "first_confirm_correct": 1,
+        "over_press": 34,
+        "under_press": 44
+      },
+      {
+        "epoch": 150,
+        "episodes": 50,
+        "successes": 1,
+        "complete": true,
+        "first_confirm_observed": 50,
+        "first_confirm_correct": 1,
+        "over_press": 40,
+        "under_press": 40
+      },
+      {
+        "epoch": 200,
+        "episodes": 50,
+        "successes": 2,
+        "complete": true,
+        "first_confirm_observed": 50,
+        "first_confirm_correct": 2,
+        "over_press": 38,
+        "under_press": 41
+      },
+      {
+        "epoch": 250,
+        "episodes": 50,
+        "successes": 1,
+        "complete": true,
+        "first_confirm_observed": 50,
+        "first_confirm_correct": 1,
+        "over_press": 38,
+        "under_press": 39
+      }
+    ],
+    "M5-R3M": [
+      {
+        "epoch": 50,
+        "episodes": 50,
+        "successes": 1,
+        "complete": true,
+        "first_confirm_observed": 50,
+        "first_confirm_correct": 1,
+        "over_press": 39,
+        "under_press": 36
+      },
+      {
+        "epoch": 100,
+        "episodes": 50,
+        "successes": 1,
+        "complete": true,
+        "first_confirm_observed": 50,
+        "first_confirm_correct": 1,
+        "over_press": 39,
+        "under_press": 42
+      },
+      {
+        "epoch": 150,
+        "episodes": 48,
+        "successes": 1,
+        "complete": false,
+        "first_confirm_observed": 48,
+        "first_confirm_correct": 1,
+        "over_press": 39,
+        "under_press": 42
+      },
+      {
+        "epoch": 200,
+        "episodes": 46,
+        "successes": 0,
+        "complete": false,
+        "first_confirm_observed": 46,
+        "first_confirm_correct": 0,
+        "over_press": 36,
+        "under_press": 41
+      },
+      {
+        "epoch": 250,
+        "episodes": 0,
+        "successes": 0,
+        "complete": false,
+        "first_confirm_observed": 0,
+        "first_confirm_correct": 0,
+        "over_press": 0,
+        "under_press": 0
+      }
+    ]
+  },
+  "execution_state": "user_stopped; no GPU wait or automatic resume; unfinished nodes remain unfinished"
+}

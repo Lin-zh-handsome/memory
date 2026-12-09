@@ -1,0 +1,13 @@
+{
+  "time": "2026-12-09T15:48:37.279076+08:00",
+  "reason": "User requested no further evaluation",
+  "evaluation_authorized": false,
+  "wait_for_gpu": false,
+  "automatic_resume": false,
+  "preserve_checkpoints_and_results": true,
+  "stopped_registered_pids": [
+    763065
+  ],
+  "forced_pids": [],
+  "remaining_registered_pids": []
+}

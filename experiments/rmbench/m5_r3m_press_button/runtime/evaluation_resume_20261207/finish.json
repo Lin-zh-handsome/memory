@@ -1,0 +1,9 @@
+{
+  "time": "2026-12-09T15:48:40.384430+08:00",
+  "status": "user_stopped",
+  "completed_episodes": 194,
+  "complete_eval_nodes": 2,
+  "experiment_complete": false,
+  "error": null,
+  "gpu_released": true
+}

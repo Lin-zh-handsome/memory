@@ -1,5 +1,9 @@
 # 最新交接 · codex/latest
 
+## 最新状态：用户已结束M5-R3M评测（2026-12-09 15:48）
+
+M5-R3M停止，不再等待GPU或自动恢复。训练250轮完成；保留194/250评测回合、2/5完整节点，50/100轮均1/50，150轮48回合成功1，200轮46回合成功0，250轮未评。当前无本实验进程，剩余56回合不执行。其他旧队列继续暂停；聊天定时监测已删除。下方带日期的恢复指令为历史，不得据此启动。
+
 ## 第三章完整研究背景与实验交接（2026-12-07）
 
 优先阅读[完整研究交接](experiments/rmbench/chapter3_handoff_20261207/CHAPTER3_RESEARCH_HANDOFF.md)和[原始记录快照](experiments/rmbench/chapter3_handoff_20261207/evidence_snapshot.json)。本次按逐回合核对：M5种子0完整8/9任务、41/45节点，电池250轮47/50已经完成；仅排序未完整。较早报告的7/9及电池未完成是历史快照。
@@ -19,7 +23,7 @@ M5-R3M按按钮Seed0训练已完成250轮/107500次更新。初始已评8回合�
 - 其他原M5多种子、M6/M7继续暂停。聊天收尾监测356f305e已按用户要求于12月7日19:39删除；服务器评测继续，不自动重建聊天定时任务。
 - 上轮截止已于07:29:50执行，权重与断点均保留；本轮已获新的继续评测授权。
 
-[报告](experiments/rmbench/m5_r3m_press_button/REPORT.md) · [结果](experiments/rmbench/m5_r3m_press_button/RESULTS.json) · [计划](experiments/rmbench/m5_r3m_press_button/task_plan.md) · [独立代码](implementation/variants/m5_r3m) · [网页版ChatGPT](https://chatgpt.com/)
+[报告](experiments/rmbench/m5_r3m_press_button/REPORT.md) · [结果](experiments/rmbench/m5_r3m_press_button/STOPPED_SUMMARY.json) · [计划](experiments/rmbench/m5_r3m_press_button/task_plan.md) · [独立代码](implementation/variants/m5_r3m) · [网页版ChatGPT](https://chatgpt.com/)
 
 以下为12月4日旧队列交接快照。
 
@@ -96,3 +100,8 @@ M5近期模型和损失没有改动；调度增加已有进程接管，用于迁
 ## RMBench公开环境配置对齐
 
 官方RMBench、NativeMEM、EventVLA、Chronos公开评测均使用demo_clean，本项目继续沿用。Mem4Act具体配置文件尚未公开，已单独标注证据范围。现有50回合五节点实验记录保持原协议；冻结权重、独立100初态的对外测试作为后续建议，训练仍暂停。详见[配置与来源对照](experiments/rmbench/chapter3_planning/RMBENCH_PROTOCOL_ALIGNMENT.md)。
+
+
+## 2026-12-09 清理非当前第三章文件
+
+用户要求A6旧Benchmark数据保留；已清理旧Spatial权重、HF Parquet缓存、pip缓存、早期Coffee实验数据/权重、12个闲置Conda环境等，约719GiB。RMBench项目、训练示范、全部第三章权重和结果保持；保留coffee-dp、Coffee源码、CuRobo及HF hub资源。早期Coffee实验的服务器权重和数据已按用户要求删除，历史报告仍保留。共享仿真资源随保留的Benchmark依赖保留。原评测监督进程仍在，未改资源调度或协议。完整记录：experiments/rmbench/storage_audit_20261209/CLEANUP_RESULT.md。

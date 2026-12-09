@@ -7,6 +7,7 @@
   "minimum_recheck_seconds": 3000,
   "duplicate_trigger_policy": "Skip routine repeated triggers inside 50 minutes; bypass for finish/error/user stop signals",
   "deleted_by_user_at": "2026-12-07T19:39:33.661492+08:00",
-  "evaluation_processes_stopped": false,
-  "note": "User cancelled scheduled monitoring; server evaluation continues until complete"
+  "evaluation_processes_stopped": true,
+  "note": "Chat monitoring remains deleted; user stopped server evaluation and GPU waiting on 2026-12-09",
+  "evaluation_stopped_at": "2026-12-09T15:49:54.869685+08:00"
 }
