@@ -1,3 +1,15 @@
+# 当前进度 · M5-DGFiLM 方块覆盖完成
+
+2026-12-18，种子 0 完成 250 轮训练及五个节点各 50 个初态评测。成功数依次为 7、12、38、39、41。
+最佳 82%，原版 M5 最佳 80%，相差一个回合。目前是单训练种子结果。
+
+[完整报告](experiments/rmbench/m5_dgfilm_cover_blocks_20261215/REPORT.md) · [结果统计](experiments/rmbench/m5_dgfilm_cover_blocks_20261215/RESULTS.json) · [独立模型](implementation/variants/m5_dgfilm)
+
+M5-DGFiLM 基于原版 M5，沿用历史图像预处理、记忆阈值和关键帧标签。M5-Merge 已由用户弃用，其源码及过程记录保留。
+本轮全部作业已结束并释放显卡。历史暂停队列保持暂停。
+
+---
+
 # 机器人操作实验代码与记录
 
 `codex/latest` 是唯一主分支。当前第三章模型为 **M5-Merge（加权合并情景记忆）**。

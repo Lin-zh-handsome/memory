@@ -1,0 +1,19 @@
+{
+  "model": "M5-DGFiLM",
+  "epoch": 50,
+  "episodes": 50,
+  "complete": true,
+  "successes": 7,
+  "success_rate": 0.14,
+  "steps": 71217,
+  "replans": 8927,
+  "observe_seconds": 3521.0779384849593,
+  "predict_seconds": 17281.98079914041,
+  "render_pci": "db:00.0",
+  "camera_shader": "rt",
+  "render_pcis": [
+    "db:00.0"
+  ],
+  "training_parameters": 305861454,
+  "inference_parameters": 304611406
+}

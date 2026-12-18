@@ -1,0 +1,7 @@
+1 counts M5 (305355470, 306605518) DGFiLM (304611406, 305861454) delta -744064
+2 backward loss 1.2147771120071411 finite gradients in all named modules and 8 memory/gate pairs
+3 deepcopy passed
+4 train max delta 0.3578348755836487 eval DDPM100 max delta 0.0
+5 DDPM100, DDPM20, DDIM20 finite [2, 8, 14], no retrieval in denoising
+6 two detached segments, second backward and strict reload passed
+PASS 6/6

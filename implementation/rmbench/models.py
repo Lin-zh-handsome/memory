@@ -23,9 +23,10 @@ MEMORY_CAPACITY = 8
 HISTORY_DIM = 256
 PAST_STEPS = 8
 PAST_ACTION_VARIANTS = ("M2", "M3", "M4")
-EVENT_VARIANTS = ("M3", "M4", "M5", "memory_only")
+DGFILM_VARIANT = "M5-DGFiLM"
+EVENT_VARIANTS = ("M3", "M4", "M5", "memory_only", DGFILM_VARIANT)
 MERGE_VARIANT = "M5-Merge"
-GOAL_VARIANTS = ("M5", MERGE_VARIANT)
+GOAL_VARIANTS = ("M5", MERGE_VARIANT, DGFILM_VARIANT)
 POLICY_VARIANTS = ("M0", *PAST_ACTION_VARIANTS, *GOAL_VARIANTS, "mamba_only", "memory_only")
 
 
@@ -55,6 +56,10 @@ def build_policy(variant, shape_meta, cfg):
     )
     if variant == "M0":
         return DiffusionUnetImagePolicy(**common, **unet)
+    if variant == DGFILM_VARIANT:
+        from variants.m5_dgfilm.models import DGFiLMMemoryPolicy
+
+        return DGFiLMMemoryPolicy(cfg, unet, **common)
     if variant == MERGE_VARIANT:
         from variants.m5_merge.models import MergeMemoryPolicy
 

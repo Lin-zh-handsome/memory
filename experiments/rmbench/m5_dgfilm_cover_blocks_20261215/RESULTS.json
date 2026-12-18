@@ -1,0 +1,758 @@
+{
+  "complete": true,
+  "task": "cover_blocks",
+  "seed": 0,
+  "models": {
+    "M5": {
+      "50": {
+        "episodes": 50,
+        "covered": 50,
+        "first": 19,
+        "second": 7,
+        "third": 7,
+        "success": 7,
+        "first_correct_later_failed": 12,
+        "layouts": {
+          "中左右": {
+            "episodes": 7,
+            "covered": 7,
+            "first": 1,
+            "second": 1,
+            "third": 1,
+            "success": 1,
+            "first_correct_later_failed": 0
+          },
+          "右左中": {
+            "episodes": 7,
+            "covered": 7,
+            "first": 2,
+            "second": 0,
+            "third": 0,
+            "success": 0,
+            "first_correct_later_failed": 2
+          },
+          "左中右": {
+            "episodes": 6,
+            "covered": 6,
+            "first": 2,
+            "second": 1,
+            "third": 1,
+            "success": 1,
+            "first_correct_later_failed": 1
+          },
+          "左右中": {
+            "episodes": 8,
+            "covered": 8,
+            "first": 2,
+            "second": 1,
+            "third": 1,
+            "success": 1,
+            "first_correct_later_failed": 1
+          },
+          "右中左": {
+            "episodes": 10,
+            "covered": 10,
+            "first": 5,
+            "second": 0,
+            "third": 0,
+            "success": 0,
+            "first_correct_later_failed": 5
+          },
+          "中右左": {
+            "episodes": 12,
+            "covered": 12,
+            "first": 7,
+            "second": 4,
+            "third": 4,
+            "success": 4,
+            "first_correct_later_failed": 3
+          }
+        },
+        "failures": {
+          "invalid_uncover_order": 42,
+          "uncover_phase_timeout": 1
+        },
+        "lost_at_second": 12,
+        "second_given_first": 0.3684210526315789,
+        "observe_s_per_episode": 16.285467536635696,
+        "predict_s_per_episode": 95.16559026041999,
+        "total_policy_s_per_episode": 111.45105779705568,
+        "predict_ms_per_replan": 532.305572549614
+      },
+      "100": {
+        "episodes": 50,
+        "covered": 50,
+        "first": 22,
+        "second": 11,
+        "third": 10,
+        "success": 10,
+        "first_correct_later_failed": 12,
+        "layouts": {
+          "中左右": {
+            "episodes": 7,
+            "covered": 7,
+            "first": 1,
+            "second": 1,
+            "third": 1,
+            "success": 1,
+            "first_correct_later_failed": 0
+          },
+          "右左中": {
+            "episodes": 7,
+            "covered": 7,
+            "first": 3,
+            "second": 0,
+            "third": 0,
+            "success": 0,
+            "first_correct_later_failed": 3
+          },
+          "左中右": {
+            "episodes": 6,
+            "covered": 6,
+            "first": 4,
+            "second": 4,
+            "third": 4,
+            "success": 4,
+            "first_correct_later_failed": 0
+          },
+          "左右中": {
+            "episodes": 8,
+            "covered": 8,
+            "first": 0,
+            "second": 0,
+            "third": 0,
+            "success": 0,
+            "first_correct_later_failed": 0
+          },
+          "右中左": {
+            "episodes": 10,
+            "covered": 10,
+            "first": 6,
+            "second": 2,
+            "third": 1,
+            "success": 1,
+            "first_correct_later_failed": 5
+          },
+          "中右左": {
+            "episodes": 12,
+            "covered": 12,
+            "first": 8,
+            "second": 4,
+            "third": 4,
+            "success": 4,
+            "first_correct_later_failed": 4
+          }
+        },
+        "failures": {
+          "invalid_uncover_order": 40
+        },
+        "lost_at_second": 11,
+        "second_given_first": 0.5,
+        "observe_s_per_episode": 16.843869268428534,
+        "predict_s_per_episode": 93.79636922959239,
+        "total_policy_s_per_episode": 110.64023849802092,
+        "predict_ms_per_replan": 537.1456261000594
+      },
+      "150": {
+        "episodes": 50,
+        "covered": 50,
+        "first": 50,
+        "second": 40,
+        "third": 40,
+        "success": 40,
+        "first_correct_later_failed": 10,
+        "layouts": {
+          "中左右": {
+            "episodes": 7,
+            "covered": 7,
+            "first": 7,
+            "second": 7,
+            "third": 7,
+            "success": 7,
+            "first_correct_later_failed": 0
+          },
+          "右左中": {
+            "episodes": 7,
+            "covered": 7,
+            "first": 7,
+            "second": 5,
+            "third": 5,
+            "success": 5,
+            "first_correct_later_failed": 2
+          },
+          "左中右": {
+            "episodes": 6,
+            "covered": 6,
+            "first": 6,
+            "second": 6,
+            "third": 6,
+            "success": 6,
+            "first_correct_later_failed": 0
+          },
+          "左右中": {
+            "episodes": 8,
+            "covered": 8,
+            "first": 8,
+            "second": 7,
+            "third": 7,
+            "success": 7,
+            "first_correct_later_failed": 1
+          },
+          "右中左": {
+            "episodes": 10,
+            "covered": 10,
+            "first": 10,
+            "second": 10,
+            "third": 10,
+            "success": 10,
+            "first_correct_later_failed": 0
+          },
+          "中右左": {
+            "episodes": 12,
+            "covered": 12,
+            "first": 12,
+            "second": 5,
+            "third": 5,
+            "success": 5,
+            "first_correct_later_failed": 7
+          }
+        },
+        "failures": {
+          "invalid_uncover_order": 10
+        },
+        "lost_at_second": 10,
+        "second_given_first": 0.8,
+        "observe_s_per_episode": 12.842372138611973,
+        "predict_s_per_episode": 73.58116945646704,
+        "total_policy_s_per_episode": 86.42354159507902,
+        "predict_ms_per_replan": 546.8279537490118
+      },
+      "200": {
+        "episodes": 50,
+        "covered": 50,
+        "first": 50,
+        "second": 38,
+        "third": 38,
+        "success": 38,
+        "first_correct_later_failed": 12,
+        "layouts": {
+          "中左右": {
+            "episodes": 7,
+            "covered": 7,
+            "first": 7,
+            "second": 5,
+            "third": 5,
+            "success": 5,
+            "first_correct_later_failed": 2
+          },
+          "右左中": {
+            "episodes": 7,
+            "covered": 7,
+            "first": 7,
+            "second": 7,
+            "third": 7,
+            "success": 7,
+            "first_correct_later_failed": 0
+          },
+          "左中右": {
+            "episodes": 6,
+            "covered": 6,
+            "first": 6,
+            "second": 6,
+            "third": 6,
+            "success": 6,
+            "first_correct_later_failed": 0
+          },
+          "左右中": {
+            "episodes": 8,
+            "covered": 8,
+            "first": 8,
+            "second": 7,
+            "third": 7,
+            "success": 7,
+            "first_correct_later_failed": 1
+          },
+          "右中左": {
+            "episodes": 10,
+            "covered": 10,
+            "first": 10,
+            "second": 10,
+            "third": 10,
+            "success": 10,
+            "first_correct_later_failed": 0
+          },
+          "中右左": {
+            "episodes": 12,
+            "covered": 12,
+            "first": 12,
+            "second": 3,
+            "third": 3,
+            "success": 3,
+            "first_correct_later_failed": 9
+          }
+        },
+        "failures": {
+          "invalid_uncover_order": 12
+        },
+        "lost_at_second": 12,
+        "second_given_first": 0.76,
+        "observe_s_per_episode": 2.576419863961637,
+        "predict_s_per_episode": 56.3000725447759,
+        "total_policy_s_per_episode": 58.87649240873754,
+        "predict_ms_per_replan": 412.15280047420134
+      },
+      "250": {
+        "episodes": 50,
+        "covered": 50,
+        "first": 50,
+        "second": 39,
+        "third": 39,
+        "success": 39,
+        "first_correct_later_failed": 11,
+        "layouts": {
+          "中左右": {
+            "episodes": 7,
+            "covered": 7,
+            "first": 7,
+            "second": 4,
+            "third": 4,
+            "success": 4,
+            "first_correct_later_failed": 3
+          },
+          "右左中": {
+            "episodes": 7,
+            "covered": 7,
+            "first": 7,
+            "second": 7,
+            "third": 7,
+            "success": 7,
+            "first_correct_later_failed": 0
+          },
+          "左中右": {
+            "episodes": 6,
+            "covered": 6,
+            "first": 6,
+            "second": 6,
+            "third": 6,
+            "success": 6,
+            "first_correct_later_failed": 0
+          },
+          "左右中": {
+            "episodes": 8,
+            "covered": 8,
+            "first": 8,
+            "second": 8,
+            "third": 8,
+            "success": 8,
+            "first_correct_later_failed": 0
+          },
+          "右中左": {
+            "episodes": 10,
+            "covered": 10,
+            "first": 10,
+            "second": 10,
+            "third": 10,
+            "success": 10,
+            "first_correct_later_failed": 0
+          },
+          "中右左": {
+            "episodes": 12,
+            "covered": 12,
+            "first": 12,
+            "second": 4,
+            "third": 4,
+            "success": 4,
+            "first_correct_later_failed": 8
+          }
+        },
+        "failures": {
+          "invalid_uncover_order": 11
+        },
+        "lost_at_second": 11,
+        "second_given_first": 0.78,
+        "observe_s_per_episode": 2.7743736521713434,
+        "predict_s_per_episode": 58.06035034537315,
+        "total_policy_s_per_episode": 60.834723997544494,
+        "predict_ms_per_replan": 428.11053196706354
+      }
+    },
+    "M5-DGFiLM": {
+      "50": {
+        "episodes": 50,
+        "covered": 50,
+        "first": 18,
+        "second": 8,
+        "third": 7,
+        "success": 7,
+        "first_correct_later_failed": 11,
+        "layouts": {
+          "中左右": {
+            "episodes": 7,
+            "covered": 7,
+            "first": 0,
+            "second": 0,
+            "third": 0,
+            "success": 0,
+            "first_correct_later_failed": 0
+          },
+          "右左中": {
+            "episodes": 7,
+            "covered": 7,
+            "first": 2,
+            "second": 1,
+            "third": 1,
+            "success": 1,
+            "first_correct_later_failed": 1
+          },
+          "左中右": {
+            "episodes": 6,
+            "covered": 6,
+            "first": 2,
+            "second": 1,
+            "third": 1,
+            "success": 1,
+            "first_correct_later_failed": 1
+          },
+          "左右中": {
+            "episodes": 8,
+            "covered": 8,
+            "first": 2,
+            "second": 0,
+            "third": 0,
+            "success": 0,
+            "first_correct_later_failed": 2
+          },
+          "右中左": {
+            "episodes": 10,
+            "covered": 10,
+            "first": 5,
+            "second": 2,
+            "third": 1,
+            "success": 1,
+            "first_correct_later_failed": 4
+          },
+          "中右左": {
+            "episodes": 12,
+            "covered": 12,
+            "first": 7,
+            "second": 4,
+            "third": 4,
+            "success": 4,
+            "first_correct_later_failed": 3
+          }
+        },
+        "failures": {
+          "invalid_uncover_order": 42,
+          "uncover_phase_timeout": 1
+        },
+        "lost_at_second": 10,
+        "second_given_first": 0.4444444444444444,
+        "observe_s_per_episode": 70.42155876969919,
+        "predict_s_per_episode": 345.63961598280815,
+        "total_policy_s_per_episode": 416.0611747525073,
+        "predict_ms_per_replan": 1935.922571876376
+      },
+      "100": {
+        "episodes": 50,
+        "covered": 50,
+        "first": 24,
+        "second": 12,
+        "third": 12,
+        "success": 12,
+        "first_correct_later_failed": 12,
+        "layouts": {
+          "中左右": {
+            "episodes": 7,
+            "covered": 7,
+            "first": 2,
+            "second": 2,
+            "third": 2,
+            "success": 2,
+            "first_correct_later_failed": 0
+          },
+          "右左中": {
+            "episodes": 7,
+            "covered": 7,
+            "first": 3,
+            "second": 2,
+            "third": 2,
+            "success": 2,
+            "first_correct_later_failed": 1
+          },
+          "左中右": {
+            "episodes": 6,
+            "covered": 6,
+            "first": 3,
+            "second": 3,
+            "third": 3,
+            "success": 3,
+            "first_correct_later_failed": 0
+          },
+          "左右中": {
+            "episodes": 8,
+            "covered": 8,
+            "first": 1,
+            "second": 1,
+            "third": 1,
+            "success": 1,
+            "first_correct_later_failed": 0
+          },
+          "右中左": {
+            "episodes": 10,
+            "covered": 10,
+            "first": 6,
+            "second": 3,
+            "third": 3,
+            "success": 3,
+            "first_correct_later_failed": 3
+          },
+          "中右左": {
+            "episodes": 12,
+            "covered": 12,
+            "first": 9,
+            "second": 1,
+            "third": 1,
+            "success": 1,
+            "first_correct_later_failed": 8
+          }
+        },
+        "failures": {
+          "invalid_uncover_order": 37,
+          "uncover_phase_timeout": 1
+        },
+        "lost_at_second": 12,
+        "second_given_first": 0.5,
+        "observe_s_per_episode": 73.8716118969582,
+        "predict_s_per_episode": 438.3348588904366,
+        "total_policy_s_per_episode": 512.2064707873948,
+        "predict_ms_per_replan": 2551.4252554740197
+      },
+      "150": {
+        "episodes": 50,
+        "covered": 50,
+        "first": 50,
+        "second": 38,
+        "third": 38,
+        "success": 38,
+        "first_correct_later_failed": 12,
+        "layouts": {
+          "中左右": {
+            "episodes": 7,
+            "covered": 7,
+            "first": 7,
+            "second": 7,
+            "third": 7,
+            "success": 7,
+            "first_correct_later_failed": 0
+          },
+          "右左中": {
+            "episodes": 7,
+            "covered": 7,
+            "first": 7,
+            "second": 5,
+            "third": 5,
+            "success": 5,
+            "first_correct_later_failed": 2
+          },
+          "左中右": {
+            "episodes": 6,
+            "covered": 6,
+            "first": 6,
+            "second": 6,
+            "third": 6,
+            "success": 6,
+            "first_correct_later_failed": 0
+          },
+          "左右中": {
+            "episodes": 8,
+            "covered": 8,
+            "first": 8,
+            "second": 6,
+            "third": 6,
+            "success": 6,
+            "first_correct_later_failed": 2
+          },
+          "右中左": {
+            "episodes": 10,
+            "covered": 10,
+            "first": 10,
+            "second": 10,
+            "third": 10,
+            "success": 10,
+            "first_correct_later_failed": 0
+          },
+          "中右左": {
+            "episodes": 12,
+            "covered": 12,
+            "first": 12,
+            "second": 4,
+            "third": 4,
+            "success": 4,
+            "first_correct_later_failed": 8
+          }
+        },
+        "failures": {
+          "invalid_uncover_order": 12
+        },
+        "lost_at_second": 12,
+        "second_given_first": 0.76,
+        "observe_s_per_episode": 55.213271793946625,
+        "predict_s_per_episode": 332.89653386663645,
+        "total_policy_s_per_episode": 388.10980566058305,
+        "predict_ms_per_replan": 2417.900449350933
+      },
+      "200": {
+        "episodes": 50,
+        "covered": 50,
+        "first": 50,
+        "second": 39,
+        "third": 39,
+        "success": 39,
+        "first_correct_later_failed": 11,
+        "layouts": {
+          "中左右": {
+            "episodes": 7,
+            "covered": 7,
+            "first": 7,
+            "second": 6,
+            "third": 6,
+            "success": 6,
+            "first_correct_later_failed": 1
+          },
+          "右左中": {
+            "episodes": 7,
+            "covered": 7,
+            "first": 7,
+            "second": 6,
+            "third": 6,
+            "success": 6,
+            "first_correct_later_failed": 1
+          },
+          "左中右": {
+            "episodes": 6,
+            "covered": 6,
+            "first": 6,
+            "second": 6,
+            "third": 6,
+            "success": 6,
+            "first_correct_later_failed": 0
+          },
+          "左右中": {
+            "episodes": 8,
+            "covered": 8,
+            "first": 8,
+            "second": 5,
+            "third": 5,
+            "success": 5,
+            "first_correct_later_failed": 3
+          },
+          "右中左": {
+            "episodes": 10,
+            "covered": 10,
+            "first": 10,
+            "second": 10,
+            "third": 10,
+            "success": 10,
+            "first_correct_later_failed": 0
+          },
+          "中右左": {
+            "episodes": 12,
+            "covered": 12,
+            "first": 12,
+            "second": 6,
+            "third": 6,
+            "success": 6,
+            "first_correct_later_failed": 6
+          }
+        },
+        "failures": {
+          "invalid_uncover_order": 11
+        },
+        "lost_at_second": 11,
+        "second_given_first": 0.78,
+        "observe_s_per_episode": 42.694436160214245,
+        "predict_s_per_episode": 306.8465594419092,
+        "total_policy_s_per_episode": 349.5409956021235,
+        "predict_ms_per_replan": 2256.888492511836
+      },
+      "250": {
+        "episodes": 50,
+        "covered": 50,
+        "first": 49,
+        "second": 41,
+        "third": 41,
+        "success": 41,
+        "first_correct_later_failed": 8,
+        "layouts": {
+          "中左右": {
+            "episodes": 7,
+            "covered": 7,
+            "first": 7,
+            "second": 5,
+            "third": 5,
+            "success": 5,
+            "first_correct_later_failed": 2
+          },
+          "右左中": {
+            "episodes": 7,
+            "covered": 7,
+            "first": 7,
+            "second": 6,
+            "third": 6,
+            "success": 6,
+            "first_correct_later_failed": 1
+          },
+          "左中右": {
+            "episodes": 6,
+            "covered": 6,
+            "first": 6,
+            "second": 6,
+            "third": 6,
+            "success": 6,
+            "first_correct_later_failed": 0
+          },
+          "左右中": {
+            "episodes": 8,
+            "covered": 8,
+            "first": 8,
+            "second": 6,
+            "third": 6,
+            "success": 6,
+            "first_correct_later_failed": 2
+          },
+          "右中左": {
+            "episodes": 10,
+            "covered": 10,
+            "first": 9,
+            "second": 9,
+            "third": 9,
+            "success": 9,
+            "first_correct_later_failed": 0
+          },
+          "中右左": {
+            "episodes": 12,
+            "covered": 12,
+            "first": 12,
+            "second": 9,
+            "third": 9,
+            "success": 9,
+            "first_correct_later_failed": 3
+          }
+        },
+        "failures": {
+          "invalid_uncover_order": 9
+        },
+        "lost_at_second": 8,
+        "second_given_first": 0.8367346938775511,
+        "observe_s_per_episode": 92.43792351890356,
+        "predict_s_per_episode": 595.8526732435822,
+        "total_policy_s_per_episode": 688.2905967624857,
+        "predict_ms_per_replan": 4486.842419002878
+      }
+    }
+  },
+  "best_epochs": {
+    "M5": 150,
+    "M5-DGFiLM": 250
+  }
+}

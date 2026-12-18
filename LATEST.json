@@ -1,10 +1,10 @@
 {
   "label": "最新进度",
   "branch": "codex/latest",
-  "updated_at": "2026-12-09T20:26:00.774801+08:00",
+  "updated_at": "2026-12-18T10:24:12+08:00",
   "handoff": "AGENT_HANDOFF.md",
-  "current_model": "M5-Merge",
-  "experiment_status": "waiting_for_idle_gpu",
+  "current_model": "M5-DGFiLM",
+  "experiment_status": "completed",
   "merged_sources": {
     "M6": {
       "branch": "codex/m6-progress-aux",
@@ -32,6 +32,11 @@
       "branch": "codex/latest",
       "code_directory": "implementation/variants/m5_merge",
       "experiment_directory": "experiments/rmbench/m5_merge_cover_blocks_20261209"
+    },
+    "M5-DGFiLM": {
+      "branch": "codex/latest",
+      "code_directory": "implementation/variants/m5_dgfilm",
+      "experiment_directory": "experiments/rmbench/m5_dgfilm_cover_blocks_20261215"
     }
   },
   "publication_status": "published",
@@ -40,5 +45,22 @@
   "repository_url": "https://github.com/Lin-zh-handsome/memory/tree/codex/latest",
   "default_branch": "codex/latest",
   "default_branch_set_at": "2026-12-04T18:29:27.289174+08:00",
-  "experiment_status_as_of": "2026-12-09T20:06:44+08:00"
+  "experiment_status_as_of": "2026-12-18T03:09:52+08:00",
+  "current_experiment": "experiments/rmbench/m5_dgfilm_cover_blocks_20261215",
+  "latest_report": "experiments/rmbench/m5_dgfilm_cover_blocks_20261215/REPORT.md",
+  "current_result": {
+    "seed": 0,
+    "epochs": 250,
+    "eval_episodes_completed": 250,
+    "successes_by_epoch": {
+      "50": 7,
+      "100": 12,
+      "150": 38,
+      "200": 39,
+      "250": 41
+    },
+    "best_epoch": 250,
+    "best_successes": 41,
+    "best_episodes": 50
+  }
 }
